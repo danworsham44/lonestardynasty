@@ -1,47 +1,47 @@
 {
-“articles”: [
-{
-“season”: 2026,
-“week”: 12,
-“approved”: true,
-“title”: “The Belt Changes Hands as the Playoff Race Heats Up”,
-“summary”: “Let Me See Them TD’s dethrones DemBoyz, Haunted Hitman wins its sixth straight, and five franchises remain in contention for four playoff spots.”,
-“sections”: [
-{
-“kind”: “motw”,
-“heading”: “Matchup of the Week”,
-“paragraphs”: [
-“Let Me See Them TD’s defeated DemBoyz 259.84–183.84, posting the highest team score of Week 12 and improving to 9–3.”
-]
-},
-{
-“kind”: “belt”,
-“heading”: “Belt Watch”,
-“paragraphs”: [
-“The belt belongs to Let Me See Them TD’s after ending DemBoyz’s reign. DakstreetBoys awaits the new holder in Week 13.”
-]
-},
-{
-“heading”: “The Revenge Tour Continues”,
-“paragraphs”: [
-“Haunted Hitman defeated Paper Chaser 229.66–190.72 for its sixth consecutive victory, improving to 7–5.”
-]
-},
-{
-“heading”: “Around the League”,
-“paragraphs”: [
-“DakstreetBoys defeated DYNASTYdeezzzNUTZZZ 238.96–162.56, the biggest blowout of the week at 76.40 points.”,
-“CeeDee Nutz defeated Miggy’s Wrench Mafia 172.46–119.64.”,
-“1.01 edged Arrowhead Avengers 137.76–137.16 in the closest matchup of the week, a margin of just 0.60 points.”
-]
-},
-{
-“heading”: “The Playoff Race”,
-“paragraphs”: [
-“DemBoyz and Let Me See Them TD’s lead their respective divisions at 9–3. DakstreetBoys and Paper Chaser sit at 8–4, with Haunted Hitman at 7–5 and a league-leading 2,552.90 points for. Five contenders remain for four playoff berths.”
-]
-}
-]
-}
-]
+  "articles": [
+    {
+      "season": 2026,
+      "week": 12,
+      "approved": true,
+      "title": "The Belt Changes Hands as the Playoff Race Heats Up",
+      "summary": "Let Me See Them TD's dethrones DemBoyz, Haunted Hitman wins its sixth straight, and five franchises remain in contention for four playoff spots.",
+      "sections": [
+        {
+          "kind": "motw",
+          "heading": "Matchup of the Week",
+          "paragraphs": [
+            "Let Me See Them TD's defeated DemBoyz 259.84-183.84, posting the highest team score of Week 12 and improving to 9-3."
+          ]
+        },
+        {
+          "kind": "belt",
+          "heading": "Belt Watch",
+          "paragraphs": [
+            "The belt belongs to Let Me See Them TD's after ending DemBoyz's reign. DakstreetBoys awaits the new holder in Week 13."
+          ]
+        },
+        {
+          "heading": "The Revenge Tour Continues",
+          "paragraphs": [
+            "Haunted Hitman defeated Paper Chaser 229.66-190.72 for its sixth consecutive victory, improving to 7-5."
+          ]
+        },
+        {
+          "heading": "Around the League",
+          "paragraphs": [
+            "DakstreetBoys defeated DYNASTYdeezzzNUTZZZ 238.96-162.56, the biggest blowout of the week at 76.40 points.",
+            "CeeDee Nutz defeated Miggy's Wrench Mafia 172.46-119.64.",
+            "1.01 edged Arrowhead Avengers 137.76-137.16 in the closest matchup of the week, a margin of just 0.60 points."
+          ]
+        },
+        {
+          "heading": "The Playoff Race",
+          "paragraphs": [
+            "DemBoyz and Let Me See Them TD's lead their respective divisions at 9-3. DakstreetBoys and Paper Chaser sit at 8-4, with Haunted Hitman at 7-5 and a league-leading 2,552.90 points for. Five contenders remain for four playoff berths."
+          ]
+        }
+      ]
+    }
+  ]
 }
