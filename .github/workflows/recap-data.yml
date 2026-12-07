@@ -1,0 +1,57 @@
+name: Publish Lone Star Dynasty recap data
+on:
+  workflow_dispatch:
+    inputs:
+      week:
+        description: 'Completed week (blank = latest completed week)'
+        required: false
+        type: string
+  schedule:
+    - cron: '0 14 * * 2'
+permissions:
+  contents: write
+concurrency:
+  group: lsd-recap-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate static HTML
+        env:
+          REQUESTED_WEEK: ${{ inputs.week }}
+        run: |
+          node --input-type=module <<'JS'
+          import { writeFileSync, mkdirSync } from 'node:fs';
+          import { formatRecap } from './netlify/functions/recap-data.mjs';
+          const url = new URL('https://lonestardynasty.netlify.app/.netlify/functions/weekly-recap');
+          const week = process.env.REQUESTED_WEEK?.trim();
+          if (week) {
+            if (!/^([1-9]|1[0-7])$/.test(week)) throw Error('Invalid week');
+            url.searchParams.set('week', week);
+          }
+          const response = await fetch(url, {signal: AbortSignal.timeout(90000)});
+          if (!response.ok) throw Error(`Recap endpoint HTTP ${response.status}: ${await response.text()}`);
+          const d = await response.json();
+          if (d.league !== 'Lone Star Dynasty' || !Number.isInteger(d.week) || !/^\d{4}$/.test(String(d.season)) || !d.games?.length || !d.standings?.length || (week && d.week !== Number(week))) throw Error('Invalid or incomplete recap data');
+          const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+          const title = `Lone Star Dynasty | ${d.season} | Week ${d.week}`;
+          const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><style>body{font:16px system-ui;max-width:1000px;margin:2rem auto;padding:0 1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}</style></head><body><h1>${esc(title)}</h1><p>Generated ${new Date().toISOString()} UTC. Source: <a href="${esc(url.href)}">league recap endpoint</a>.</p><pre>${esc(formatRecap(d))}</pre></body></html>\n`;
+          mkdirSync(`recap-archive/${d.season}`, {recursive:true});
+          writeFileSync(`recap-archive/${d.season}/week-${d.week}.html`, html);
+          if (!week) writeFileSync('recap-data.html', html);
+          JS
+      - name: Commit generated pages
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add recap-archive
+          if [ -f recap-data.html ]; then git add recap-data.html; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Publish static league recap data'
+          git push
