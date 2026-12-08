@@ -9521,3 +9521,40 @@ body.theme-thanksgiving-v161 .footer{
 })();
 </script>
 
+
+<style id="lsd-christmas-decor">
+#lsd-xmas-garland,#lsd-xmas-snow{display:none}
+body.theme-christmas-v161 #lsd-xmas-garland{display:flex;position:relative;height:29px;justify-content:space-around;align-items:flex-start;pointer-events:none;background:repeating-linear-gradient(125deg,transparent 0 7px,#205b37 8px 12px,transparent 13px 17px),linear-gradient(180deg,#143b27 0 7px,transparent 8px);overflow:visible}
+#lsd-xmas-garland i{position:relative;top:7px;width:8px;height:13px;border-radius:45% 45% 55% 55%;background:var(--bulb);box-shadow:0 0 9px 2px var(--bulb);animation:lsd-xmas-glow 2.4s ease-in-out infinite alternate;animation-delay:var(--delay)}
+#lsd-xmas-garland i:before{content:"";position:absolute;top:-4px;left:2px;width:4px;height:5px;background:#244733}
+@keyframes lsd-xmas-glow{from{opacity:.65}to{opacity:1}}
+body.theme-christmas-v161 .page.active>.lsd-xmas-heading{display:flex}
+.lsd-xmas-heading{display:none;align-items:center;justify-content:center;gap:12px;padding:5px 0 12px;color:#f4d58d;font-weight:900;font-size:10px;letter-spacing:2px;text-align:center;pointer-events:none}
+.lsd-xmas-heading svg{width:46px;height:46px;flex:none;filter:drop-shadow(0 2px 3px #000)}
+.lsd-xmas-heading span{border-bottom:1px solid #b99753;padding:6px 0}
+body.theme-christmas-v161 #lsd-xmas-snow.running{display:block;position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}
+#lsd-xmas-snow b{position:absolute;top:-30px;left:var(--x);color:#fff;font-size:var(--s);font-weight:400;text-shadow:0 0 5px #dcefff;animation:lsd-xmas-fall var(--t) var(--d) linear both}
+@keyframes lsd-xmas-fall{0%{transform:translate3d(0,-20px,0) rotate(0);opacity:0}12%{opacity:.95}80%{opacity:.8}100%{transform:translate3d(var(--drift),110vh,0) rotate(180deg);opacity:0}}
+body.theme-christmas-v161 .topbar::after{display:none}
+@media(prefers-reduced-motion:reduce){#lsd-xmas-garland i{animation:none}body.theme-christmas-v161 #lsd-xmas-snow.running{display:none}}
+</style>
+<script>
+(function(){
+ const header=document.querySelector('.topbar');if(!header||document.getElementById('lsd-xmas-garland'))return;
+ const garland=document.createElement('div');garland.id='lsd-xmas-garland';garland.setAttribute('aria-hidden','true');
+ const colors=['#ff454e','#ffd45c','#42ed85','#77caff'];
+ for(let i=0;i<24;i++){const bulb=document.createElement('i');bulb.style.setProperty('--bulb',colors[i%4]);bulb.style.setProperty('--delay',(-i*.19)+'s');garland.append(bulb)}header.append(garland);
+ const snow=document.createElement('div');snow.id='lsd-xmas-snow';snow.setAttribute('aria-hidden','true');document.body.append(snow);
+ const wreath='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="30" r="20" fill="none" stroke="#184d2c" stroke-width="15"/><circle cx="32" cy="30" r="20" fill="none" stroke="#42995a" stroke-width="12" stroke-dasharray="4 3"/><circle cx="32" cy="30" r="24" fill="none" stroke="#286c3c" stroke-width="5" stroke-dasharray="5 3"/><g fill="#e9b94d"><circle cx="14" cy="20" r="3"/><circle cx="48" cy="18" r="3"/><circle cx="10" cy="36" r="3"/><circle cx="52" cy="36" r="3"/></g><g fill="#d62e40"><circle cx="31" cy="8" r="3"/><circle cx="19" cy="45" r="3"/><circle cx="44" cy="45" r="3"/><path d="M32 49 Q9 34 14 53 Q19 62 32 52 Q45 62 50 53 Q55 34 32 49 M29 51 L22 63 L31 59 L34 53 L42 63 L42 56 L35 51"/></g><circle cx="32" cy="50" r="4" fill="#f34b53"/></svg>';
+ let last=null,timer;
+ function refresh(){
+ const page=document.querySelector('.page.active');if(!page)return;
+ if(!document.body.classList.contains('theme-christmas-v161')){last=null;snow.classList.remove('running');return}
+ if(!page.querySelector(':scope > .lsd-xmas-heading')){const decor=document.createElement('div');decor.className='lsd-xmas-heading';decor.setAttribute('aria-hidden','true');decor.innerHTML=wreath+'<span>MERRY CHRISTMAS<br> LONE STAR DYNASTY</span>'+wreath;page.prepend(decor)}
+ if(last===page)return;last=page;
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ clearTimeout(timer);snow.replaceChildren();for(let i=0;i<48;i++){const f=document.createElement('b');f.textContent=i%3===0?'❄':'•';f.style.cssText='--x:'+Math.random()*100+'%;--s:'+(8+Math.random()*15)+'px;--t:'+(2+Math.random()*1.4)+'s;--d:'+Math.random()*.65+'s;--drift:'+(-45+Math.random()*90)+'px';snow.append(f)}snow.classList.add('running');timer=setTimeout(()=>{snow.classList.remove('running');snow.replaceChildren()},4200)
+ }
+ const observer=new MutationObserver(refresh);observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});refresh();
+})();
+</script>
