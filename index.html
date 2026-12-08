@@ -9553,8 +9553,20 @@ body.theme-christmas-v161 .topbar::after{display:none}
  if(!page.querySelector(':scope > .lsd-xmas-heading')){const decor=document.createElement('div');decor.className='lsd-xmas-heading';decor.setAttribute('aria-hidden','true');decor.innerHTML=wreath+'<span>MERRY CHRISTMAS<br> LONE STAR DYNASTY</span>'+wreath;page.prepend(decor)}
  if(last===page)return;last=page;
  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- clearTimeout(timer);snow.replaceChildren();for(let i=0;i<48;i++){const f=document.createElement('b');f.textContent=i%3===0?'❄':'•';f.style.cssText='--x:'+Math.random()*100+'%;--s:'+(8+Math.random()*15)+'px;--t:'+(2+Math.random()*1.4)+'s;--d:'+Math.random()*.65+'s;--drift:'+(-45+Math.random()*90)+'px';snow.append(f)}snow.classList.add('running');timer=setTimeout(()=>{snow.classList.remove('running');snow.replaceChildren()},4200)
+ clearTimeout(timer);snow.replaceChildren();for(let i=0;i<48;i++){const f=document.createElement('b');if(i%8===0){const logo=document.createElement('img');logo.src='lone-star-logo.jpg';logo.alt='';logo.className='lsd-xmas-falling-logo';f.append(logo)}else if(i%8===3){f.className='lsd-xmas-festive-particle';f.textContent=['🎁','🏈','🎄','🔔','🍬','⭐'][Math.floor(i/8)%6]}else{f.textContent=i%3===0?'❄':'•';}f.style.cssText='--x:'+Math.random()*100+'%;--s:'+(8+Math.random()*15)+'px;--t:'+(2+Math.random()*1.4)+'s;--d:'+Math.random()*.65+'s;--drift:'+(-45+Math.random()*90)+'px';snow.append(f)}snow.classList.add('running');timer=setTimeout(()=>{snow.classList.remove('running');snow.replaceChildren()},4200)
  }
  const observer=new MutationObserver(refresh);observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});refresh();
 })();
 </script>
+
+<style id="lsd-christmas-extra">
+#lsd-xmas-snow .lsd-xmas-falling-logo{width:34px;height:34px;object-fit:cover;border-radius:50%;border:1px solid #e6c578;box-shadow:0 0 9px #e6c57888;display:block}
+#lsd-xmas-snow .lsd-xmas-festive-particle{font-size:24px;text-shadow:0 2px 5px #000}
+body.theme-christmas-v161 .lsd-xmas-heading{background:radial-gradient(ellipse at center,#17432c99,transparent 75%);border-bottom:1px solid #b9975355;margin-bottom:10px}
+body.theme-christmas-v161 .lsd-xmas-heading span:before,body.theme-christmas-v161 .lsd-xmas-heading span:after{content:"✦";color:#f6cc69;margin:0 6px}
+body.theme-christmas-v161 .page.active .section-title:after{height:7px;background:repeating-linear-gradient(125deg,#b92736 0 9px,#fff0d6 9px 17px,#24784a 17px 26px);border-radius:3px}
+body.theme-christmas-v161 .hero-content .match-logo{outline:2px dashed #d7b65d;outline-offset:5px}
+body.theme-christmas-v161 #lsd-xmas-garland{height:37px;background:repeating-linear-gradient(125deg,transparent 0 5px,#286d3d 6px 10px,#17472b 10px 13px,transparent 14px 17px),linear-gradient(180deg,#123c25 0 10px,transparent 11px)}
+body.theme-christmas-v161 #lsd-xmas-garland i:nth-child(4n){top:14px}
+body.theme-christmas-v161 #lsd-xmas-garland i:nth-child(6n):after{content:"";position:absolute;top:15px;left:-3px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff0b0,#d4a63e 30%,#80551d 85%);box-shadow:0 2px 4px #0008}
+</style>
