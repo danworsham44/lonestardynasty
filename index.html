@@ -7472,7 +7472,7 @@ function v119Gameday(){
  if(week===1&&mo===9)evergreen='🏈 HAPPY WEEK 1 • THE LONE STAR DYNASTY SEASON IS HERE';
  if((mo===10&&day>=25)||(mo===11&&day===1))evergreen='🎃 Happy Halloween - Lone Star Dynasty';
  if(mo===11&&day>=22&&day<=30)evergreen='🦃 HAPPY THANKSGIVING FROM LONE STAR DYNASTY';
- if(mo===12&&day>=20&&day<=26)evergreen='🎄 MERRY CHRISTMAS FROM LONE STAR DYNASTY';
+ if(mo===12)evergreen='🎄 MERRY CHRISTMAS FROM LONE STAR DYNASTY';
  if((mo===12&&day>=31)||(mo===1&&day<=2))evergreen='🎆 HAPPY NEW YEAR FROM LONE STAR DYNASTY';
  lines.push(evergreen);
  if(!played.length&&week>1){
@@ -9061,6 +9061,19 @@ body.theme-christmas-v161{--red:#bf252f;--red2:#e23c46;--gold:#d7b65d}
 body.theme-christmas-v161 .app{background-image:radial-gradient(circle at 8% 8%,rgba(35,129,76,.13),transparent 24%),radial-gradient(circle at 92% 17%,rgba(191,37,47,.12),transparent 24%)}
 body.theme-christmas-v161 .seasonal-banner-v161{color:#f3e2b6;background:linear-gradient(90deg,#09271b,#6a1118,#09271b)}
 body.theme-christmas-v161 .topbar{border-bottom-color:#2f9a60}
+/* Christmas: December-only decorative accents, no interaction overlays. */
+body.theme-christmas-v161{--panel:rgba(8,25,24,.94);--line:rgba(215,182,93,.28)}
+body.theme-christmas-v161 .app{background-image:radial-gradient(circle at 12% 10%,rgba(32,135,83,.25),transparent 30%),radial-gradient(circle at 90% 18%,rgba(180,35,48,.22),transparent 30%)}
+body.theme-christmas-v161 .topbar{background:linear-gradient(110deg,#09291f,#10191e 55%,#39151c);border-bottom:2px solid #d7b65d}
+body.theme-christmas-v161 .topbar::after{content:"";display:block;height:13px;pointer-events:none;background:radial-gradient(ellipse at 10px 5px,#ff6368 0 3px,transparent 4px),radial-gradient(ellipse at 30px 8px,#ffe19a 0 3px,transparent 4px),radial-gradient(ellipse at 50px 5px,#70e4a1 0 3px,transparent 4px),radial-gradient(ellipse at 70px 8px,#d9f2ff 0 3px,transparent 4px),linear-gradient(transparent 2px,#41664b 2px 3px,transparent 3px);background-size:80px 13px;filter:drop-shadow(0 0 3px #e5c57b)}
+body.theme-christmas-v161 .hero{border-color:#d7b65d;background:radial-gradient(ellipse at 10% 0%,#194e35,transparent 55%),radial-gradient(ellipse at 100% 0%,#671d29,transparent 50%),#09171b}
+body.theme-christmas-v161 .section-title::after{background:linear-gradient(90deg,#c93642 0 33%,#d7b65d 33% 66%,#3eaa72 66%)}
+body.theme-christmas-v161 .card-head{background:linear-gradient(105deg,rgba(34,109,65,.24),transparent 65%,rgba(170,35,48,.13))}
+body.theme-christmas-v161 .brand img{border-color:#d7b65d;box-shadow:0 0 12px rgba(215,182,93,.35)}
+body.theme-christmas-v161 .spray{z-index:2;opacity:.28;background-image:radial-gradient(circle,#fff 0 1px,transparent 2px),radial-gradient(circle,#fff 0 1.5px,transparent 2.5px);background-size:137px 173px,223px 251px;animation:lsd-dec-snow 26s linear infinite;mask-image:linear-gradient(90deg,#000,transparent 18%,transparent 82%,#000)}
+@keyframes lsd-dec-snow{to{background-position:40px 346px,-30px 502px}}
+@media(prefers-reduced-motion:reduce){body.theme-christmas-v161 .spray{animation:none}}
+
 @media(max-width:900px){.v119-gd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.v119-gd-grid{grid-template-columns:1fr}.seasonal-banner-v161{font-size:8px;letter-spacing:.9px}}
 </style>
