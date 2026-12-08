@@ -7,9 +7,11 @@ on:
         required: false
         type: string
   schedule:
-    - cron: '0 14 * * 2'
+    - cron: '17 13 * * 2'
+    - cron: '57 13 * * 2'
+    - cron: '37 14 * * 2'
 permissions:
-  contents: write
+ contents: write
 concurrency:
   group: lsd-recap-publish
   cancel-in-progress: false
