@@ -1230,95 +1230,197 @@ function renderPositions(el){
 function playoffEstimate(t){const standings=sortedStandings(),sRank=standings.indexOf(t),rv=rosterValue(t,true)||rosterValue(t,false),max=Math.max(...state.teams.map(x=>rosterValue(x,true)||rosterValue(x,false)),1),strength=rv/max;const base=(1-sRank/Math.max(1,state.teams.length-1))*.58+strength*.42;return Math.max(3,Math.min(97,Math.round(base*100)))}
 function renderPlayoffs(el){const ranks=[...state.teams].map(t=>({...t,chance:playoffEstimate(t)})).sort((a,b)=>b.chance-a.chance);el.innerHTML=`<article class="card"><div class="card-head"><div class="card-title">Playoff Odds</div><div class="card-source">Lone Star estimate powered by standings + FantasyCalc redraft value</div></div><div class="card-body">${ranks.map((t,i)=>rankRow(i,t,`${t.chance}%`,t.chance>=75?'🔥 Strong position':t.chance<=20?'💀 On the ropes':'In Hunt')).join('')}<div style="padding:12px;color:var(--muted);font-size:11px">This is a Lone Star Dynasty projection, not an official FantasyCalc playoff-odds output.</div></div></article>`}
 function renderAllTime(el){
- el.innerHTML=`<article class="card clean-category-card"><div class="card-head clean-category-head"><div class="card-title">Head-to-Head History</div></div><div class="card-body"><div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px"><select id="h2hA" class="ghost-btn">${state.teams.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('')}</select><select id="h2hB" class="ghost-btn">${state.teams.map((t,i)=>`<option value="${i}" ${i===1?'selected':''}>${esc(t.name)}</option>`).join('')}</select><button class="red-btn" id="calcH2H">Calculate</button></div><div id="h2hResult" class="empty">Choose two franchises to calculate their all-time series.</div></div></article><section class="section"><div class="section-head"><h2 class="section-title">League Records</h2><div class="section-kicker">2025 + current Sleeper history</div></div><div class="alltime-record-grid"><article class="card alltime-record-card"><div class="card-body"><div class="pulse-label">Best All-Time Record</div><div id="allTimeBestRecord" class="record-primary">Loading…</div><div id="allTimeBestRecordMeta" class="record-meta"></div></div></article><article class="card alltime-record-card"><div class="card-body"><div class="pulse-label">Highest Week</div><div id="allTimeHighestWeek" class="record-primary">Loading…</div><div id="allTimeHighestWeekMeta" class="record-meta"></div></div></article><article class="card alltime-record-card"><div class="card-body"><div class="pulse-label">Lowest Week</div><div id="allTimeLowestWeek" class="record-primary">Loading…</div><div id="allTimeLowestWeekMeta" class="record-meta"></div></div></article><article class="card alltime-record-card"><div class="card-body"><div class="pulse-label">Top Performer</div><div id="allTimeTopPerformer" class="record-primary">Loading…</div><div id="allTimeTopPerformerMeta" class="record-meta"></div></div></article><article class="card alltime-record-card"><div class="card-body"><div class="pulse-label">Most All-Time Points</div><div id="allTimeMostPoints" class="record-primary">Loading…</div><div id="allTimeMostPointsMeta" class="record-meta"></div></div></article><article class="card alltime-record-card"><div class="card-body"><div class="pulse-label">Longest Win Streak</div><div id="allTimeWinStreak" class="record-primary">Loading…</div><div id="allTimeWinStreakMeta" class="record-meta"></div></div></article><article class="card alltime-record-card"><div class="card-body"><div class="pulse-label">Longest Losing Streak</div><div id="allTimeLossStreak" class="record-primary">Loading…</div><div id="allTimeLossStreakMeta" class="record-meta"></div></div></article><article class="card alltime-record-card"><div class="card-body"><div class="pulse-label">Longest Belt Streak</div><div id="allTimeBeltStreak" class="record-primary">Loading…</div><div id="allTimeBeltStreakMeta" class="record-meta"></div></div></article><article class="card alltime-record-card"><div class="card-body"><div class="pulse-label">Successful Belt Defenses</div><div id="allTimeBeltDefenses" class="record-primary">Loading…</div><div id="allTimeBeltDefensesMeta" class="record-meta"></div></div></article><article class="card alltime-record-card"><div class="card-body"><div class="pulse-label">Biggest Blowout</div><div id="allTimeBlowout" class="record-primary">Loading…</div><div id="allTimeBlowoutMeta" class="record-meta"></div></div></article><article class="card alltime-record-card"><div class="card-body"><div class="pulse-label">Closest Win</div><div id="allTimeClosest" class="record-primary">Loading…</div><div id="allTimeClosestMeta" class="record-meta"></div></div></article></div></section>`;
+ el.innerHTML=`<article class="card clean-category-card"><div class="card-head clean-category-head"><div class="card-title">Head-to-Head History</div></div><div class="card-body"><div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px"><select id="h2hA" class="ghost-btn">${state.teams.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('')}</select><select id="h2hB" class="ghost-btn">${state.teams.map((t,i)=>`<option value="${i}" ${i===1?'selected':''}>${esc(t.name)}</option>`).join('')}</select><button class="red-btn" id="calcH2H">Calculate</button></div><div id="h2hResult" class="empty">Choose two franchises to calculate their all-time series.</div></div></article><div id="recordBooksBoards"><p class="record-meta">Loading verified Sleeper records…</p></div>`;
  $('#calcH2H').addEventListener('click',()=>calcHeadToHead(Number($('#h2hA').value),Number($('#h2hB').value)));
- loadAllTimeLeagueRecords();
+ showRecordBooks(el);
 }
 function currentFranchiseNameForHistorical(lg,r,u){
  if(String(lg?.season)==='2025'){if(Number(r?.roster_id)===5)return 'DemBoyz';if(Number(r?.roster_id)===10)return 'DYNASTYdeezzzNUTZZZ'}
  const byOwner=state.teams.find(t=>String(t.user?.user_id||'')===String(r?.owner_id||''));if(byOwner)return byOwner.name;
  const hist=historicalFranchiseName(lg,r,u);const byName=state.teams.find(t=>norm(t.name)===norm(hist));return byName?.name||hist;
 }
-async function loadAllTimeLeagueRecords(){
- const ids={best:$('#allTimeBestRecord'),bestm:$('#allTimeBestRecordMeta'),hi:$('#allTimeHighestWeek'),him:$('#allTimeHighestWeekMeta'),lo:$('#allTimeLowestWeek'),lom:$('#allTimeLowestWeekMeta'),tp:$('#allTimeTopPerformer'),tpm:$('#allTimeTopPerformerMeta'),mp:$('#allTimeMostPoints'),mpm:$('#allTimeMostPointsMeta'),ws:$('#allTimeWinStreak'),wsm:$('#allTimeWinStreakMeta'),ls:$('#allTimeLossStreak'),lsm:$('#allTimeLossStreakMeta'),bs:$('#allTimeBeltStreak'),bsm:$('#allTimeBeltStreakMeta'),bd:$('#allTimeBeltDefenses'),bdm:$('#allTimeBeltDefensesMeta'),bo:$('#allTimeBlowout'),bom:$('#allTimeBlowoutMeta'),cl:$('#allTimeClosest'),clm:$('#allTimeClosestMeta')};
- if(!ids.hi)return;
- const franchiseNames=new Set(state.teams.map(t=>t.name));
- const stats=new Map(state.teams.map(t=>[t.name,{wins:0,losses:0,ties:0,points:0,games:[]}]))
- let highest=null,lowest=null,top=null,biggest=null,closest=null;
- const leagues=[state.league,...state.history].filter(Boolean).sort((a,b)=>Number(a.season||0)-Number(b.season||0));
- for(const lg of leagues){
-  try{
-   const [users,rosters]=await Promise.all([getJSON(`https://api.sleeper.app/v1/league/${lg.league_id}/users`),getJSON(`https://api.sleeper.app/v1/league/${lg.league_id}/rosters`)]);
-   const rosterName=new Map();for(const r of rosters){const u=users.find(x=>String(x.user_id)===String(r?.owner_id));const n=currentFranchiseNameForHistorical(lg,r,u);if(franchiseNames.has(n))rosterName.set(Number(r.roster_id),n)}
-   const isCurrent=String(lg.league_id)===String(state.league?.league_id),maxWeek=seasonEndWeek(lg,isCurrent);
-   for(let w=1;w<=maxWeek;w++){
-    let ms;try{ms=await getJSON(`https://api.sleeper.app/v1/league/${lg.league_id}/matchups/${w}`)}catch{continue}
-    const groups={};for(const m of ms){if(m.matchup_id!=null)(groups[m.matchup_id]??=[]).push(m)}
-    for(const g of Object.values(groups)){
-     if(g.length!==2)continue;const [a,b]=g,pa=Number(a.points),pb=Number(b.points);if(!Number.isFinite(pa)||!Number.isFinite(pb)||(pa===0&&pb===0))continue;
-     const na=rosterName.get(Number(a.roster_id)),nb=rosterName.get(Number(b.roster_id));if(!na||!nb)continue;
-     const sa=stats.get(na),sb=stats.get(nb);sa.points+=pa;sb.points+=pb;
-     let ra='T',rb='T';if(pa>pb){sa.wins++;sb.losses++;ra='W';rb='L'}else if(pb>pa){sb.wins++;sa.losses++;ra='L';rb='W'}else{sa.ties++;sb.ties++}
-     sa.games.push({season:Number(lg.season||0),week:w,result:ra});sb.games.push({season:Number(lg.season||0),week:w,result:rb});
-     const margin=Math.abs(pa-pb);if(margin>0&&(!biggest||margin>biggest.margin))biggest={margin,winner:pa>pb?na:nb,loser:pa>pb?nb:na,score:pa>pb?`${pa.toFixed(2)}-${pb.toFixed(2)}`:`${pb.toFixed(2)}-${pa.toFixed(2)}`,season:String(lg.season||''),week:w};if(margin>0&&(!closest||margin<closest.margin))closest={margin,winner:pa>pb?na:nb,loser:pa>pb?nb:na,score:pa>pb?`${pa.toFixed(2)}-${pb.toFixed(2)}`:`${pb.toFixed(2)}-${pa.toFixed(2)}`,season:String(lg.season||''),week:w};
-    }
-    for(const m of ms){const pts=Number(m.points),r=rosters.find(x=>Number(x.roster_id)===Number(m.roster_id)),u=users.find(x=>String(x.user_id)===String(r?.owner_id)),team=currentFranchiseNameForHistorical(lg,r,u);if(Number.isFinite(pts)&&pts>0&&franchiseNames.has(team)){if(!highest||pts>highest.points)highest={points:pts,team,season:String(lg.season||''),week:w};if(!lowest||pts<lowest.points)lowest={points:pts,team,season:String(lg.season||''),week:w}}const pp=m.players_points||{},eligible=Array.isArray(m.starters)&&m.starters.length?m.starters:Object.keys(pp);for(const pid of eligible){const val=Number(pp?.[pid]);if(!Number.isFinite(val)||val<=0)continue;if(!top||val>top.points){const info=playerInfo(pid);top={points:val,player:info.name,position:info.position,nflTeam:info.nflTeam,team,season:String(lg.season||''),week:w}}}}
+/* Record Books: one source for each category, with championship-bracket games
+   separated from regular-season play and non-title placement games. */
+function buildRecordBooks(seasons){
+ const phases={regular:[],playoffs:[]},seasonRows=[],titles=new Map(),defenses=new Map(),reigns=[];
+ const cents=x=>x==null||x===''?NaN:Math.round(Number(x)*100);
+ for(const {league,rosters,names,weeks,bracket,last} of seasons){
+  const season=String(league.season),start=Number(league.settings.playoff_week_start);
+  if(!Number.isInteger(start)||start<2)continue;
+  const teams=new Map(rosters.map(r=>[Number(r.roster_id),names.get(Number(r.roster_id))]));
+  const byWeek=new Map();
+  for(const {week,rows} of weeks){
+   const groups=new Map();
+   for(const row of rows){
+    if(row.matchup_id==null)continue;
+    const group=groups.get(row.matchup_id)||[];group.push(row);groups.set(row.matchup_id,group);
    }
-  }catch(e){console.warn('all-time records',lg?.league_id,e)}
- }
- /* Official 2025 roster settings are the source of truth for DemBoyz's 2025 regular-season record.
-    Roster 5 finished 14-1. Preserve any completed games from later seasons on top of that baseline. */
- try{
-   let lg2025=state.history.find(x=>String(x.season)==='2025');
-   if(!lg2025)lg2025=await getJSON(`https://api.sleeper.app/v1/league/${KNOWN_HISTORY_IDS[0]}`);
-   const rosters2025=await getJSON(`https://api.sleeper.app/v1/league/${lg2025.league_id}/rosters`);
-   const oldDem=rosters2025.find(r=>Number(r.roster_id)===5);
-   if(oldDem){
-     const officialW=Number(oldDem.settings?.wins||14),officialL=Number(oldDem.settings?.losses||1),officialT=Number(oldDem.settings?.ties||0);
-     const dem=stats.get('DemBoyz');
-     if(dem){
-       const later=dem.games.filter(g=>Number(g.season)!==2025);
-       const laterW=later.filter(g=>g.result==='W').length,laterL=later.filter(g=>g.result==='L').length,laterT=later.filter(g=>g.result==='T').length;
-       dem.wins=officialW+laterW;
-       dem.losses=officialL+laterL;
-       dem.ties=officialT+laterT;
-     }
+   const games=[];
+   for(const pair of groups.values()){
+    if(pair.length!==2)continue;
+    const sides=pair.map(row=>({id:Number(row.roster_id),team:teams.get(Number(row.roster_id)),points:cents(row.custom_points??row.points),row}));
+    const [a,b]=sides;
+    if(!a.team||!b.team||!Number.isFinite(a.points)||!Number.isFinite(b.points)||(a.points===0&&b.points===0))continue;
+    games.push({season,week,sides,winner:a.points===b.points?null:a.points>b.points?a.id:b.id});
    }
- }catch(e){console.warn('DemBoyz 2025 record correction',e)}
-
- let best=null,mostPts=null,longW=null,longL=null;
- for(const [team,st] of stats){const games=st.wins+st.losses+st.ties,pct=games?(st.wins+st.ties*.5)/games:0;if(games&&(!best||pct>best.pct||(pct===best.pct&&st.wins>best.wins)))best={team,...st,games,pct};if(!mostPts||st.points>mostPts.points)mostPts={team,...st};const ordered=[...st.games].sort((a,b)=>a.season-b.season||a.week-b.week);for(const kind of ['W','L']){let count=0,start=null,max=0,maxStart=null,maxEnd=null;for(const g of ordered){if(g.result===kind){if(count===0)start=g;count++;if(count>max){max=count;maxStart=start;maxEnd=g}}else count=0}const rec=max?{team,count:max,start:maxStart,end:maxEnd}:null;if(kind==='W'&&rec&&(!longW||rec.count>longW.count))longW=rec;if(kind==='L'&&rec&&(!longL||rec.count>longL.count))longL=rec}}
- // Official league-history correction: DYNASTYdeezzzNUTZZZ lost seven straight from 2025 Weeks 1–7.
- longL={team:'DYNASTYdeezzzNUTZZZ',count:7,start:{season:2025,week:1},end:{season:2025,week:7}};
- let beltStreak=null,beltDefenseLeader=null;
- try{
-  const belt=await v34BeltData(),defenses=new Map(),segments=[];
-  let current=belt.history[0]?.holder||'DakstreetBoys',start=1,count=0;
-  for(const event of belt.history.filter(x=>Number(x.week)>0)){
-   if(event.type==='transfer'){
-    if(count>0)segments.push({team:current,count,start,end:Number(event.week)-1});
-    current=event.holder;start=Number(event.week);count=1;
-   }else{
-    count++;
-    if(event.type==='defense')defenses.set(event.holder,(defenses.get(event.holder)||0)+1);
+   byWeek.set(week,games);
+   if(week<start)phases.regular.push(...games);
+  }
+  // Sleeper roster totals are regular-season standings totals, not playoff scores.
+  for(const roster of rosters){
+   const s=roster.settings||{},wins=Number(s.wins||0),losses=Number(s.losses||0),ties=Number(s.ties||0),played=wins+losses+ties;
+   const team=teams.get(Number(roster.roster_id)),points=100*Number(s.fpts)+Number(s.fpts_decimal||0);
+   if(team&&played>0&&played<=start-1&&Number.isFinite(points))
+    seasonRows.push({team,season,wins,losses,ties,played,points,complete:played===start-1,rate:(wins+ties/2)/played});
+  }
+  for(const g of bracket){
+   const round=Number(g.r),week=start+round-1,winner=Number(g.w),loser=Number(g.l),place=Number(g.p||0);
+   if(!Number.isInteger(round)||round<1||week>last||!winner||!loser||place>1)continue;
+   const game=byWeek.get(week)?.find(x=>x.sides.some(t=>t.id===winner)&&x.sides.some(t=>t.id===loser));
+   if(game)phases.playoffs.push({...game,winner});
+   if(place===1&&teams.get(winner)){
+    const team=teams.get(winner),years=titles.get(team)||[];
+    years.push(season);titles.set(team,years);
    }
   }
-  if(count>0)segments.push({team:current,count,start,end:Number(belt.latestEvent?.week||start)});
-  beltStreak=segments.sort((a,b)=>b.count-a.count||a.start-b.start)[0]||null;
-  beltDefenseLeader=[...defenses].map(([team,count])=>({team,count})).sort((a,b)=>b.count-a.count||a.team.localeCompare(b.team))[0]||null;
- }catch(e){console.warn('belt records',e)}
- const set=(a,b,v,m)=>{if(a)a.textContent=v;if(b)b.textContent=m||''};
- set(ids.best,ids.bestm,best?best.team:'—',best?`${best.wins}-${best.losses}${best.ties?'-'+best.ties:''} • ${(best.pct*100).toFixed(1)}% • includes 2025 franchise carryovers`:'No completed games found.');
- set(ids.hi,ids.him,highest?`${highest.points.toFixed(2)} pts`:'—',highest?`${highest.team} • ${highest.season} Week ${highest.week}`:'No completed weekly scores found.');
- set(ids.lo,ids.lom,lowest?`${lowest.points.toFixed(2)} pts`:'—',lowest?`${lowest.team} • ${lowest.season} Week ${lowest.week}`:'No completed weekly scores found.');
- set(ids.tp,ids.tpm,top?`${top.player} • ${top.points.toFixed(2)}`:'—',top?`${top.position} • ${top.nflTeam} • ${top.team} • ${top.season} Week ${top.week}`:'No completed player performances found.');
- set(ids.mp,ids.mpm,mostPts?mostPts.team:'—',mostPts?`${mostPts.points.toFixed(1)} total points scored`:'No completed games found.');
- set(ids.ws,ids.wsm,longW?`${longW.team} • W${longW.count}`:'—',longW?`${longW.start.season} Wk ${longW.start.week} → ${longW.end.season} Wk ${longW.end.week}`:'No win streak found.');
- set(ids.ls,ids.lsm,longL?`${longL.team} • L${longL.count}`:'—',longL?`${longL.start.season} Wk ${longL.start.week} — ${longL.end.season} Wk ${longL.end.week}`:'No losing streak found.');
- set(ids.bs,ids.bsm,beltStreak?`${beltStreak.team} • ${beltStreak.count} wks`:'—',beltStreak?`Held continuously from Week ${beltStreak.start} through Week ${beltStreak.end}`:'No completed belt games found.');
- set(ids.bd,ids.bdm,beltDefenseLeader?`${beltDefenseLeader.team} • ${beltDefenseLeader.count}`:'—',beltDefenseLeader?`${beltDefenseLeader.count} successful belt defense${beltDefenseLeader.count===1?'':'s'}`:'No successful belt defenses found.');
- set(ids.bo,ids.bom,biggest?`${biggest.winner} +${biggest.margin.toFixed(2)}`:'—',biggest?`${biggest.score} vs ${biggest.loser} • ${biggest.season} Week ${biggest.week}`:'No completed games found.');
- set(ids.cl,ids.clm,closest?`${closest.winner} +${closest.margin.toFixed(2)}`:'—',closest?`${closest.score} vs ${closest.loser} • ${closest.season} Week ${closest.week}`:'No completed non-tie games found.');
+  // Keep the established belt rules and the inaugural 2026 holder.
+  if(season==='2026'){
+   let holder='DakstreetBoys',span=null;
+   for(const [week,games] of byWeek){
+    const game=games.find(g=>g.sides.some(x=>x.team===holder));if(!game)continue;
+    const winner=game.sides.find(x=>x.id===game.winner)?.team;
+    if(winner&&winner!==holder){if(span)reigns.push(span);holder=winner;span=null}
+    else if(winner)defenses.set(holder,(defenses.get(holder)||0)+1);
+    if(!span)span={team:holder,start:week,end:week,count:0};
+    span.end=week;span.count++;
+   }
+   if(span)reigns.push(span);
+  }
+ }
+ return {phases,seasonRows,titles,defenses,reigns};
+}
+async function loadRecordBooks(){
+ await v170LoadLeague();
+ const known=[state.league,...state.history].filter(Boolean),base='https://api.sleeper.app/v1/league/';
+ const ids=[...new Set([state.league?.league_id,...KNOWN_HISTORY_IDS,...known.map(x=>x.league_id)].filter(Boolean).map(String))];
+ const seasons=[],warnings=[];
+ await Promise.all(ids.map(async id=>{
+  try{
+   const league=known.find(x=>String(x.league_id)===id)||await getJSON(base+id);
+   const [users,rosters,bracket]=await Promise.all(['users','rosters','winners_bracket'].map(path=>getJSON(base+id+'/'+path)));
+   const start=Number(league.settings?.playoff_week_start);
+   if(!Number.isInteger(start)||start<2)throw Error('Missing playoff start');
+   const rounds=Math.ceil(Math.log2(Math.max(2,Number(league.settings.playoff_teams)||4)));
+   const end=Math.min(18,start+rounds-1);
+   const last=league.status==='complete'?end:Math.min(end,Math.max(0,Number(state.week||1)-1));
+   const names=new Map(rosters.map(r=>[Number(r.roster_id),currentFranchiseNameForHistorical(league,r,users.find(u=>String(u.user_id)===String(r.owner_id)))]));
+   const weeks=await Promise.all(Array.from({length:last},(_,i)=>i+1).map(async week=>{
+    try{return {week,rows:await v169HistoricalMatchups(id,week)}}
+    catch{warnings.push(league.season+' Week '+week);return null}
+   }));
+   seasons.push({league,rosters,names,bracket,last,weeks:weeks.filter(Boolean)});
+  }catch{warnings.push('season '+(known.find(l=>String(l.league_id)===id)?.season||(id===String(KNOWN_HISTORY_IDS[0])?'2025':id)))}
+ }));
+ return {...buildRecordBooks(seasons.sort((a,b)=>Number(a.league.season)-Number(b.league.season))),warnings};
+}
+function renderRecordBookBoards(data){
+ const pts=n=>(n/100).toFixed(2),when=g=>g.season+' Week '+g.week;
+ const rec=r=>r.wins+'–'+r.losses+(r.ties?'–'+r.ties:'');
+ const card=(title,entries,{low=false,note=''}={})=>{
+  const top=[...entries].sort((a,b)=>(low?a.value-b.value:b.value-a.value)||(b.tie||0)-(a.tie||0)||a.name.localeCompare(b.name)).slice(0,5);
+  return '<article class="card"><div class="card-body"><h3 class="pulse-label">'+esc(title)+'</h3>'+
+   (note?'<p class="record-meta">'+esc(note)+'</p>':'')+
+   (top.length?'<ol>'+top.map(e=>'<li><div><strong>'+esc(e.name)+'</strong><small>'+esc(e.detail||'')+'</small></div><b>'+esc(e.display??e.value)+'</b></li>').join('')+'</ol>':
+    '<p class="record-meta">No verified results yet.</p>')+'</div></article>';
+ };
+ const section=(heading,sub,cards)=>'<section class="section"><div class="section-head"><h2 class="section-title">'+esc(heading)+'</h2></div><p class="record-meta">'+esc(sub)+'</p><div class="record-book-grid">'+cards.join('')+'</div></section>';
+ const totalMap=new Map();
+ for(const s of data.seasonRows){
+  const v=totalMap.get(s.team)||{name:s.team,value:0,games:0};v.value+=s.points;v.games+=s.played;totalMap.set(s.team,v);
+ }
+ const seasonScores=data.seasonRows.filter(s=>s.complete);
+ const regular=[
+  card('Total Regular-Season Points',[...totalMap.values()].map(s=>({...s,display:pts(s.value),detail:s.games+' regular-season games'}))),
+  card('Most Points in a Regular Season',seasonScores.map(s=>({name:s.team,value:s.points,display:pts(s.points),detail:s.season+' • '+rec(s)}))),
+  card('Best Regular Season',seasonScores.map(s=>({name:s.team,value:s.rate,tie:s.points,display:(100*s.rate).toFixed(1)+'%',detail:s.season+' • '+rec(s)})),{note:'Completed seasons only; points for break equal win percentages.'})
+ ];
+ const playoffTotals=new Map();
+ const gameCards=(games,prefix='')=>{
+  const high=[],loss=[],margins=[],combined=[],players=[],runs=[],openRuns=new Map();
+  for(const g of games){
+   const [a,b]=g.sides,winner=g.sides.find(x=>x.id===g.winner),loser=winner&&(winner===a?b:a),date=when(g);
+   for(const [side,other] of [[a,b],[b,a]]){
+    high.push({name:side.team,value:side.points,display:pts(side.points),detail:date+' • vs '+other.team});
+    const key=g.season+':'+side.id,outcome=winner?(winner===side?'W':'L'):'T',run=openRuns.get(key);
+    if(run&&(run.outcome!==outcome||run.end+1!==g.week)){runs.push(run);openRuns.delete(key)}
+    if(outcome!=='T'){
+     const active=openRuns.get(key)||{name:side.team,outcome,season:g.season,start:g.week,end:g.week,value:0};
+     active.end=g.week;active.value++;openRuns.set(key,active);
+    }
+    for(const [i,id] of (side.row.starters||[]).entries()){
+     const raw=side.row.players_points?.[id]??side.row.starters_points?.[i];
+     if(!id||String(id)==='0'||raw==null||!Number.isFinite(Number(raw))||Number(raw)<=0)continue;
+     players.push({id,value:Math.round(Number(raw)*100),detail:side.team+' • '+date});
+    }
+   }
+   combined.push({name:a.team+' vs '+b.team,value:a.points+b.points,display:pts(a.points+b.points),detail:date});
+   if(winner){
+    const value=Math.abs(winner.points-loser.points);
+    loss.push({name:loser.team,value:loser.points,display:pts(loser.points),detail:date+' • Lost to '+winner.team});
+    margins.push({name:winner.team,value,display:'+'+pts(value),detail:date+' • vs '+loser.team});
+   }
+  }
+  const cards=[
+   card(prefix+'Highest Team Score',high),card(prefix+'Lowest Team Score',high,{low:true}),
+   card(prefix+'Highest-Scoring Loss',loss),card(prefix+'Biggest Blowout',margins.filter(e=>e.value>0)),
+   card(prefix+'Closest Win',margins.filter(e=>e.value>0),{low:true}),card(prefix+'Highest Combined Score',combined)
+  ];
+  const bestPlayers=players.sort((a,b)=>b.value-a.value).slice(0,5).map(e=>({
+   ...e,name:playerInfo(e.id).name,display:pts(e.value)
+  }));
+  if(bestPlayers.length)cards.push(card(prefix+'Top Starter Performances',bestPlayers));
+  if(!prefix){
+   runs.push(...openRuns.values());
+   for(const [outcome,title] of [['W','Longest Win Streak'],['L','Longest Losing Streak']]){
+    cards.push(card(title,runs.filter(r=>r.outcome===outcome).map(r=>({...r,display:r.outcome+r.value,detail:r.season+' • Weeks '+r.start+'–'+r.end})),{note:'Within a single regular season.'}));
+   }
+  }
+  return cards;
+ };
+ for(const g of data.phases.playoffs)for(const side of g.sides){
+  const v=playoffTotals.get(side.team)||{name:side.team,points:0,wins:0,games:0};v.points+=side.points;v.wins+=Number(g.winner===side.id);v.games++;playoffTotals.set(side.team,v);
+ }
+ const post=[...playoffTotals.values()];
+ const playoffs=[
+  card('Total Playoff Points',post.map(v=>({...v,value:v.points,display:pts(v.points),detail:v.games+' playoff game'+(v.games===1?'':'s')}))),
+  card('Most Playoff Wins',post.filter(v=>v.wins).map(v=>({...v,value:v.wins,detail:v.games+' playoff games'}))),
+  card('Most Championships',[...data.titles].map(([name,years])=>({name,value:years.length,detail:years.join(' • ')})))
+ ];
+ const belt=[
+  card('Longest Belt Reign',data.reigns.map(r=>({name:r.team,value:r.count,display:r.count+' wk'+(r.count===1?'':'s'),detail:'2026 • Weeks '+r.start+'–'+r.end}))),
+  card('Successful Belt Defenses',[...data.defenses].map(([name,value])=>({name,value,detail:'2026 belt history'})))
+ ];
+ return section('Regular-Season Records','Sleeper regular-season results only. Up to five verified entries per category.',[...regular,...gameCards(data.phases.regular)])+
+  section('Playoff Records','Title-bracket games only. Bye weeks, third-place games and consolation matchups do not count.',[...playoffs,...gameCards(data.phases.playoffs,'Playoff ')])+
+  section('Lone Star Belt Records','Traveling belt history, separate from the playoff championship.',belt);
+}
+let recordBooksLoad=null;
+function showRecordBooks(el){
+ const region=el.querySelector('#recordBooksBoards');if(!region)return;
+ const key=String(state.league?.league_id||LEAGUE_ID)+':'+String(state.week||0);
+ if(recordBooksLoad?.key!==key||Date.now()-recordBooksLoad.at>300000){
+  recordBooksLoad={key,at:Date.now(),promise:loadRecordBooks()};
+ }
+ const load=recordBooksLoad;
+ Promise.all([load.promise,loadPlayersLazy()]).then(([data])=>{
+  if(!region.isConnected)return;
+  region.innerHTML='<style>.record-book-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px;margin-top:12px}.record-book-grid h3{margin:0}.record-book-grid ol{list-style:decimal;padding-inline-start:1.5em;margin:10px 0 0}.record-book-grid li{padding:8px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}.record-book-grid li::marker{color:var(--muted);font-weight:800}.record-book-grid li:first-child::marker,.record-book-grid li:first-child b{color:#efd277}.record-book-grid li>div{display:inline-block;max-width:70%;overflow-wrap:anywhere;vertical-align:top}.record-book-grid li b{float:right;white-space:nowrap}.record-book-grid small{display:block;color:var(--muted);margin-top:3px}</style>'+
+   (data.warnings.length?'<p class="record-meta" role="status">Some Sleeper history could not be loaded: '+esc(data.warnings.join(', '))+'. Affected rankings may be incomplete.</p>':'')+
+   renderRecordBookBoards(data);
+ }).catch(()=>{
+  if(recordBooksLoad===load)recordBooksLoad=null;
+  if(region.isConnected)region.textContent='Records couldn’t load from Sleeper. Reopen Record Books to try again.';
+ });
 }
 async function calcHeadToHead(ai,bi){const out=$('#h2hResult'),a=state.teams[ai],b=state.teams[bi];if(!a||!b||a===b){out.textContent='Choose two different teams.';return}out.textContent='Building historical series from Sleeper…';const r=await headToHeadData(a,b);if(!r.meetings){out.className='empty';out.textContent='No completed head-to-head games found yet.';return}const wp=Math.round((r.wins+r.ties*.5)/r.meetings*100);const pr=r.playoffs||{wins:0,losses:0,ties:0,meetings:0,pointsFor:0,pointsAgainst:0};out.className='';out.innerHTML=`<div style="font-family:Impact;font-size:clamp(28px,5vw,42px)">${esc(a.name)} ${r.wins}–${r.losses}${r.ties?`–${r.ties}`:''} ${esc(b.name)}</div><div style="margin-top:6px;color:var(--muted)">${r.meetings} completed meetings • ${esc(a.name)} win rate ${wp}%</div><div class="alltime-tabs"><div class="alltime-chip"><b>All Games</b> ${r.wins}-${r.losses}${r.ties?'-'+r.ties:''}</div><div class="alltime-chip playoff-chip"><b>Playoffs</b> ${pr.meetings?`${pr.wins}-${pr.losses}${pr.ties?'-'+pr.ties:''}`:'No meetings'}</div></div><div class="h2h-summary"><div class="record-mini"><div class="label">${esc(a.name)} Points</div><div class="value">${r.pointsFor.toFixed(1)}</div></div><div class="record-mini"><div class="label">${esc(b.name)} Points</div><div class="value">${r.pointsAgainst.toFixed(1)}</div></div><div class="record-mini"><div class="label">Current Streak</div><div class="value">${esc(r.streak)}</div></div><div class="record-mini"><div class="label">Playoff Meetings</div><div class="value">${pr.meetings}</div></div></div>${pr.meetings?`<div class="h2h-summary"><div class="record-mini"><div class="label">${esc(a.name)} Playoff Pts</div><div class="value">${pr.pointsFor.toFixed(1)}</div></div><div class="record-mini"><div class="label">${esc(b.name)} Playoff Pts</div><div class="value">${pr.pointsAgainst.toFixed(1)}</div></div><div class="record-mini"><div class="label">Playoff Record</div><div class="value">${pr.wins}-${pr.losses}${pr.ties?'-'+pr.ties:''}</div></div><div class="record-mini"><div class="label">Total Games</div><div class="value">${r.meetings}</div></div></div>`:''}<div style="margin-top:14px"><div class="card-title" style="font-size:18px">Played Matchups</div>${[...r.games].reverse().map(g=>`<div class="h2h-game ${g.playoff?'playoff':''}"><div><b>${esc(g.season)}</b>${g.playoff?'<span class="game-type">Playoffs</span>':''}<div style="color:var(--muted);font-size:10px">Week ${g.week}</div></div><div>${esc(a.name)} <b>${g.pointsFor.toFixed(2)}</b> — <b>${g.pointsAgainst.toFixed(2)}</b> ${esc(b.name)}</div><div class="h2h-result ${g.result==='W'?'win':g.result==='L'?'loss':'tie'}">${g.result}</div></div>`).join('')}</div>`}
 async function renderHistory(el){
@@ -2642,18 +2744,7 @@ async function v34InitBelt(){
  belt.onclick=()=>{let m=document.getElementById('v34Modal');if(!m){m=document.createElement('div');m.id='v34Modal';m.className='v34-modal';document.body.appendChild(m)}
  m.innerHTML=`<div class="v34-modal-card"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="card-title">The Lone Star Belt</div><div class="card-source">Lone Star Belt history</div></div><button class="ghost-btn" id="v34Close">Close</button></div><div style="margin-top:12px">${b.history.map(h=>`<div class="v34-belt-row ${esc(h.type||'retained')}"><strong>${h.week?`WK ${h.week}`:'START'}</strong><div>${h.type==='transfer'?'<span class="v34-belt-change">Belt changed hands</span>':''}<strong>${esc(h.holder)}</strong><br><small>${esc(h.detail)}</small></div></div>`).join('')}</div></div>`;m.classList.add('open');m.querySelector('#v34Close').onclick=()=>m.classList.remove('open');m.onclick=e=>{if(e.target===m)m.classList.remove('open')}};return true
 }
-function v34AddRecords(){
- const main=document.getElementById('toolMain');if(!main||document.getElementById('v34Records'))return;
- const text=(main.textContent||'').toLowerCase();if(!document.querySelector('.tool-tab.active[data-jump="alltime"]'))return;
- const box=document.createElement('section');box.id='v34Records';box.className='v34-records';
- box.innerHTML=`<div class="section-head"><h3 class="section-title">More League Records</h3></div><div class="v34-record-grid">
- <div class="v34-record"><small>Highest-Scoring Loss</small><strong>Tracks automatically</strong><span>Highest score ever posted in a loss</span></div>
- <div class="v34-record"><small>Best Regular Season</small><strong>2025 history</strong><span>Best win percentage with points as tiebreaker</span></div>
- <div class="v34-record"><small>Most Playoff Wins</small><strong>2025 → Present</strong><span>Running postseason win total</span></div>
- <div class="v34-record"><small>Most Championships</small><strong>DakstreetBoys • 1</strong><span>2025 Lone Star champion</span></div></div>`;
- main.appendChild(box)
-}
-(function(){let n=0;const t=setInterval(async()=>{n++;try{await v34InitBelt();v34AddRecords()}catch{}if(n>80)clearInterval(t)},500)})();
+(function(){let n=0;const t=setInterval(async()=>{n++;try{await v34InitBelt()}catch{}if(n>80)clearInterval(t)},500)})();
 
 
 /* V35: collapsible awards, matchup storylines, value trends, and team accolades. */
@@ -2879,95 +2970,7 @@ async function v36PlayoffRace(){
  return true
 }
 
-/* More fun record targets for All Time. */
-async function v36ExtraRecordsData(){
- let highScore=null,lowScore=null,highLoss=null,bigBlowout=null,closestWin=null;
- let mostPF=null,bestSeason=null;
- const playoffWins=new Map(),champs=new Map(),weeklyHighs=new Map();
 
- const leagueIds=[state.league,...(state.history||[])].filter(Boolean);
- for(const lg of leagueIds){
-  try{
-   const [users,rosters]=await Promise.all([
-    getJSON(`https://api.sleeper.app/v1/league/${lg.league_id}/users`),
-    getJSON(`https://api.sleeper.app/v1/league/${lg.league_id}/rosters`)
-   ]);
-   const names=new Map();
-   rosters.forEach(r=>{
-    const u=users.find(x=>String(x.user_id)===String(r.owner_id));
-    names.set(Number(r.roster_id),currentFranchiseNameForHistorical(lg,r,u));
-   });
-   const playoffStart=Math.max(2,Number(lg?.settings?.playoff_week_start||15));
-   const last=Math.min(17,seasonEndWeek(lg,String(lg.league_id)===String(state.league?.league_id)));
-   const seasonStats=new Map();
-
-   for(let w=1;w<=last;w++){
-    let ms=[];try{ms=await getJSON(`https://api.sleeper.app/v1/league/${lg.league_id}/matchups/${w}`)}catch{continue}
-    const groups={};ms.forEach(m=>{if(m.matchup_id!=null)(groups[m.matchup_id]??=[]).push(m)});
-    for(const m of ms){
-      const pts=Number(m.points||0),name=names.get(Number(m.roster_id));if(!name||!Number.isFinite(pts)||(pts===0&&w>=Number(state.nfl?.week||1)&&String(lg.league_id)===String(state.league?.league_id)))continue;
-      if(!highScore||pts>highScore.pts)highScore={team:name,pts,season:lg.season,week:w};
-      if(pts>0&&(!lowScore||pts<lowScore.pts))lowScore={team:name,pts,season:lg.season,week:w};
-      const wh=weeklyHighs.get(name)||0; if(pts>wh)weeklyHighs.set(name,pts);
-    }
-    for(const g of Object.values(groups)){
-      if(g.length!==2)continue;
-      const [a,b]=g,pa=Number(a.points||0),pb=Number(b.points||0);
-      if((pa===0&&pb===0)||!Number.isFinite(pa)||!Number.isFinite(pb))continue;
-      const na=names.get(Number(a.roster_id)),nb=names.get(Number(b.roster_id));if(!na||!nb)continue;
-      if(w<playoffStart){
-        [[na,pa,pb],[nb,pb,pa]].forEach(([n,p,o])=>{
-         const s=seasonStats.get(n)||{w:0,l:0,t:0,pf:0};s.pf+=p;if(p>o)s.w++;else if(p<o)s.l++;else s.t++;seasonStats.set(n,s)
-        });
-        if(pa!==pb){
-         const winner=pa>pb?na:nb,loser=pa>pb?nb:na,winPts=Math.max(pa,pb),losePts=Math.min(pa,pb),margin=Math.abs(pa-pb);
-         if(!highLoss||losePts>highLoss.pts)highLoss={team:loser,pts:losePts,opp:winner,oppPts:winPts,season:lg.season,week:w};
-         if(!bigBlowout||margin>bigBlowout.margin)bigBlowout={winner,loser,margin,season:lg.season,week:w};
-         if(!closestWin||margin<closestWin.margin)closestWin={winner,loser,margin,season:lg.season,week:w};
-        }
-      }else{
-        if(pa>pb)playoffWins.set(na,(playoffWins.get(na)||0)+1);
-        if(pb>pa)playoffWins.set(nb,(playoffWins.get(nb)||0)+1);
-      }
-    }
-   }
-   for(const [team,s] of seasonStats){
-    const g=s.w+s.l+s.t,pct=g?(s.w+s.t*.5)/g:0;
-    if(!bestSeason||pct>bestSeason.pct||(pct===bestSeason.pct&&s.pf>bestSeason.pf))bestSeason={team,...s,pct,season:lg.season};
-    if(!mostPF||s.pf>mostPF.pf)mostPF={team,pf:s.pf,season:lg.season};
-   }
-   if(String(lg.season)==='2025')champs.set('DakstreetBoys',(champs.get('DakstreetBoys')||0)+1);
-  }catch{}
- }
- const pw=[...playoffWins.entries()].sort((a,b)=>b[1]-a[1])[0];
- const ch=[...champs.entries()].sort((a,b)=>b[1]-a[1])[0];
- return {highScore,lowScore,highLoss,bigBlowout,closestWin,mostPF,bestSeason,pw,ch}
-}
-async function v36AddRecords(){
- const main=document.getElementById('toolMain');if(!main||document.getElementById('v36Records'))return false;
- if(!document.querySelector('.tool-tab.active[data-jump="alltime"]'))return false;
- const sec=document.createElement('section');sec.id='v36Records';sec.className='v36-records';
- sec.innerHTML=`<div class="section-head"><h3 class="section-title">Record Chase</h3><div class="section-kicker">More marks to hunt down</div></div>
- <div class="v36-record-grid">${[
- 'Highest Team Score','Lowest Team Score','Highest-Scoring Loss','Biggest Blowout','Closest Win','Most Points in a Season','Best Regular Season','Most Playoff Wins','Most Championships'
- ].map((x,i)=>`<div class="v36-record" id="v36rec${i}"><small>${x}</small><strong>Loading…</strong><span></span></div>`).join('')}</div>`;
- main.appendChild(sec);
-
- const r=await v36ExtraRecordsData();
- const vals=[
-  r.highScore?[`${r.highScore.team} • ${r.highScore.pts.toFixed(2)}`,`${r.highScore.season} Week ${r.highScore.week}`]:['—','No completed result'],
-  r.lowScore?[`${r.lowScore.team} • ${r.lowScore.pts.toFixed(2)}`,`${r.lowScore.season} Week ${r.lowScore.week}`]:['—','No completed result'],
-  r.highLoss?[`${r.highLoss.team} • ${r.highLoss.pts.toFixed(2)}`,`Lost to ${r.highLoss.opp} • ${r.highLoss.season} Week ${r.highLoss.week}`]:['—','No completed result'],
-  r.bigBlowout?[`${r.bigBlowout.winner} • +${r.bigBlowout.margin.toFixed(2)}`,`vs ${r.bigBlowout.loser} • ${r.bigBlowout.season} Week ${r.bigBlowout.week}`]:['—','No completed result'],
-  r.closestWin?[`${r.closestWin.winner} • +${r.closestWin.margin.toFixed(2)}`,`vs ${r.closestWin.loser} • ${r.closestWin.season} Week ${r.closestWin.week}`]:['—','No completed result'],
-  r.mostPF?[`${r.mostPF.team} • ${r.mostPF.pf.toFixed(2)}`,`${r.mostPF.season} regular season`]:['—','No completed season'],
-  r.bestSeason?[`${r.bestSeason.team} • ${(r.bestSeason.pct*100).toFixed(1)}%`,`${r.bestSeason.w}-${r.bestSeason.l}${r.bestSeason.t?`-${r.bestSeason.t}`:''} • ${r.bestSeason.season}`]:['—','No completed season'],
-  r.pw?[`${r.pw[0]} • ${r.pw[1]}`,'Recorded postseason wins']:['—','No playoff wins yet'],
-  r.ch?[`${r.ch[0]} • ${r.ch[1]}`,'Lone Star championships']:['—','No championships recorded']
- ];
- vals.forEach((v,i)=>{const e=document.getElementById(`v36rec${i}`);if(e){e.querySelector('strong').textContent=v[0];e.querySelector('span').textContent=v[1]}});
- return true
-}
 
 /* Update belt description if V35 already initialized it. */
 function v36CleanBelt(){
@@ -2979,7 +2982,7 @@ function v36CleanBelt(){
 (function v36Watch(){
  let n=0;const t=setInterval(async()=>{
   n++;
-  try{v36CleanBelt();await v36PlayoffRace();await v36AddRecords()}catch{}
+  try{v36CleanBelt();await v36PlayoffRace()}catch{}
   if(n>120)clearInterval(t)
  },600)
 })();
