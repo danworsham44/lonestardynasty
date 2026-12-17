@@ -1118,7 +1118,72 @@ function loadPlayersLazy(){
  return v170PlayersRequest;
 }
 async function loadHistoryLazy(){let league=state.league,chain=[],guard=0,seen=new Set([String(state.league?.league_id||'')]);while(league?.previous_league_id&&guard++<12){try{const id=String(league.previous_league_id);if(seen.has(id))break;league=await getJSON(`https://api.sleeper.app/v1/league/${id}`);seen.add(id);chain.push(league)}catch{break}}for(const id of KNOWN_HISTORY_IDS){if(seen.has(String(id)))continue;try{const lg=await getJSON(`https://api.sleeper.app/v1/league/${id}`);seen.add(String(id));chain.push(lg)}catch(e){console.warn('history',id,e)}}chain.sort((a,b)=>Number(b.season||0)-Number(a.season||0));state.history=chain;await loadDefendingChampion();renderChampionBanner();renderMOTW()}
-function playoffStatus(t){const total=state.teams.length,spots=Number(state.league?.settings?.playoff_teams||6)||6,regEnd=Math.max(1,Number(state.league?.settings?.playoff_week_start||15)-1),s=t.roster.settings||{},played=(s.wins||0)+(s.losses||0)+(s.ties||0),left=Math.max(0,regEnd-played),sorted=sortedStandings(),cut=sorted[Math.min(spots-1,total-1)],outside=sorted[Math.min(spots,total-1)];if(!cut)return {text:'In hunt',cls:'status-hunt'};const maxWins=(s.wins||0)+left;if(maxWins<(cut.roster.settings?.wins||0))return {text:'Eliminated',cls:'status-eliminated'};if(outside){const outsideMax=(outside.roster.settings?.wins||0)+Math.max(0,regEnd-((outside.roster.settings?.wins||0)+(outside.roster.settings?.losses||0)+(outside.roster.settings?.ties||0)));if((s.wins||0)>outsideMax)return {text:'Clinched',cls:'status-clinched'}}return {text:'In hunt',cls:'status-hunt'}}
+// Resolve clinches against mutually exclusive results in the final regular-season week.
+// Before that week's scores are final, conservatively treat an equal record as
+// potentially losing the points-for tiebreak, regardless of today's points.
+function finalWeekClinches(teams,rows,regEnd,week,spots){
+ const info=teams.map(({roster:{roster_id:id,settings:s={}}})=>({
+  id:Number(id),division:Number(s.division),played:(s.wins||0)+(s.losses||0)+(s.ties||0),
+  record:2*(s.wins||0)+(s.ties||0),pf:100*(s.fpts||0)+(s.fpts_decimal||0)
+ }));
+ const divisions=new Set(info.map(t=>t.division));
+ if(divisions.size!==2||divisions.has(0)||divisions.has(NaN)||spots!==4||info.length!==10)return null;
+ const finished=info.every(t=>t.played===regEnd);
+ if(!finished&&(week!==regEnd||!info.every(t=>t.played===regEnd-1)))return null;
+ const ids=new Map(info.map((t,i)=>[t.id,i])),groups=new Map(),seen=new Set();
+ if(!finished)for(const row of rows||[]){
+  const i=ids.get(Number(row.roster_id));
+  if(i==null||seen.has(i)||row.matchup_id==null)return null;
+  seen.add(i);
+  const pair=groups.get(row.matchup_id)||[];pair.push(i);groups.set(row.matchup_id,pair);
+ }
+ const games=[...groups.values()];
+ if(!finished&&(seen.size!==info.length||games.some(pair=>pair.length!==2)))return null;
+ const record=info.map(t=>t.record),clinched=info.map(()=>true),divisionClinched=info.map(()=>true);
+ function evaluate(){
+  for(let i=0;i<info.length;i++){
+   if(!clinched[i])continue;
+   const threats=[...divisions].map(division=>info.reduce((count,t,j)=>count+Number(
+    j!==i&&t.division===division&&(record[j]>record[i]||
+     (record[j]===record[i]&&(!finished||t.pf>=info[i].pf)))
+   ),0));
+   const own=[...divisions].indexOf(info[i].division);
+   if(!threats[own])continue; // A guaranteed division winner has an automatic berth.
+   divisionClinched[i]=false;
+   // A threatening team from each division uses that division's automatic berth.
+   if(threats.reduce((n,count)=>n+Math.max(0,count-1),0)>=spots-divisions.size)clinched[i]=false;
+  }
+ }
+ function visit(n){
+  if(n===games.length){evaluate();return}
+  const [a,b]=games[n];
+  for(let score=0;score<=2;score++){
+   record[a]+=score;record[b]+=2-score;visit(n+1);
+   record[a]-=score;record[b]-=2-score;
+  }
+ }
+ visit(0);
+ return new Map(info.map((t,i)=>[t.id,divisionClinched[i]?'Clinched Division':clinched[i]?'Clinched Playoffs':null]));
+}
+let clinchCache={};
+function playoffStatus(t){
+ const total=state.teams.length,spots=Number(state.league?.settings?.playoff_teams||6)||6,
+  regEnd=Math.max(1,Number(state.league?.settings?.playoff_week_start||15)-1),s=t.roster.settings||{},
+  played=(s.wins||0)+(s.losses||0)+(s.ties||0),left=Math.max(0,regEnd-played);
+ if(clinchCache.teams!==state.teams||clinchCache.rows!==state.matchups||clinchCache.week!==state.week||clinchCache.regEnd!==regEnd||clinchCache.spots!==spots){
+  clinchCache={teams:state.teams,rows:state.matchups,week:state.week,regEnd,spots,
+   results:finalWeekClinches(state.teams,state.matchups,regEnd,state.week,spots)};
+ }
+ const clinched=clinchCache.results?.get(Number(t.roster.roster_id));
+ if(clinched)return {text:clinched,cls:'status-clinched'};
+ const sorted=sortedStandings(),cut=sorted[Math.min(spots-1,total-1)],outside=sorted[Math.min(spots,total-1)];
+ if(cut&&(s.wins||0)+left<(cut.roster.settings?.wins||0))return {text:'Eliminated',cls:'status-eliminated'};
+ if(!clinchCache.results&&outside){
+  const o=outside.roster.settings||{},outsideMax=(o.wins||0)+Math.max(0,regEnd-((o.wins||0)+(o.losses||0)+(o.ties||0)));
+  if((s.wins||0)>outsideMax)return {text:'Clinched Playoffs',cls:'status-clinched'};
+ }
+ return {text:'In hunt',cls:'status-hunt'};
+}
 async function loadDefendingChampion(){const candidates=[...state.history,state.league].filter(Boolean).sort((a,b)=>Number(b.season||0)-Number(a.season||0));for(const l of candidates){try{const br=await getJSON(`https://api.sleeper.app/v1/league/${l.league_id}/winners_bracket`);const final=[...br].sort((a,b)=>(b.r||0)-(a.r||0)).find(x=>x.w);if(!final)continue;const [rs,us]=await Promise.all([getJSON(`https://api.sleeper.app/v1/league/${l.league_id}/rosters`),getJSON(`https://api.sleeper.app/v1/league/${l.league_id}/users`)]);const r=rs.find(x=>Number(x.roster_id)===Number(final.w)),u=us.find(x=>String(x.user_id)===String(r?.owner_id));if(r&&u){state.champion={season:l.season,name:teamName(u,r),avatar:teamAvatar(u),owner:ownerFor(teamName(u,r))};return}}catch{}}}
 function renderChampionBanner(){const el=$('#championBanner');if(!el)return;const c=state.champion;if(!c){el.innerHTML='<div class="champion-crown">🏆</div><div class="champion-copy"><strong>Defending Champion</strong><span>Champion history will appear when Sleeper playoff data is available.</span></div><img class="champion-avatar" src="lone-star-logo.jpg" alt="">';return}el.innerHTML=`<div class="champion-crown">🏆</div><div class="champion-copy"><strong>${esc(c.name)} — Defending Champion</strong><span>${esc(c.season)} Lone Star Dynasty Champion • Owner: ${esc(c.owner)}</span></div><img class="champion-avatar" src="${esc(c.avatar)}" alt="${esc(c.name)} avatar">`}
 function historicalRosterFor(t,users,rosters,league=null){const season=String(league?.season||'');if(season==='2025'){if(isJuanFranchise(t)){const juanLegacy=rosters.find(r=>Number(r.roster_id)===10);if(juanLegacy)return juanLegacy}const legacyId=LEGACY_2025_ROSTER_MAP[norm(t?.name)];if(legacyId){const legacy=rosters.find(r=>Number(r.roster_id)===Number(legacyId));if(legacy)return legacy}}if(t?.user?.user_id){const byId=rosters.find(r=>String(r.owner_id)===String(t.user.user_id));if(byId)return byId}const u=users.find(x=>norm(x.metadata?.team_name||x.display_name)===norm(t.name));return rosters.find(r=>String(r.owner_id)===String(u?.user_id))}
@@ -7739,7 +7804,7 @@ let standingsViewV145='division';
 function v145StandingStatus(team){
  const p=team?playoffStatus(team):null;
  if(/eliminated/i.test(p?.text||''))return {text:'Eliminated',cls:'status-eliminated'};
- if(/clinched/i.test(p?.text||''))return {text:'Clinched',cls:'status-clinched'};
+ if(/clinched/i.test(p?.text||''))return {text:p.text,cls:'status-clinched'};
  return {text:'In Hunt',cls:'status-hunt'};
 }
 function v145CombineStandings(){
@@ -8427,10 +8492,7 @@ if ('serviceWorker' in navigator) {
     if(preseasonV82())return {text:'In Hunt',cls:''};
     const p=typeof playoffStatus==='function'?playoffStatus(t):null;
     if(/eliminated/i.test(p?.text||''))return {text:'Eliminated',cls:'eliminated'};
-    if(/clinched/i.test(p?.text||'')){
-      const leader=divisionTeams?.[0] && Number(divisionTeams[0].roster.roster_id)===Number(t.roster.roster_id);
-      return {text:leader?'Clinched Division':'Clinched Playoffs',cls:'clinched'};
-    }
+    if(/clinched/i.test(p?.text||''))return {text:p.text,cls:'clinched'};
     return {text:'In Hunt',cls:''};
   }
 
