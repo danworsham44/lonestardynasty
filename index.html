@@ -1242,7 +1242,7 @@ function currentFranchiseNameForHistorical(lg,r,u){
 /* Record Books: one source for each category, with championship-bracket games
    separated from regular-season play and non-title placement games. */
 function buildRecordBooks(seasons){
- const phases={regular:[],playoffs:[]},seasonRows=[],titles=new Map(),defenses=new Map(),reigns=[];
+ const phases={regular:[],playoffs:[]},completedGames=[],seasonRows=[],titles=new Map(),defenses=new Map(),reigns=[];
  const cents=x=>x==null||x===''?NaN:Math.round(Number(x)*100);
  for(const {league,rosters,names,weeks,bracket,last} of seasons){
   const season=String(league.season),start=Number(league.settings.playoff_week_start);
@@ -1264,6 +1264,7 @@ function buildRecordBooks(seasons){
     games.push({season,week,sides,winner:a.points===b.points?null:a.points>b.points?a.id:b.id});
    }
    byWeek.set(week,games);
+   completedGames.push(...games);
    if(week<start)phases.regular.push(...games);
   }
   // Sleeper roster totals are regular-season standings totals, not playoff scores.
@@ -1297,7 +1298,25 @@ function buildRecordBooks(seasons){
    if(span)reigns.push(span);
   }
  }
- return {phases,seasonRows,titles,defenses,reigns};
+ return {phases,completedGames,seasonRows,titles,defenses,reigns};
+}
+function recordBookFeaturedGames(games,archive){
+ const byWeek=new Map();
+ for(const entry of archive){
+  const key=String(entry.season)+':'+Number(entry.week);
+  if(!byWeek.has(key)||entry.source==='commissioner')byWeek.set(key,entry);
+ }
+ const found=new Map();
+ for(const game of games){
+  const key=game.season+':'+game.week,entry=byWeek.get(key);
+  if(!entry||found.has(key))continue;
+  const ids=[Number(entry.aRosterId),Number(entry.bRosterId)];
+  const matches=ids.every(id=>Number.isInteger(id)&&id>0)&&ids[0]!==ids[1]
+   ?game.sides.every(side=>ids.includes(side.id))
+   :[entry.a,entry.b].filter(Boolean).length===2&&[entry.a,entry.b].every(name=>game.sides.some(side=>norm(name)===norm(side.team)));
+  if(matches)found.set(key,game);
+ }
+ return [...found.values()];
 }
 async function loadRecordBooks(){
  await v170LoadLeague();
@@ -1323,15 +1342,16 @@ async function loadRecordBooks(){
  }));
  return {...buildRecordBooks(seasons.sort((a,b)=>Number(a.league.season)-Number(b.league.season))),warnings};
 }
-function renderRecordBookBoards(data){
- const pts=n=>(n/100).toFixed(2),when=g=>g.season+' Week '+g.week;
+function renderRecordBookBoards(data,view='regular'){
+ const pts=n=>(n/100).toFixed(2),when=g=>g.season+' Week '+g.week+(g.phase?' • '+g.phase:'');
  const rec=r=>r.wins+'–'+r.losses+(r.ties?'–'+r.ties:'');
  const card=(title,entries,{low=false,note=''}={})=>{
-  const top=[...entries].sort((a,b)=>(low?a.value-b.value:b.value-a.value)||(b.tie||0)-(a.tie||0)||a.name.localeCompare(b.name)).slice(0,5);
-  return '<article class="card"><div class="card-body"><h3 class="pulse-label">'+esc(title)+'</h3>'+
+  const top=[...entries].sort((a,b)=>(low?a.value-b.value:b.value-a.value)||(b.tie||0)-(a.tie||0)||a.name.localeCompare(b.name)).slice(0,10);
+  const leader=top[0],preview=leader?leader.name+' • '+(leader.display??leader.value):'No verified results yet';
+  return '<details class="card record-book-card"><summary><span><strong class="pulse-label">'+esc(title)+'</strong><small>'+esc(preview)+'</small></span><span class="record-book-chevron" aria-hidden="true"></span></summary><div class="card-body">'+
    (note?'<p class="record-meta">'+esc(note)+'</p>':'')+
    (top.length?'<ol>'+top.map(e=>'<li><div><strong>'+esc(e.name)+'</strong><small>'+esc(e.detail||'')+'</small></div><b>'+esc(e.display??e.value)+'</b></li>').join('')+'</ol>':
-    '<p class="record-meta">No verified results yet.</p>')+'</div></article>';
+    '<p class="record-meta">No verified results yet.</p>')+'</div></details>';
  };
  const section=(heading,sub,cards)=>'<section class="section"><div class="section-head"><h2 class="section-title">'+esc(heading)+'</h2></div><p class="record-meta">'+esc(sub)+'</p><div class="record-book-grid">'+cards.join('')+'</div></section>';
  const totalMap=new Map();
@@ -1345,7 +1365,7 @@ function renderRecordBookBoards(data){
   card('Best Regular Season',seasonScores.map(s=>({name:s.team,value:s.rate,tie:s.points,display:(100*s.rate).toFixed(1)+'%',detail:s.season+' • '+rec(s)})),{note:'Completed seasons only; points for break equal win percentages.'})
  ];
  const playoffTotals=new Map();
- const gameCards=(games,prefix='')=>{
+ const gameCards=(games,prefix='',streaks=false,includeLow=true)=>{
   const high=[],loss=[],margins=[],combined=[],players=[],runs=[],openRuns=new Map();
   for(const g of games){
    const [a,b]=g.sides,winner=g.sides.find(x=>x.id===g.winner),loser=winner&&(winner===a?b:a),date=when(g);
@@ -1371,15 +1391,15 @@ function renderRecordBookBoards(data){
    }
   }
   const cards=[
-   card(prefix+'Highest Team Score',high),card(prefix+'Lowest Team Score',high,{low:true}),
+   card(prefix+'Highest Team Score',high),...(includeLow?[card(prefix+'Lowest Team Score',high,{low:true})]:[]),
    card(prefix+'Highest-Scoring Loss',loss),card(prefix+'Biggest Blowout',margins.filter(e=>e.value>0)),
    card(prefix+'Closest Win',margins.filter(e=>e.value>0),{low:true}),card(prefix+'Highest Combined Score',combined)
   ];
-  const bestPlayers=players.sort((a,b)=>b.value-a.value).slice(0,5).map(e=>({
+  const bestPlayers=players.sort((a,b)=>b.value-a.value).slice(0,10).map(e=>({
    ...e,name:playerInfo(e.id).name,display:pts(e.value)
   }));
   if(bestPlayers.length)cards.push(card(prefix+'Top Starter Performances',bestPlayers));
-  if(!prefix){
+  if(streaks){
    runs.push(...openRuns.values());
    for(const [outcome,title] of [['W','Longest Win Streak'],['L','Longest Losing Streak']]){
     cards.push(card(title,runs.filter(r=>r.outcome===outcome).map(r=>({...r,display:r.outcome+r.value,detail:r.season+' • Weeks '+r.start+'–'+r.end})),{note:'Within a single regular season.'}));
@@ -1400,9 +1420,34 @@ function renderRecordBookBoards(data){
   card('Longest Belt Reign',data.reigns.map(r=>({name:r.team,value:r.count,display:r.count+' wk'+(r.count===1?'':'s'),detail:'2026 • Weeks '+r.start+'–'+r.end}))),
   card('Successful Belt Defenses',[...data.defenses].map(([name,value])=>({name,value,detail:'2026 belt history'})))
  ];
- return section('Regular-Season Records','Sleeper regular-season results only. Up to five verified entries per category.',[...regular,...gameCards(data.phases.regular)])+
-  section('Playoff Records','Title-bracket games only. Bye weeks, third-place games and consolation matchups do not count.',[...playoffs,...gameCards(data.phases.playoffs,'Playoff ')])+
-  section('Lone Star Belt Records','Traveling belt history, separate from the playoff championship.',belt);
+ if(view==='playoffs')return section('Playoff Records','Title-bracket games only. Bye weeks, third-place games and consolation matchups do not count.',[...playoffs,...gameCards(data.phases.playoffs,'Playoff ')]);
+ if(view==='belt')return section('Lone Star Belt Records','Traveling belt history, separate from the playoff championship.',belt);
+ if(view==='combined'){
+  const totals=new Map([...totalMap].map(([name,v])=>[name,{name,regular:v.value,playoffs:0}]));
+  for(const p of post){
+   const row=totals.get(p.name)||{name:p.name,regular:0,playoffs:0};
+   row.playoffs=p.points;totals.set(p.name,row);
+  }
+  const total=card('Total Combined Points',[...totals.values()].map(r=>({...r,value:r.regular+r.playoffs,display:pts(r.regular+r.playoffs),detail:pts(r.regular)+' regular season • '+pts(r.playoffs)+' playoffs'})));
+  const games=[...data.phases.regular.map(g=>({...g,phase:'Regular season'})),...data.phases.playoffs.map(g=>({...g,phase:'Playoffs'}))];
+  return section('Combined Records','Regular season plus title-bracket playoff games. No consolation or placement games.',[total,...gameCards(games)]);
+ }
+ if(view==='motw'){
+  const featured=data.featured||[],totals=new Map();
+  for(const g of featured)for(const side of g.sides){
+   const v=totals.get(side.team)||{name:side.team,wins:0,losses:0,ties:0,games:0};
+   v.games++;if(g.winner==null)v.ties++;else if(g.winner===side.id)v.wins++;else v.losses++;
+   totals.set(side.team,v);
+  }
+  const teams=[...totals.values()];
+  const entries=(metric)=>teams.map(t=>({...t,value:t[metric],tie:metric==='games'?t.wins:0,detail:rec(t)+' MOTW record • '+t.games+' appearances'}));
+  const summary=data.featuredError?'The MOTW archive couldn’t load. Switch views and come back to retry.':featured.length+' completed featured '+(featured.length===1?'game':'games')+' matched to the league’s MOTW archive. Upcoming games are excluded.';
+  return section('Matchup of the Week Records',summary,[
+   card('Most MOTW Appearances',entries('games')),card('Most MOTW Wins',entries('wins').filter(t=>t.value>0)),
+   ...gameCards(featured,'MOTW ',false,false)
+  ]);
+ }
+ return section('Regular-Season Records','Sleeper regular-season results only. Up to ten verified entries per category.',[...regular,...gameCards(data.phases.regular,'',true)]);
 }
 let recordBooksLoad=null;
 function showRecordBooks(el){
@@ -1414,9 +1459,49 @@ function showRecordBooks(el){
  const load=recordBooksLoad;
  Promise.all([load.promise,loadPlayersLazy()]).then(([data])=>{
   if(!region.isConnected)return;
-  region.innerHTML='<style>.record-book-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px;margin-top:12px}.record-book-grid h3{margin:0}.record-book-grid ol{list-style:decimal;padding-inline-start:1.5em;margin:10px 0 0}.record-book-grid li{padding:8px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}.record-book-grid li::marker{color:var(--muted);font-weight:800}.record-book-grid li:first-child::marker,.record-book-grid li:first-child b{color:#efd277}.record-book-grid li>div{display:inline-block;max-width:70%;overflow-wrap:anywhere;vertical-align:top}.record-book-grid li b{float:right;white-space:nowrap}.record-book-grid small{display:block;color:var(--muted);margin-top:3px}</style>'+
-   (data.warnings.length?'<p class="record-meta" role="status">Some Sleeper history could not be loaded: '+esc(data.warnings.join(', '))+'. Affected rankings may be incomplete.</p>':'')+
-   renderRecordBookBoards(data);
+  const modes=[['regular','Regular Season'],['playoffs','Playoffs'],['combined','Combined'],['belt','Belt'],['motw','MOTW']];
+  region.innerHTML=`<style>
+   .record-book-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+   .record-book-nav button{font:inherit;font-size:.85rem;color:var(--paper);padding:9px 12px;background:var(--panel);border:1px solid var(--line);border-radius:5px;cursor:pointer}
+   .record-book-nav button[aria-pressed=true]{background:#5b1e1d;border-color:#ef8b71;color:#fff4dc}
+   .record-book-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));align-items:start;gap:10px;margin-top:12px}
+   .record-book-card summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;padding:12px 14px;min-height:54px}
+   .record-book-card summary::-webkit-details-marker{display:none}
+   .record-book-card summary small{color:var(--muted);display:block;margin-top:3px;overflow-wrap:anywhere}
+   .record-book-card[open] summary small{display:none}
+   .record-book-card summary:focus-visible,.record-book-nav button:focus-visible{outline:2px solid #efd277;outline-offset:-2px}
+   .record-book-chevron{flex:none;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:4px}
+   .record-book-card[open] .record-book-chevron{transform:rotate(225deg)}
+   .record-book-card ol{list-style:decimal;padding-inline-start:1.5em;margin:0}
+   .record-book-card li{padding:8px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+   .record-book-card li::marker{color:var(--muted);font-weight:800}
+   .record-book-card li:first-child::marker,.record-book-card li:first-child b{color:#efd277}
+   .record-book-card li>div{display:inline-block;max-width:70%;overflow-wrap:anywhere;vertical-align:top}
+   .record-book-card li b{float:right;white-space:nowrap}
+   .record-book-card li small{display:block;color:var(--muted);margin-top:3px}
+   </style>
+   <div class="record-book-nav" role="group" aria-label="Record Book view">${modes.map(([mode,label])=>'<button type="button" data-record-view="'+mode+'" aria-controls="recordBookView" aria-pressed="'+(mode==='regular')+'">'+label+'</button>').join('')}</div>
+   ${data.warnings.length?'<p class="record-meta" role="status">Some Sleeper history could not be loaded: '+esc(data.warnings.join(', '))+'. Affected rankings may be incomplete.</p>':''}
+   <div id="recordBookView">${renderRecordBookBoards(data)}</div>`;
+  const view=region.querySelector('#recordBookView'),buttons=[...region.querySelectorAll('[data-record-view]')];
+  let current='regular',featuredRequest=null;
+  buttons.forEach(btn=>btn.addEventListener('click',async()=>{
+   const mode=btn.dataset.recordView;if(mode===current)return;current=mode;
+   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+   if(mode!=='motw'){view.innerHTML=renderRecordBookBoards(data,mode);return}
+   view.innerHTML='<p class="record-meta" role="status">Loading the Matchup of the Week archive…</p>';
+   try{
+    featuredRequest??=v163SharedMOTWHistory().then(archive=>{
+     if(!archive.length&&(!state.matchups.length||!v143LiveReady))throw Error('Archive not ready');
+     return recordBookFeaturedGames(data.completedGames,archive);
+    });
+    const featured=await featuredRequest;
+    if(current===mode&&view.isConnected)view.innerHTML=renderRecordBookBoards({...data,featured},mode);
+   }catch{
+    featuredRequest=null;
+    if(current===mode&&view.isConnected)view.innerHTML=renderRecordBookBoards({...data,featuredError:true},mode);
+   }
+  }));
  }).catch(()=>{
   if(recordBooksLoad===load)recordBooksLoad=null;
   if(region.isConnected)region.textContent='Records couldn’t load from Sleeper. Reopen Record Books to try again.';
