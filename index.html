@@ -1366,10 +1366,11 @@ function renderRecordBookBoards(data,view='regular'){
   const leader=top[0],preview=leader?leader.name+' • '+(leader.display??leader.value):'No verified results yet';
   return '<details class="card record-book-card"><summary><span><strong class="pulse-label">'+esc(title)+'</strong><small>'+esc(preview)+'</small></span><span class="record-book-chevron" aria-hidden="true"></span></summary><div class="card-body">'+
    (note?'<p class="record-meta">'+esc(note)+'</p>':'')+
-   (top.length?'<ol>'+top.map(e=>'<li><div><strong>'+esc(e.name)+'</strong><small>'+esc(e.detail||'')+'</small></div><b>'+esc(e.display??e.value)+'</b>'+
+   (top.length?'<ol>'+top.map(e=>'<li><div><strong>'+esc(e.heading??e.name)+'</strong>'+(e.detail?'<small>'+esc(e.detail)+'</small>':'')+'</div><b>'+esc(e.display??e.value)+'</b>'+
     (e.result?'<div class="record-book-game-scores">'+e.result.sides.map(side=>{
      const won=e.result.winner===side.id;
-     return '<span'+(won?' class="record-book-winner"':'')+'>'+esc(side.team)+' '+pts(side.points)+(won?' <em>Winner</em>':e.result.winner==null?' <em>Tied</em>':'')+'</span>';
+     const label=e.result.winner==null?'Tied':won?'Winner':'Lost';
+     return '<div class="record-book-score-line'+(won?' record-book-winner':'')+'"><span>'+esc(side.team)+'</span><strong>'+pts(side.points)+'</strong><em>'+label+'</em></div>';
     }).join('')+'</div>':'')+'</li>').join('')+'</ol>':
     '<p class="record-meta">No verified results yet.</p>')+'</div></details>';
  };
@@ -1379,19 +1380,20 @@ function renderRecordBookBoards(data,view='regular'){
   const v=totalMap.get(s.team)||{name:s.team,value:0,...recordBookTally()};
   v.value+=s.points;v.games+=s.played;v.wins+=s.wins;v.losses+=s.losses;v.ties+=s.ties;totalMap.set(s.team,v);
  }
- const seasonScores=data.seasonRows.filter(s=>s.complete);
+ const seasonDetail=s=>s.season+' • '+rec(s)+(s.complete?'':' • In progress');
+ const runningSeasonNote='Includes seasons in progress. Updates as Sleeper finalizes regular-season results.';
  const regular=[
   card('Total Regular-Season Points',[...totalMap.values()].map(s=>({...s,display:pts(s.value),detail:s.games+' regular-season games'}))),
-  card('Most Points in a Regular Season',seasonScores.map(s=>({name:s.team,value:s.points,display:pts(s.points),detail:s.season+' • '+rec(s)}))),
-  card('Best Regular Season',seasonScores.map(s=>({name:s.team,value:s.rate,tie:s.points,display:(100*s.rate).toFixed(1)+'%',detail:s.season+' • '+rec(s)})),{note:'Completed seasons only; points for break equal win percentages.'})
+  card('Most Points in a Regular Season',data.seasonRows.map(s=>({name:s.team,value:s.points,display:pts(s.points),detail:seasonDetail(s)})),{note:runningSeasonNote}),
+  card('Best Regular Season',data.seasonRows.map(s=>({name:s.team,value:s.rate,tie:s.points,display:pct(s.rate),detail:seasonDetail(s)})),{note:runningSeasonNote+' Points for break equal win percentages.'})
  ];
  const playoffTotals=new Map();
  const gameCards=(games,prefix='',streaks=false,includeLow=true)=>{
   const high=[],loss=[],margins=[],combined=[],players=[],runs=[],openRuns=new Map();
   for(const g of games){
    const [a,b]=g.sides,winner=g.sides.find(x=>x.id===g.winner),loser=winner&&(winner===a?b:a),date=when(g);
-   for(const [side,other] of [[a,b],[b,a]]){
-    high.push({name:side.team,value:side.points,display:pts(side.points),detail:date+' • vs '+other.team});
+   for(const side of g.sides){
+    high.push({name:side.team,value:side.points,display:pts(side.points),detail:date,result:g});
     const key=g.season+':'+side.id,outcome=winner?(winner===side?'W':'L'):'T',run=openRuns.get(key);
     if(run&&(run.outcome!==outcome||run.end+1!==g.week)){runs.push(run);openRuns.delete(key)}
     if(outcome!=='T'){
@@ -1401,20 +1403,20 @@ function renderRecordBookBoards(data,view='regular'){
     for(const [i,id] of (side.row.starters||[]).entries()){
      const raw=side.row.players_points?.[id]??side.row.starters_points?.[i];
      if(!id||String(id)==='0'||raw==null||!Number.isFinite(Number(raw))||Number(raw)<=0)continue;
-     players.push({id,value:Math.round(Number(raw)*100),detail:side.team+' • '+date});
+     players.push({id,value:Math.round(Number(raw)*100),detail:side.team+' • '+date,result:g});
     }
    }
-   combined.push({name:a.team+' vs '+b.team,value:a.points+b.points,display:pts(a.points+b.points),detail:date,result:g});
+   combined.push({name:a.team+' vs '+b.team,heading:date,value:a.points+b.points,display:pts(a.points+b.points),result:g});
    if(winner){
     const value=Math.abs(winner.points-loser.points);
-    loss.push({name:loser.team,value:loser.points,display:pts(loser.points),detail:date+' • Lost to '+winner.team});
-    margins.push({name:winner.team,value,display:'+'+pts(value),detail:date+' • vs '+loser.team,result:g});
+    loss.push({name:loser.team,value:loser.points,display:pts(loser.points),detail:date,result:g});
+    if(value>0)margins.push({name:winner.team,value,display:'+'+pts(value),detail:date,result:g});
    }
   }
   const cards=[
    card(prefix+'Highest Team Score',high),...(includeLow?[card(prefix+'Lowest Team Score',high,{low:true})]:[]),
-   card(prefix+'Highest-Scoring Loss',loss),card(prefix+'Biggest Blowout',margins.filter(e=>e.value>0).map(e=>({...e,detail:when(e.result)}))),
-   card(prefix+'Closest Win',margins.filter(e=>e.value>0).map(({result,...e})=>e),{low:true}),card(prefix+'Highest Combined Score',combined)
+   card(prefix+'Highest-Scoring Loss',loss),card(prefix+'Biggest Blowout',margins),
+   card(prefix+'Closest Win',margins,{low:true}),card(prefix+'Highest Combined Score',combined)
   ];
   const bestPlayers=players.sort((a,b)=>b.value-a.value).slice(0,10).map(e=>({
    ...e,name:playerInfo(e.id).name,display:pts(e.value)
@@ -1465,7 +1467,7 @@ function renderRecordBookBoards(data,view='regular'){
   }
   const stepUps=[];
   for(const p of playoffSeasons.values()){
-   const r=seasonScores.find(s=>s.season===p.season&&s.team===p.name);
+   const r=data.seasonRows.find(s=>s.complete&&s.season===p.season&&s.team===p.name);
    if(!r||p.games<2)continue;
    const regularAvg=r.points/r.played,playoffAvg=p.points/p.games,value=playoffAvg-regularAvg;
    if(Math.round(value)>0)stepUps.push({name:p.name,value,display:'+'+pts(value),detail:p.season+' • '+pts(regularAvg)+' regular → '+pts(playoffAvg)+' playoff PPG • '+p.games+' playoff games'});
@@ -1525,9 +1527,11 @@ function showRecordBooks(el){
    .record-book-card li>div{display:inline-block;max-width:70%;overflow-wrap:anywhere;vertical-align:top}
    .record-book-card li>b{float:right;white-space:nowrap}
    .record-book-card li small{display:block;color:var(--muted);margin-top:3px}
-   .record-book-card li>.record-book-game-scores{display:grid;max-width:none;clear:both;gap:2px;margin-top:5px;font-size:.86em;color:var(--muted)}
+   .record-book-card li>.record-book-game-scores{display:grid;max-width:none;clear:both;gap:4px;margin-top:6px;font-size:.86em;color:var(--muted)}
+   .record-book-score-line{display:grid;grid-template-columns:minmax(0,1fr) auto 5ch;align-items:baseline;gap:.5em}
+   .record-book-score-line span{overflow-wrap:anywhere}
    .record-book-game-scores .record-book-winner{color:#8be3ae}
-   .record-book-game-scores em{font-style:normal;font-size:.85em;font-weight:800;margin-inline-start:.35em}
+   .record-book-score-line em{font-style:normal;font-size:.85em;font-weight:800}
    </style>
    <div class="record-book-nav" role="group" aria-label="Record Book view">${modes.map(([mode,label])=>'<button type="button" data-record-view="'+mode+'" aria-controls="recordBookView" aria-pressed="'+(mode==='regular')+'">'+label+'</button>').join('')}</div>
    ${data.warnings.length?'<p class="record-meta" role="status">Some Sleeper history could not be loaded: '+esc(data.warnings.join(', '))+'. Affected rankings may be incomplete.</p>':''}
