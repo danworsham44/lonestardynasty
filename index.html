@@ -2508,7 +2508,7 @@ renderFranchisePage=function(name){
 /* V27: Trade Block, Leaders, franchise schedule, exact tools order */
 TOOL_LIST.splice(0, TOOL_LIST.length,
  ['livescores','Live Scores','LIVE'],
- ['motwhistory','Matchup of the Week','VS'],
+ ['motwhistory','MOTW/BELT History','VS'],
  ['playoffs','Playoff Odds','%'],
  ['alltime','Record Books','∞'],
  ['tradeblock','Trade Block','TB'],
@@ -2664,7 +2664,7 @@ document.head.appendChild(styleV27);
 /* V28: cleaner Leaders header, week/season projections + running leaders, remove Trade Block, reliable team schedule */
 TOOL_LIST.splice(0, TOOL_LIST.length,
  ['livescores','Live Scores','LIVE'],
- ['motwhistory','Matchup of the Week','VS'],
+ ['motwhistory','MOTW/BELT History','VS'],
  ['playoffs','Playoff Odds','%'],
  ['alltime','Record Books','∞'],
  ['drafts','Draft','D'],
@@ -5052,7 +5052,7 @@ v64TeamLogo=function(team){return v65TeamLogo(team)};
     const ss=TOOL_LIST.findIndex(x=>x[0]==='startsit');
     if(ss>=0){
       const item=TOOL_LIST.splice(ss,1)[0];
-      let motw=TOOL_LIST.findIndex(x=>x[0]==='motw'||/matchup of the week/i.test(x[1]||''));
+      let motw=TOOL_LIST.findIndex(x=>x[0]==='motw'||/matchup of the week|motw\/belt history/i.test(x[1]||''));
       if(motw<0)motw=0;
       TOOL_LIST.splice(motw+1,0,item);
     }
