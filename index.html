@@ -1393,6 +1393,17 @@ async function loadRecordBooks(){
  return {...buildRecordBooks(seasons.sort((a,b)=>Number(a.league.season)-Number(b.league.season))),warnings};
 }
 
+function lsdInstallStockChart(name){
+ const center=document.getElementById('teamMatchupCenterV21')?.closest('section');if(!center)return;
+ const team=franchiseTeam(name);if(!team)return;
+ document.querySelector('#teamContent .lsd-franchise-stock')?.remove();
+ const sec=document.createElement('section');sec.className='franchise-section lsd-new-feature lsd-franchise-stock';center.before(sec);
+ const available=state.fcDynasty.length>0;
+ sec.innerHTML='<div class="section-head"><h2 class="section-title">Dynasty Stock Exchange</h2></div><p class="record-meta">FantasyCalc • roster value, excluding draft picks</p><div class="lsd-stock-chart"></div><details><summary>Current roster and draft capital</summary>'+lsdStockHTML(name)+'</details>';
+ const chart=sec.querySelector('.lsd-stock-chart');if(!available){chart.textContent='Current valuations unavailable.';return}
+ const v=rosterValue(team),rank=1+state.teams.filter(t=>rosterValue(t)>v).length;
+ chart.innerHTML='<h3 style="color:#eac66d;margin:8px 0">'+v.toLocaleString()+' <small style="font-size:14px">• #'+rank+' in league</small></h3><svg viewBox="0 0 340 155" width="100%" role="img" aria-label="Current roster valuation; historical data unavailable"><g stroke="#ffffff22"><path d="M38 20H326 M38 60H326 M38 100H326 M38 130H326"/></g><text x="38" y="13" fill="currentColor" font-size="10">Roster value</text><circle cx="182" cy="60" r="6" fill="#d7ae59"/><text x="182" y="46" text-anchor="middle" fill="currentColor" font-size="12">'+v.toLocaleString()+'</text><text x="182" y="146" text-anchor="middle" fill="currentColor" font-size="11">Current valuation</text></svg><p class="record-meta">Historical snapshots and transaction pins are not available yet. A trend line will require at least two verified historical valuations.</p>';
+}
 function lsdStockHTML(selected=''){
  if(!state.fcDynasty.length||!state.teams.length)return '<p>FantasyCalc values unavailable.</p>';
  const rows=state.teams.map(t=>{const picks=draftPicksOwnedByTeam(t),pv=picks.map(p=>v95FantasyCalcPickValue(2027,p.round,p.slot));return {t,v:rosterValue(t),picks,pv}}).sort((a,b)=>b.v-a.v);
@@ -7341,7 +7352,7 @@ function v103InstallTrophyCase(name){
     allTime.insertAdjacentElement('afterend',section);
   }else{
     const records=shell.querySelector('.franchise-records');
-    if(records&&!shell.querySelector('.lsd-franchise-stock')){const stock=document.createElement('details');stock.className='lsd-new-feature lsd-franchise-stock';stock.innerHTML='<summary>Dynasty Stock Exchange</summary>'+lsdStockHTML(config.name);records.insertAdjacentElement('afterend',stock);}
+    
 
     if(records)records.insertAdjacentElement('afterend',section);
     else shell.prepend(section);
@@ -7366,6 +7377,7 @@ renderFranchisePage=function(name){
   /* V87 inserts All Time synchronously, so install directly after it.
      Repeat one frame later only to preserve exact placement after legacy decorators. */
   v103InstallTrophyCase(name);
+  lsdInstallStockChart(name);
   requestAnimationFrame(()=>{
     const trophy=document.getElementById('franchiseTrophyCaseV103');
     const allTime=document.getElementById('franchiseAllTimeV87');
