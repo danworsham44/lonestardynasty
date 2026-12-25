@@ -1200,7 +1200,12 @@ function renderChampionBanner(){const el=$('#championBanner');if(!el)return;cons
 function historicalRosterFor(t,users,rosters,league=null){const season=String(league?.season||'');if(season==='2025'){if(isJuanFranchise(t)){const juanLegacy=rosters.find(r=>Number(r.roster_id)===10);if(juanLegacy)return juanLegacy}const legacyId=LEGACY_2025_ROSTER_MAP[norm(t?.name)];if(legacyId){const legacy=rosters.find(r=>Number(r.roster_id)===Number(legacyId));if(legacy)return legacy}}if(t?.user?.user_id){const byId=rosters.find(r=>String(r.owner_id)===String(t.user.user_id));if(byId)return byId}const u=users.find(x=>norm(x.metadata?.team_name||x.display_name)===norm(t.name));return rosters.find(r=>String(r.owner_id)===String(u?.user_id))}
 async function loadTeamAchievements(t){let titles=0,playoffs=0,bestFinish='—',bestRecord=null;const leagues=[state.league,...state.history].filter(Boolean);for(const lg of leagues){try{const [users,rosters,br]=await Promise.all([getJSON(`https://api.sleeper.app/v1/league/${lg.league_id}/users`),getJSON(`https://api.sleeper.app/v1/league/${lg.league_id}/rosters`),getJSON(`https://api.sleeper.app/v1/league/${lg.league_id}/winners_bracket`).catch(()=>[])]);const r=historicalRosterFor(t,users,rosters,lg);if(!r)continue;const st=r.settings||{},wins=st.wins||0,losses=st.losses||0,ties=st.ties||0;if(!bestRecord||wins>bestRecord.wins||(wins===bestRecord.wins&&losses<bestRecord.losses))bestRecord={wins,losses,ties,season:lg.season};if(br.some(g=>Number(g.t1)===Number(r.roster_id)||Number(g.t2)===Number(r.roster_id)))playoffs++;const final=[...br].sort((a,b)=>(b.r||0)-(a.r||0)).find(x=>x.w);if(final&&Number(final.w)===Number(r.roster_id)){titles++;bestFinish='Champion'}else if(bestFinish==='—'&&br.length)bestFinish='Playoffs'}catch{}}const a=$('#teamTitles'),p=$('#teamPlayoffs'),f=$('#teamBestFinish'),b=$('#teamBestSeason');if(a)a.textContent=titles;if(p)p.textContent=playoffs;if(f)f.textContent=bestFinish;if(b)b.textContent=bestRecord?`${bestRecord.wins}-${bestRecord.losses}${bestRecord.ties?'-'+bestRecord.ties:''} (${bestRecord.season})`:'—'}
 async function loadTeamRivalries(t,out){if(!out)return;out.innerHTML='<div class="empty">Building rivalry history from completed Sleeper matchups…</div>';const results=await Promise.all(state.teams.filter(opp=>opp!==t).map(async opp=>({opp,...await headToHeadData(t,opp)})));if(!out.isConnected)return;const scored=results.filter(r=>r.meetings).map(r=>{const close=r.games.filter(g=>Math.abs(g.pointsFor-g.pointsAgainst)<=15).length;const balance=2*Math.min(r.wins,r.losses);return {...r,close,score:r.meetings+3*r.playoffs.meetings+2*close+balance}}).sort((a,b)=>b.score-a.score||b.meetings-a.meetings||a.opp.name.localeCompare(b.opp.name));if(!scored.length){out.textContent='No completed rivalry history available.';return}const featured=scored[0];const card=(r,primary)=>{const latest=r.games[r.games.length-1];return `<details class="lsd-rival-feature ${primary?'primary':''}" ${primary?'open':''}><summary><img src="${esc(r.opp.avatar)}" alt=""><div><small>${primary?'PRIMARY COMPETITIVE RIVAL':'RIVALRY HISTORY'}</small><strong>${esc(r.opp.name)}</strong></div><b>${r.wins}–${r.losses}</b></summary><div class="lsd-rival-body"><div class="lsd-rival-stats"><span><b>${r.meetings}</b> Meetings</span><span><b>${r.close}</b> Close games</span><span><b>${r.playoffs.meetings}</b> Playoff meetings</span><span><b>${esc(r.streak)}</b> Current streak</span></div><p>${r.playoffs.meetings?'Postseason history adds stakes. ':''}${r.close?'They have played '+r.close+' game(s) decided by 15 points or fewer. ':''}${r.wins===r.losses?'The series is even.':r.wins>r.losses?'This franchise leads the series.':'This franchise is chasing the series lead.'}</p>${[...r.games].reverse().map(g=>`<div class="lsd-rival-game"><span>${esc(g.season)} · W${g.week}${g.playoff?' · Playoffs':''}</span><b style="color:${g.result==='W'?'#65d58b':g.result==='L'?'#ff8585':'inherit'}">${esc(g.result)} ${g.pointsFor.toFixed(2)} – ${g.pointsAgainst.toFixed(2)}</b></div>`).join('')}</div></details>`};out.innerHTML='<div class="lsd-rival-kicker">KNOW YOUR RIVAL</div>'+card(featured,true)+'<h3>Across the league</h3>'+scored.slice(1).map(r=>card(r,false)).join('')+'<p class="lsd-rival-note">Editorial competitive rival selection: meetings + 3 per playoff meeting + 2 per close game + twice the smaller series win total. Based on available completed matchup history, not a claim about owner preferences.</p>'}
-function seasonEndWeek(lg,isCurrent=false){const playoffStart=Math.max(1,Number(lg?.settings?.playoff_week_start||15));const playoffTeams=Math.max(2,Number(lg?.settings?.playoff_teams||6));const rounds=Math.max(1,Math.ceil(Math.log2(playoffTeams)));const bracketEnd=playoffStart+rounds-1;const explicit=Number(lg?.settings?.last_scored_leg||0);const scheduled=explicit>0?Math.min(explicit,bracketEnd):bracketEnd;const seasonCap=Math.min(17,Math.max(1,scheduled));return isCurrent?Math.min(seasonCap,Math.max(0,Number(state.week||1)-1)):seasonCap}
+function franchiseScoredThrough(lg){
+ const raw=lg?.settings?.last_scored_leg,scored=Number(raw);
+ if(raw!=null&&raw!==''&&Number.isInteger(scored)&&scored>=0)return Math.min(18,scored);
+ return lg?.status==='complete'?18:Math.max(0,Number(state.week||1)-1);
+}
+function seasonEndWeek(lg,isCurrent=false){const playoffStart=Math.max(1,Number(lg?.settings?.playoff_week_start||15));const playoffTeams=Math.max(2,Number(lg?.settings?.playoff_teams||6));const bracketEnd=Math.min(17,playoffStart+Math.max(1,Math.ceil(Math.log2(playoffTeams)))-1);const scored=franchiseScoredThrough(lg);return isCurrent||Number(lg?.settings?.last_scored_leg)>0?Math.min(bracketEnd,scored):bracketEnd}
 function historicalFranchiseName(lg,r,u){if(String(lg?.season)==='2025'){if(Number(r?.roster_id)===5)return 'DemBoyz';if(Number(r?.roster_id)===10){const currentJuan=state.teams.find(t=>isJuanFranchise(t));return currentJuan?.name||'DYNASTYdeezzzNUTZZZ'}}return teamName(u,r)}
 function isTruePlayoffMeeting(lg,week,nameA,nameB,playoffStart){
  const season=String(lg?.season||'');
@@ -1972,7 +1977,29 @@ const _renderHistoryV15ForV16=renderHistory;
 renderHistory=async function(el){await _renderHistoryV15ForV16(el);rebuildOfficialFinalStandingsV16(el)};
 
 function divisionStandingRankV16(t){if(!t)return null;const d=Number(t.roster?.settings?.division||0);const peers=sortedStandings().filter(x=>Number(x.roster?.settings?.division||0)===d);const i=peers.findIndex(x=>Number(x.roster?.roster_id)===Number(t.roster?.roster_id));return i>=0?i+1:null}
-async function fillCurrentStreakV16(t){const el=document.getElementById('franchiseCurrentStreak');if(!el||!t||!state.league)return;const rid=Number(t.roster?.roster_id),limit=Math.min(Math.max(Number(state.week||1),1),17);const results=[];try{for(let w=1;w<=limit;w++){const ms=await getJSON(`https://api.sleeper.app/v1/league/${state.league.league_id}/matchups/${w}`);const me=ms.find(m=>Number(m.roster_id)===rid);if(!me||me.matchup_id==null)continue;const opp=ms.find(m=>m.matchup_id===me.matchup_id&&Number(m.roster_id)!==rid);if(!opp)continue;const a=Number(me.points),b=Number(opp.points);if(!Number.isFinite(a)||!Number.isFinite(b)||(a===0&&b===0))continue;results.push(a>b?'W':a<b?'L':'T')}let kind=null,count=0;for(let i=results.length-1;i>=0;i--){const r=results[i];if(r==='T')break;if(!kind)kind=r;if(r!==kind)break;count++}el.textContent=kind&&count?`${kind}${count}`:'—';const meta=document.getElementById('franchiseCurrentStreakMeta');if(meta)meta.textContent=kind&&count?`${count} straight ${kind==='W'?'wins':'losses'}`:'Season not started';}catch{el.textContent='—'}}
+async function fillCurrentStreakV16(t){
+ const el=document.getElementById('franchiseCurrentStreak'),lg=state.league;
+ if(!el||!t||!lg)return;
+ const rid=Number(t.roster?.roster_id),limit=Math.min(17,franchiseScoredThrough(lg));
+ try{
+  const weeks=await Promise.all(Array.from({length:limit},(_,i)=>v169HistoricalMatchups(lg.league_id,i+1)));
+  const results=[];
+  for(const ms of weeks){
+   const me=ms.find(m=>Number(m.roster_id)===rid);
+   if(!me||me.matchup_id==null)continue;
+   const opp=ms.find(m=>m.matchup_id===me.matchup_id&&Number(m.roster_id)!==rid);
+   if(!opp)continue;
+   const a=Number(me.custom_points??me.points),b=Number(opp.custom_points??opp.points);
+   if(Number.isFinite(a)&&Number.isFinite(b)&&(a!==0||b!==0))results.push(a>b?'W':a<b?'L':'T');
+  }
+  if(!el.isConnected)return;
+  const kind=results.at(-1);let count=0;
+  if(kind==='W'||kind==='L')for(let i=results.length-1;i>=0&&results[i]===kind;i--)count++;
+  el.textContent=count?kind+count:'—';
+  const meta=document.getElementById('franchiseCurrentStreakMeta');
+  if(meta)meta.textContent=count?`${count} straight ${kind==='W'?'wins':'losses'}`:'No completed streak';
+ }catch{if(el.isConnected)el.textContent='—'}
+}
 function ensureFranchiseEnhancementsV16(name){
  const config=FRANCHISES.find(f=>norm(f.name)===norm(name))||{name};const t=franchiseTeam(config.name);if(!t)return;
  const valueBox=document.querySelector('#teamContent .franchise-value');if(valueBox){const dyn=rosterValue(t,false),red=rosterValue(t,true);valueBox.classList.add('franchise-values-v16');valueBox.innerHTML=`<div class="franchise-value-pair"><strong>${dyn?dyn.toLocaleString():'—'}</strong><span>Dynasty Value</span></div><div class="franchise-value-pair"><strong>${red?red.toLocaleString():'—'}</strong><span>Redraft Value</span></div>`}
@@ -2494,10 +2521,12 @@ async function matchupHistoryV26(t,opp){
 }
 function matchupSlideV26(kind,m,t,hist){
  if(!m)return `<div class="matchup-slide-v25" data-match-slide="${kind}"><div class="matchup-slide-head-v25"><b>${kind==='previous'?'Previous':kind==='current'?'Current':'Next'} Opponent</b><span>—</span></div><div class="empty">${kind==='previous'?'No completed matchup before the current week.':'Schedule not available from Sleeper yet.'}</div></div>`;
- const isPast=kind==='previous'||((((Number(m.me.points)||0)!==0)||((Number(m.oppm.points)||0)!==0))&&kind!=='next');
- const myScore=isPast?scoreV21(m.me.points):matchupProjectionV21(m.me),opScore=isPast?scoreV21(m.oppm.points):matchupProjectionV21(m.oppm);
- const result=isPast?(Number(m.me.points)>Number(m.oppm.points)?'WIN':Number(m.me.points)<Number(m.oppm.points)?'LOSS':'TIE'):'Projected';
- return `<div class="matchup-slide-v25" data-match-slide="${kind}"><div class="matchup-slide-head-v25"><b>${kind==='previous'?'Previous':kind==='current'?'Current':'Next'} Opponent</b><span>${esc(m.season)} • Week ${m.week}</span></div><article class="team-matchup-card"><div class="team-matchup-versus">${matchupTeamCardV21(t,null,result)}<div class="team-matchup-vs">VS</div>${matchupTeamCardV21(m.opp,null,isPast?'Final':'Opponent')}</div><div class="team-matchup-score"><div><b>${myScore}</b><span>${isPast?'Final':'Projected'}</span></div><div><b>${opScore}</b><span>${isPast?'Final':'Projected'}</span></div></div><div class="matchup-history-v26"><div class="matchup-history-row-v26"><b>Series Record</b><span>${esc(hist?.series||'—')} vs ${esc(m.opp.name)}</span></div><div class="matchup-history-row-v26"><b>Last Meeting</b><span>${esc(hist?.last||'—')}</span></div></div></article></div>`;
+ const a=Number(m.me.custom_points??m.me.points)||0,b=Number(m.oppm.custom_points??m.oppm.points)||0;
+ const isPast=m.week<=franchiseScoredThrough(state.league),hasScore=isPast||a!==0||b!==0;
+ const myScore=hasScore?scoreV21(a):matchupProjectionV21(m.me),opScore=hasScore?scoreV21(b):matchupProjectionV21(m.oppm);
+ const scoreLabel=isPast?'Final':hasScore?'Live':'Projected';
+ const result=isPast?(a>b?'WIN':a<b?'LOSS':'Final'):scoreLabel;
+ return `<div class="matchup-slide-v25" data-match-slide="${kind}"><div class="matchup-slide-head-v25"><b>${kind==='previous'?'Previous':kind==='current'?'Current':'Next'} Opponent</b><span>${esc(m.season)} • Week ${m.week}</span></div><article class="team-matchup-card"><div class="team-matchup-versus">${matchupTeamCardV21(t,null,result)}<div class="team-matchup-vs">VS</div>${matchupTeamCardV21(m.opp,null,hasScore?scoreLabel:'Opponent')}</div><div class="team-matchup-score"><div><b>${myScore}</b><span>${scoreLabel}</span></div><div><b>${opScore}</b><span>${scoreLabel}</span></div></div><div class="matchup-history-v26"><div class="matchup-history-row-v26"><b>Series Record</b><span>${esc(hist?.series||'—')} vs ${esc(m.opp.name)}</span></div><div class="matchup-history-row-v26"><b>Last Meeting</b><span>${esc(hist?.last||'—')}</span></div></div></article></div>`;
 }
 renderTeamMatchupCenterV21=async function(t){
  const host=document.getElementById('teamMatchupCenterV21');if(!host)return;
@@ -5521,99 +5550,26 @@ function v87ArrangeRecordGrid(){
 }
 
 async function v87AllTimeRecords(team){
-  let regW=0,regL=0,regT=0;
-  let poW=0,poL=0,poT=0;
-  let finW=0,finL=0,finT=0;
-
-  const leagues=[state.league,...state.history].filter(Boolean);
-  const seen=new Set();
-
-  for(const lg of leagues){
-    const leagueId=String(lg?.league_id||'');
-    if(!leagueId || seen.has(leagueId))continue;
-    seen.add(leagueId);
-
-    try{
-      const [users,rosters]=await Promise.all([
-        getJSON(`https://api.sleeper.app/v1/league/${leagueId}/users`),
-        getJSON(`https://api.sleeper.app/v1/league/${leagueId}/rosters`)
-      ]);
-
-      const r=historicalRosterFor(team,users,rosters,lg);
-      if(!r)continue;
-
-      /* Sleeper official regular-season record */
-      const st=r.settings||{};
-      regW+=Number(st.wins||0);
-      regL+=Number(st.losses||0);
-      regT+=Number(st.ties||0);
-
-      const season=String(lg.season||'');
-      const playoffStart=Number(lg.settings?.playoff_week_start||15);
-      const isCurrent=leagueId===String(state.league?.league_id);
-      const maxWeek=seasonEndWeek(lg,isCurrent);
-
-      for(let week=playoffStart;week<=maxWeek;week++){
-        let ms=[];
-        try{
-          ms=await getJSON(`https://api.sleeper.app/v1/league/${leagueId}/matchups/${week}`);
-        }catch{
-          continue;
-        }
-
-        const mine=ms.find(m=>Number(m.roster_id)===Number(r.roster_id));
-        if(!mine)continue;
-
-        const opp=ms.find(m=>
-          m.matchup_id===mine.matchup_id &&
-          Number(m.roster_id)!==Number(r.roster_id)
-        );
-        if(!opp)continue;
-
-        const oppRoster=rosters.find(x=>Number(x.roster_id)===Number(opp.roster_id));
-        const myUser=users.find(x=>String(x.user_id)===String(r.owner_id));
-        const oppUser=users.find(x=>String(x.user_id)===String(oppRoster?.owner_id));
-        const myName=historicalFranchiseName(lg,r,myUser);
-        const oppName=historicalFranchiseName(lg,oppRoster,oppUser);
-
-        if(!isTruePlayoffMeeting(lg,week,myName,oppName,playoffStart))continue;
-
-        const myPts=Number(mine.points),oppPts=Number(opp.points);
-        if(!Number.isFinite(myPts)||!Number.isFinite(oppPts))continue;
-
-        if(myPts>oppPts)poW++;
-        else if(myPts<oppPts)poL++;
-        else poT++;
-
-        /* Championship game record.
-           2025 official championship = DemBoyz vs DakstreetBoys, Week 17.
-           Future seasons use the final playoff week and true-playoff filter. */
-        let isFinal=false;
-        if(season==='2025'){
-          const pair=[norm(myName),norm(oppName)].sort().join('|');
-          const official=[norm('DemBoyz'),norm('DakstreetBoys')].sort().join('|');
-          isFinal=(Number(week)===17 && pair===official);
-        }else{
-          isFinal=Number(week)===Number(maxWeek);
-        }
-
-        if(isFinal){
-          if(myPts>oppPts)finW++;
-          else if(myPts<oppPts)finL++;
-          else finT++;
-        }
-      }
-    }catch(e){
-      console.warn('V87 all-time season skipped',e);
-    }
+ const leagues=[...new Map([state.league,...state.history].filter(lg=>lg?.league_id).map(lg=>[String(lg.league_id),lg])).values()];
+ const rows=await Promise.all(leagues.map(async lg=>{
+  const root=`https://api.sleeper.app/v1/league/${lg.league_id}`;
+  const [users,rosters,bracket]=await Promise.all([getJSON(root+'/users'),getJSON(root+'/rosters'),getJSON(root+'/winners_bracket')]);
+  const roster=historicalRosterFor(team,users,rosters,lg);
+  if(!roster)return null;
+  const id=Number(roster.roster_id),settings=roster.settings||{};
+  const first=Number(lg.settings?.playoff_week_start||15),last=seasonEndWeek(lg,String(lg.league_id)===String(state.league?.league_id));
+  const record={regW:Number(settings.wins||0),regL:Number(settings.losses||0),poW:0,poL:0,finW:0,finL:0};
+  for(const game of bracket){
+   const round=Number(game.r),place=Number(game.p||0),winner=Number(game.w),loser=Number(game.l);
+   if(!Number.isInteger(round)||round<1||first+round-1>last||place>1||!winner||!loser||winner===loser)continue;
+   if(winner===id){record.poW++;if(place===1)record.finW++}
+   if(loser===id){record.poL++;if(place===1)record.finL++}
   }
-
-  const fmt=(w,l,t)=>`${w}-${l}${t?`-${t}`:''}`;
-  return {
-    franchise:fmt(regW,regL,regT),
-    playoffs:fmt(poW,poL,poT),
-    finals:fmt(finW,finL,finT)
-  };
+  return record;
+ }));
+ const total=key=>rows.reduce((sum,r)=>sum+(r?.[key]||0),0);
+ const fmt=(w,l)=>total(w)+'-'+total(l);
+ return {franchise:fmt('regW','regL'),playoffs:fmt('poW','poL'),finals:fmt('finW','finL')};
 }
 
 function v87RenderAllTime(team){
@@ -5639,7 +5595,7 @@ function v87RenderAllTime(team){
         <div class="franchise-alltime-grid-v87">
           <div class="franchise-alltime-stat-v87">
             <b id="v87FranchiseRecord">Loading…</b>
-            <span>Franchise Record</span>
+            <span>Regular-Season Record</span>
           </div>
           <div class="franchise-alltime-stat-v87">
             <b id="v87PlayoffRecord">—</b>
@@ -5656,7 +5612,7 @@ function v87RenderAllTime(team){
   records.insertAdjacentElement('afterend',sec);
 
   v87AllTimeRecords(team).then(x=>{
-    if(!document.getElementById('franchiseAllTimeV87'))return;
+    if(!sec.isConnected)return;
     const a=document.getElementById('v87FranchiseRecord');
     const b=document.getElementById('v87PlayoffRecord');
     const c=document.getElementById('v87FinalsRecord');
@@ -5664,6 +5620,7 @@ function v87RenderAllTime(team){
     if(b)b.textContent=x.playoffs;
     if(c)c.textContent=x.finals;
   }).catch(()=>{
+    if(!sec.isConnected)return;
     const a=document.getElementById('v87FranchiseRecord');
     if(a)a.textContent='—';
   });
