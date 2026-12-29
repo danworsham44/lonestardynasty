@@ -1039,7 +1039,7 @@ async function motwOutcome(h){
 }
 async function renderMOTWHistory(el){
  let history;try{history=await v163SharedMOTWHistory()}catch{el.innerHTML='<div class="empty">Matchup history could not be loaded. Please refresh to retry.</div>';return}
- el.innerHTML=`<article class="card"><div class="card-head"><div class="card-title">Matchup of the Week History</div><div class="card-source">Lone Star Archive</div></div><div class="card-body" id="motwArchiveBody">${history.length?'<div class="empty">Loading archived outcomes…</div>':'<div class="empty">Week 1 will become the first entry in the Matchup of the Week archive.</div>'}</div></article>`;
+ el.innerHTML=`<article class="card"><div class="card-head"><div class="card-title">Matchup of the Week History</div><div class="card-source">Lone Star Archive</div></div><div class="card-body" id="motwArchiveBody">${history.length?'<div class="empty">Loading archived outcomes…</div>':'<div class="empty">No featured matchups were returned. Refresh to retry loading the archive.</div>'}</div></article>`;
  if(!history.length)return;
  const enriched=await Promise.all(history.map(async h=>({...h,outcome:await motwOutcome(h)})));
  const body=el.querySelector('#motwArchiveBody');if(!body)return;
@@ -8132,11 +8132,12 @@ function v163ChooseFeatured(matchups,table,week,season){
  return pairs[0]||null;
 }
 async function v163SharedMOTWHistory(){
- if(!state.league||!state.matchups.length||!v143LiveReady)return [];
- const season=String(state.league.season),week=Number(state.displayWeek||state.week||1),key=`${state.league.league_id}:${season}:${week}`;
+ await v170LoadLeague();
+ if(!state.league||!state.teams.length)throw new Error('League history not ready');
+ const season=String(state.league.season),week=Math.min(17,Math.max(1,Number(state.nfl?.week||state.week||state.league.settings?.leg||1))),key=`${state.league.league_id}:${season}:${week}`;
  if(v163HistoryCache.key===key&&v163HistoryCache.promise)return v163HistoryCache.promise;
  const promise=(async()=>{
-  const weeks=await Promise.all(Array.from({length:week},(_,i)=>i+1).map(async w=>({week:w,ms:w===week?state.matchups:await v169HistoricalMatchups(state.league.league_id,w)})));
+  const weeks=await Promise.all(Array.from({length:week},(_,i)=>i+1).map(async w=>({week:w,ms:w===week?await v170WeekMatchups(state.league.league_id,w):await v169HistoricalMatchups(state.league.league_id,w)})));
   const table=new Map(state.teams.map(t=>{const id=Number(t.roster.roster_id);return [id,{id,wins:0,ties:0,pf:0}]})),history=[];
   for(const item of weeks){
    if(!Array.isArray(item.ms))throw new Error('Weekly matchup history unavailable');
