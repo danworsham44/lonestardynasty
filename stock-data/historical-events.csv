@@ -1,0 +1,657 @@
+index,date,roster,category,received,sent,received_value,sent_value,net,partial,major,transaction_id
+2025-04-27 06:11:57.105,1,Startup trade,"2025 R1 (DakstreetBoys): 8,996 [startup model]; 2025 R10 (DakstreetBoys): 2,211 [startup model]; 2025 R15 (DakstreetBoys): 1,452 [startup model]","2025 R2 (Haunted Hitman): 7,227 [startup model]; 2025 R5 (Haunted Hitman): 4,007 [startup model]; 2026 R1 (Haunted Hitman): 2,477 [historical]",12659.0,13711.36405430035,-1052.3640543003494,False,True,1221535944004337664
+2025-04-27 06:11:57.105,3,Startup trade,"2025 R2 (Haunted Hitman): 7,227 [startup model]; 2025 R5 (Haunted Hitman): 4,007 [startup model]; 2026 R1 (Haunted Hitman): 2,477 [historical]","2025 R1 (DakstreetBoys): 8,996 [startup model]; 2025 R10 (DakstreetBoys): 2,211 [startup model]; 2025 R15 (DakstreetBoys): 1,452 [startup model]",13711.36405430035,12659.0,1052.3640543003494,False,True,1221535944004337664
+2025-05-14 06:12:34.065,1,Startup trade,"2025 R3 (Paper Chaser): 4,870 [startup model]; 2025 R7 (Paper Chaser): 2,925 [startup model]","2025 R3 (Haunted Hitman): 5,549 [startup model]",7795.0,5549.0,2246.0,False,True,1227650567052988427
+2025-05-14 06:12:34.065,2,Startup trade,"2025 R3 (Haunted Hitman): 5,549 [startup model]","2025 R3 (Paper Chaser): 4,870 [startup model]; 2025 R7 (Paper Chaser): 2,925 [startup model]",5549.0,7795.0,-2246.0,False,True,1227650567052988427
+2025-05-25 23:51:30.752,1,Startup trade,"2025 R6 (1.01): 3,269 [startup model]","2025 R15 (Haunted Hitman): 1,507 [startup model]; 2025 R20 (Haunted Hitman): 965 [startup model]; 2025 R8 (Haunted Hitman): 2,472 [startup model]",3269.0,4944.0,-1675.0,False,True,1232512494963003392
+2025-05-25 23:51:30.752,7,Startup trade,"2025 R15 (Haunted Hitman): 1,507 [startup model]; 2025 R20 (Haunted Hitman): 965 [startup model]; 2025 R8 (Haunted Hitman): 2,472 [startup model]","2025 R6 (1.01): 3,269 [startup model]",4944.0,3269.0,1675.0,False,True,1232512494963003392
+2025-06-01 23:59:28.941,1,Startup trade,"2025 R5 (DakstreetBoys): 3,642 [startup model]; 2025 R7 (DakstreetBoys): 3,052 [startup model]","2025 R4 (Haunted Hitman): 4,028 [startup model]",6694.0,4028.0,2666.0,False,True,1235053831893561344
+2025-06-01 23:59:28.941,3,Startup trade,"2025 R4 (Haunted Hitman): 4,028 [startup model]","2025 R5 (DakstreetBoys): 3,642 [startup model]; 2025 R7 (DakstreetBoys): 3,052 [startup model]",4028.0,6694.0,-2666.0,False,True,1235053831893561344
+2025-06-02 14:42:13.946,1,Startup trade,"2025 R11 (DemBoyz): 1,935 [startup model]; 2025 R7 (DemBoyz): 3,017 [startup model]","2025 R7 (Haunted Hitman): 3,218 [startup model]",4952.0,3218.0,1734.0,False,True,1235276174498734080
+2025-06-02 14:42:13.946,5,Startup trade,"2025 R7 (Haunted Hitman): 3,218 [startup model]","2025 R11 (DemBoyz): 1,935 [startup model]; 2025 R7 (DemBoyz): 3,017 [startup model]",3218.0,4952.0,-1734.0,False,True,1235276174498734080
+2025-06-04 07:13:04.981,1,Startup trade,"2025 R17 (DemBoyz): 1,249 [startup model]","2025 R19 (Haunted Hitman): 1,147 [startup model]; 2025 R23 (Haunted Hitman): 793 [startup model]",1249.0,1940.0,-691.0,False,True,1235887728042717184
+2025-06-04 07:13:04.981,5,Startup trade,"2025 R19 (Haunted Hitman): 1,147 [startup model]; 2025 R23 (Haunted Hitman): 793 [startup model]","2025 R17 (DemBoyz): 1,249 [startup model]",1940.0,1249.0,691.0,False,True,1235887728042717184
+2025-06-04 08:31:44.681,1,Startup trade,"2025 R13 (DakstreetBoys): 1,700 [startup model]","2025 R17 (Haunted Hitman): 1,303 [startup model]; 2025 R15 (DakstreetBoys): 1,452 [startup model]",1700.0,2755.0,-1055.0,False,True,1235896580230361088
+2025-06-04 08:31:44.681,3,Startup trade,"2025 R17 (Haunted Hitman): 1,303 [startup model]; 2025 R15 (DakstreetBoys): 1,452 [startup model]","2025 R13 (DakstreetBoys): 1,700 [startup model]",2755.0,1700.0,1055.0,False,True,1235896580230361088
+2025-06-04 17:47:43.878,1,Startup trade,"2025 R14 (CeeDee Nutz): 1,574 [startup model]; 2025 R20 (CeeDee Nutz): 995 [startup model]","2025 R16 (Haunted Hitman): 1,327 [startup model]; 2025 R18 (Haunted Hitman): 1,150 [startup model]; 2025 R17 (DemBoyz): 1,249 [startup model]",2569.0,3726.0,-1157.0,False,True,1236046785961533440
+2025-06-04 17:47:43.878,6,Startup trade,"2025 R16 (Haunted Hitman): 1,327 [startup model]; 2025 R18 (Haunted Hitman): 1,150 [startup model]; 2025 R17 (DemBoyz): 1,249 [startup model]","2025 R14 (CeeDee Nutz): 1,574 [startup model]; 2025 R20 (CeeDee Nutz): 995 [startup model]",3726.0,2569.0,1157.0,False,True,1236046785961533440
+2025-06-06 16:12:59.780,1,Startup trade,2025 R20 (Arrowhead Avengers): 967 [startup model],2025 R25 (Haunted Hitman): 596 [startup model]; 2025 R26 (Haunted Hitman): 420 [startup model],967.0,1016.0,-49.0,False,True,1236748447017619456
+2025-06-06 16:12:59.780,8,Startup trade,2025 R25 (Haunted Hitman): 596 [startup model]; 2025 R26 (Haunted Hitman): 420 [startup model],2025 R20 (Arrowhead Avengers): 967 [startup model],1016.0,967.0,49.0,False,True,1236748447017619456
+2025-06-06 16:37:38.791,1,Startup trade,2025 R21 (DYNASTYdeezzzNUTZZZ): 938 [startup model],2025 R22 (Haunted Hitman): 799 [startup model]; 2025 R27 (Haunted Hitman): 418 [startup model],938.0,1217.0,-279.0,False,True,1236752046313443328
+2025-06-06 16:37:38.791,10,Startup trade,2025 R22 (Haunted Hitman): 799 [startup model]; 2025 R27 (Haunted Hitman): 418 [startup model],2025 R21 (DYNASTYdeezzzNUTZZZ): 938 [startup model],1217.0,938.0,279.0,False,True,1236752046313443328
+2025-06-06 17:41:18.075,1,Startup trade,2025 R23 (Let me see them TD’s): 763 [startup model],2025 R24 (Haunted Hitman): 618 [startup model]; 2025 R28 (Haunted Hitman): 286 [startup model],763.0,904.0,-141.0,False,True,1236770768822476800
+2025-06-06 17:41:18.075,9,Startup trade,2025 R24 (Haunted Hitman): 618 [startup model]; 2025 R28 (Haunted Hitman): 286 [startup model],2025 R23 (Let me see them TD’s): 763 [startup model],904.0,763.0,141.0,False,True,1236770768822476800
+2025-06-08 14:31:39.773,1,Free agent,Michael Wilson: unpriced,,0.0,0.0,0.0,True,False,1237447985739087872
+2025-06-08 14:31:50.603,1,Free agent,Ty Johnson: unpriced,,0.0,0.0,0.0,True,False,1237448031159193600
+2025-06-08 14:31:57.399,1,Free agent,DET: 0 [excluded],,0.0,0.0,0.0,False,False,1237448059667881984
+2025-06-08 14:32:15.806,1,Free agent,Matt Gay: 0 [excluded],,0.0,0.0,0.0,False,False,1237448136872435712
+2025-06-08 14:42:39.298,2,Free agent,,Daniel Jones: 357 [opening model],0.0,357.0,-357.0,False,False,1237450751987425280
+2025-06-08 14:44:01.535,2,Free agent,ATL: 0 [excluded],,0.0,0.0,0.0,False,False,1237451096914407424
+2025-06-08 14:51:37.623,7,Free agent,,Harold Fannin Jr.: 780 [opening model],0.0,780.0,-780.0,False,False,1237453009881927680
+2025-06-08 14:52:15.182,7,Free agent,,Ben Sinnott: 633 [opening model],0.0,633.0,-633.0,False,False,1237453167415799808
+2025-06-08 14:53:36.175,9,Free agent,,Damien Martinez: 235 [opening model],0.0,235.0,-235.0,False,False,1237453507129262080
+2025-06-08 14:53:47.640,7,Free agent,,Raheem Mostert: 219 [opening model],0.0,219.0,-219.0,False,False,1237453555216961536
+2025-06-08 15:00:18.476,2,Free agent,Darius Slayton: unpriced,,0.0,0.0,0.0,True,False,1237455194501959680
+2025-06-08 15:08:41.105,8,Free agent,,NYJ: 0 [excluded],0.0,0.0,0.0,False,False,1237457302680784896
+2025-06-08 17:23:56.726,3,Free agent,Juwan Johnson: unpriced,,0.0,0.0,0.0,True,False,1237491342058213376
+2025-06-09 08:23:39.481,1,Trade,"Roman Wilson: 1,078 [opening model]; Amari Cooper: 764 [opening model]; 2026 R1 (DemBoyz): 2,477 [historical]","Davante Adams: 2,925 [opening model]",4319.364054300349,2925.0,1394.3640543003494,False,True,1237717638881230848
+2025-06-09 08:23:39.481,5,Trade,"Davante Adams: 2,925 [opening model]","Roman Wilson: 1,078 [opening model]; Amari Cooper: 764 [opening model]; 2026 R1 (DemBoyz): 2,477 [historical]",2925.0,4319.364054300349,-1394.3640543003494,False,True,1237717638881230848
+2025-06-10 13:55:15.932,3,Waiver,Harold Fannin Jr.: 780 [opening model],Maddux Trujillo: 0 [excluded],780.0,0.0,780.0,False,False,1237492246345945088
+2025-06-10 14:14:20.724,1,Free agent,,Michael Wilson: unpriced,0.0,0.0,0.0,True,False,1238168403382906880
+2025-06-10 14:16:08.654,1,Free agent,Ben Sinnott: 633 [opening model],Ty Johnson: unpriced,633.0,0.0,633.0,True,False,1238168856074145792
+2025-06-11 15:55:29.596,5,Free agent,Dyami Brown: unpriced,,0.0,0.0,0.0,True,False,1238556245942599680
+2025-07-01 16:25:44.576,5,Free agent,Darren Waller: 684 [historical],Dyami Brown: 112 [historical],684.0,112.0,572.0,False,False,1245811615832481792
+2025-07-24 20:35:18.461,10,Free agent,,Zach Wilson: 0 [historical],0.0,0.0,0.0,False,False,1254209341767024640
+2025-07-24 20:36:50.468,10,Free agent,KeAndre Lambert-Smith: 575 [historical],,575.0,0.0,575.0,False,False,1254209727668178944
+2025-07-24 22:58:41.392,1,Trade,"2027 R1 (DakstreetBoys): 2,389 [historical]","2026 R2 (Haunted Hitman): 1,346 [historical]; 2026 R3 (Haunted Hitman): 889 [historical]; 2027 R2 (Haunted Hitman): 1,284 [historical]",2389.0,3519.0,-1130.0,False,True,1248408360051556352
+2025-07-24 22:58:41.392,3,Trade,"2026 R2 (Haunted Hitman): 1,346 [historical]; 2026 R3 (Haunted Hitman): 889 [historical]; 2027 R2 (Haunted Hitman): 1,284 [historical]","2027 R1 (DakstreetBoys): 2,389 [historical]",3519.0,2389.0,1130.0,False,True,1248408360051556352
+2025-08-04 10:05:27.319,1,Free agent,"Dont'e Thornton Jr.: 1,225 [historical]","Amari Cooper: 1,600 [historical]",1225.0,1599.7023057700223,-374.7023057700224,False,False,1258037100750573568
+2025-08-12 08:16:49.475,1,Free agent,Sean Tucker: 746 [historical],Matt Gay: 0 [excluded],746.0,0.0,746.0,False,False,1260908865856212992
+2025-08-17 22:02:41.633,10,Free agent,Efton Chism III: 690 [historical],Michael Mayer: 365 [historical],690.0,365.0,325.0,False,False,1262928641998721024
+2025-08-19 14:51:41.534,4,Free agent,Dyami Brown: 113 [historical],,113.0,0.0,113.0,False,False,1263544952609058816
+2025-08-19 14:51:50.999,4,Free agent,Michael Wilson: 481 [historical],,481.0,0.0,481.0,False,False,1263544992312336384
+2025-08-19 14:52:08.402,4,Free agent,Emanuel Wilson: 100 [historical],,100.0,0.0,100.0,False,False,1263545065305812992
+2025-08-26 20:25:20.123,3,Free agent,"Amari Cooper: 1,600 [historical]","Tre' Harris: 1,776 [historical]",1599.7023057700223,1776.0,-176.29769422997765,False,False,1266165631716184064
+2025-08-27 07:45:59.194,1,Trade,"James Conner: 2,022 [historical]; 2027 R2 (CeeDee Nutz): 1,325 [historical]","Shedeur Sanders: 1,658 [historical]; Brian Robinson Jr.: 1,459 [historical]; 2026 R1 (DemBoyz): 2,430 [historical]",3347.0,5547.0,-2200.0,False,True,1266320504042565632
+2025-08-27 07:45:59.194,6,Trade,"Shedeur Sanders: 1,658 [historical]; Brian Robinson Jr.: 1,459 [historical]; 2026 R1 (DemBoyz): 2,430 [historical]","James Conner: 2,022 [historical]; 2027 R2 (CeeDee Nutz): 1,325 [historical]",5547.0,3347.0,2200.0,False,True,1266320504042565632
+2025-08-27 08:04:57.288,1,Free agent,"Daniel Jones: 1,537 [historical]",,1537.0,0.0,1537.0,False,True,1266341696707252224
+2025-08-28 19:27:34.185,1,Waiver,"Tre' Harris: 1,779 [historical]",Roman Wilson: 661 [historical],1779.0,661.0,1118.0,False,False,1266185008473722880
+2025-08-28 20:54:40.058,2,Trade,"Sam Darnold: 2,169 [historical]; Bijan Robinson: 8,074 [historical]","Bucky Irving: 4,619 [historical]; Dak Prescott: 3,418 [historical]",10243.0,8037.0,2206.0,False,True,1266897019104923648
+2025-08-28 20:54:40.058,7,Trade,"Bucky Irving: 4,619 [historical]; Dak Prescott: 3,418 [historical]","Sam Darnold: 2,169 [historical]; Bijan Robinson: 8,074 [historical]",8037.0,10243.0,-2206.0,False,True,1266897019104923648
+2025-08-30 16:32:30.975,6,Free agent,,Mitchell Evans: 168 [historical],0.0,168.0,-168.0,False,False,1267556592325246976
+2025-08-30 16:42:05.201,6,Free agent,,Graham Gano: 0 [excluded],0.0,0.0,0.0,False,False,1267559000807845888
+2025-08-30 17:15:32.220,6,Free agent,,"Tyler Shough: 1,331 [historical]",0.0,1331.0,-1331.0,False,False,1267567418851475456
+2025-08-30 18:44:40.081,9,Free agent,,Xavier Restrepo: 624 [historical],0.0,624.0,-624.0,False,False,1267589849410437120
+2025-08-30 19:55:36.067,8,Trade,"Geno Smith: 1,963 [historical]; 2026 R2 (Let me see them TD’s): 1,394 [historical]","Cam Ward: 3,819 [historical]",3357.0,3819.0,-462.0,False,True,1267331611309920256
+2025-08-30 19:55:36.067,9,Trade,"Cam Ward: 3,819 [historical]","Geno Smith: 1,963 [historical]; 2026 R2 (Let me see them TD’s): 1,394 [historical]",3819.0,3357.0,462.0,False,True,1267331611309920256
+2025-09-01 17:08:40.304,3,Free agent,"Joe Flacco: 1,133 [historical]",Kirk Cousins: 365 [historical],1133.0,365.0,768.0,False,False,1268290466885939200
+2025-09-04 08:06:26.784,1,Free agent,ARI: 0 [excluded],DET: 0 [excluded],0.0,0.0,0.0,False,False,1269241175009669120
+2025-09-04 21:47:06.087,5,Free agent,CIN: 0 [excluded],Oronde Gadsden: 834 [historical],0.0,834.0,-834.0,False,False,1269447699615186944
+2025-09-05 12:08:42.243,3,Free agent,,"Amari Cooper: 1,600 [historical]",0.0,1599.7023057700223,-1599.7023057700223,False,True,1269664529009102848
+2025-09-05 12:09:28.299,3,Free agent,Gabe Davis: 16 [historical],,16.0,0.0,16.0,False,False,1269664722177769472
+2025-09-07 09:50:34.961,3,Free agent,Chris Rodriguez Jr.: 818 [historical],Gabe Davis: 43 [historical],818.0,43.0,775.0,False,False,1270354545360244736
+2025-09-07 10:33:12.839,8,Free agent,Dameon Pierce: 500 [historical],,500.0,0.0,500.0,False,False,1270365273878171648
+2025-09-07 16:38:09.193,4,Free agent,,Justin Tucker: 0 [excluded],0.0,0.0,0.0,False,False,1270457113843339264
+2025-09-07 16:38:23.897,4,Free agent,,Audric Estime: 0 [historical],0.0,0.0,0.0,False,False,1270457175516401664
+2025-09-10 07:09:33.367,9,Waiver,"Calvin Austin III: 1,150 [historical]",,1150.0,0.0,1150.0,False,False,1271273187090403329
+2025-09-10 07:09:33.367,2,Waiver,Casey Washington: 0 [historical],Keaton Mitchell: 456 [historical],0.0,456.0,-456.0,False,False,1271136006980009984
+2025-09-10 07:09:33.367,2,Waiver,DeAndre Hopkins: 484 [historical],"Tory Horton: 1,243 [historical]",484.0,1243.0,-759.0,False,False,1270621260790890496
+2025-09-10 07:09:33.367,8,Waiver,Tyquan Thornton: 120 [historical],,120.0,0.0,120.0,False,False,1269866203745099776
+2025-09-10 07:09:33.367,9,Waiver,KaVontae Turpin: 0 [historical],,0.0,0.0,0.0,False,False,1269523174102405120
+2025-09-10 07:12:41.008,1,Free agent,"Kayshon Boutte: 1,440 [historical]","Jack Bech: 1,269 [historical]",1440.0,1269.0,171.0,False,False,1271401972313903104
+2025-09-10 20:19:59.308,2,Free agent,Kenny Gainwell: 300 [historical],Will Shipley: 437 [historical],300.0,437.0,-137.0,False,False,1271600104108752896
+2025-09-10 20:22:04.419,2,Free agent,Ray-Ray McCloud: 27 [historical],ATL: 0 [excluded],27.0,0.0,27.0,False,False,1271600628858097664
+2025-09-10 20:22:23.111,2,Free agent,JuJu Smith-Schuster: 49 [historical],KC: 0 [excluded],49.0,0.0,49.0,False,False,1271600707262238720
+2025-09-10 21:28:11.059,3,Free agent,"Mac Jones: 1,110 [historical]",Joe Milton: 260 [historical],1110.0,260.0,850.0,False,False,1271617266156318720
+2025-09-11 22:10:31.245,4,Free agent,,TEN: 0 [excluded],0.0,0.0,0.0,False,False,1271990308334215168
+2025-09-13 20:34:22.385,2,Free agent,NE: 0 [excluded],"Trevor Etienne: 1,047 [historical]",0.0,1047.0,-1047.0,False,False,1272690887712841728
+2025-09-14 23:59:27.923,8,Free agent,Tre Tucker: 522 [historical],,522.0,0.0,522.0,False,False,1273104888745697281
+2025-09-17 01:22:06.594,9,Free agent,,DeMario Douglas: 682 [historical],0.0,682.0,-682.0,False,False,1273850462650531840
+2025-09-17 07:09:26.182,2,Waiver,"Jake Browning: 1,478 [historical]","Bryce Young: 2,785 [historical]",1478.0,2785.0,-1307.0,False,False,1273919897818103808
+2025-09-17 07:22:26.422,3,Free agent,Jalen Nailor: 159 [historical],,159.0,0.0,159.0,False,False,1273941142781571072
+2025-09-17 07:45:06.902,8,Free agent,"Carson Wentz: 1,085 [historical]","Geno Smith: 2,018 [historical]",1085.0,2018.0,-933.0,False,False,1273946849048289280
+2025-09-17 12:56:59.520,2,Free agent,ATL: 0 [excluded],NE: 0 [excluded],0.0,0.0,0.0,False,False,1274025335456808961
+2025-09-17 18:55:51.149,6,Free agent,Tyrod Taylor: 504 [historical],,504.0,0.0,504.0,False,False,1274115645654433792
+2025-09-21 15:54:18.481,2,Free agent,Parker Romo: 0 [excluded],MIN: 0 [excluded],0.0,0.0,0.0,False,False,1275519509955883008
+2025-09-24 07:13:11.386,1,Free agent,MIN: 0 [excluded],,0.0,0.0,0.0,False,False,1276475529851047936
+2025-09-24 08:14:48.144,2,Free agent,Jeremy McNichols: 351 [historical],DeAndre Hopkins: 443 [historical],351.0,443.0,-92.0,False,False,1276491035173748736
+2025-09-24 08:17:47.433,2,Free agent,Emari Demercado: 108 [historical],JuJu Smith-Schuster: 126 [historical],108.0,126.0,-18.0,False,False,1276491787170516992
+2025-09-24 20:48:43.710,5,Free agent,"Tory Horton: 1,508 [historical]",Jarquez Hunter: 828 [historical],1508.0,828.0,680.0,False,False,1276680766893363200
+2025-09-25 03:25:32.657,3,Free agent,,Jordan James: 537 [historical],0.0,537.0,-537.0,False,False,1276780628854984704
+2025-09-25 12:36:04.541,2,Free agent,DET: 0 [excluded],ATL: 0 [excluded],0.0,0.0,0.0,False,False,1276919174618161152
+2025-09-26 08:49:17.412,3,Free agent,Devin Singletary: 46 [historical],,46.0,0.0,46.0,False,False,1277224490043994112
+2025-09-26 10:17:32.746,1,Free agent,"Oronde Gadsden: 1,062 [historical]",ARI: 0 [excluded],1062.0,0.0,1062.0,False,False,1277246700288770048
+2025-10-01 07:10:05.159,6,Waiver,Sterling Shepard: 41 [historical],,41.0,0.0,41.0,False,False,1278448748598398976
+2025-10-01 07:10:05.159,8,Waiver,KC: 0 [excluded],Dameon Pierce: 0 [historical],0.0,0.0,0.0,False,False,1278170718240010240
+2025-10-01 07:17:11.938,8,Free agent,JuJu Smith-Schuster: 136 [historical],Andrei Iosivas: 0 [historical],136.0,0.0,136.0,False,False,1279013253858496512
+2025-10-01 07:18:18.785,8,Free agent,Raheem Mostert: 0 [historical],Jaleel McLaughlin: 0 [historical],0.0,0.0,0.0,False,False,1279013534235115520
+2025-10-01 07:29:20.883,1,Free agent,Nick Westbrook-Ikhine: 0 [historical],,0.0,0.0,0.0,False,False,1279016311275409408
+2025-10-01 16:48:13.288,1,Free agent,Michael Carter: 801 [historical],Roschon Johnson: 167 [historical],801.0,167.0,634.0,False,False,1279156956375830530
+2025-10-01 22:22:53.178,3,Free agent,"Dillon Gabriel: 1,194 [historical]",Joe Flacco: 452 [historical],1194.0,452.0,742.0,False,False,1279241177538781184
+2025-10-02 09:08:38.591,5,Free agent,,Russell Wilson: 487 [historical],0.0,487.0,-487.0,False,False,1279403687579492352
+2025-10-02 09:11:08.359,5,Free agent,Kendrick Bourne: 173 [historical],,173.0,0.0,173.0,False,False,1279404315752017920
+2025-10-02 09:17:58.715,5,Free agent,,CIN: 0 [excluded],0.0,0.0,0.0,False,False,1279406036909854720
+2025-10-02 09:21:01.506,5,Free agent,Hunter Renfrow: 101 [historical],,101.0,0.0,101.0,False,False,1279406803586666496
+2025-10-02 09:23:21.348,5,Free agent,Zavier Scott: unpriced,Younghoe Koo: 0 [excluded],0.0,0.0,0.0,True,False,1279407390130733056
+2025-10-02 09:25:14.422,5,Free agent,Spencer Shrader: 0 [excluded],Tahj Brooks: 796 [historical],0.0,796.0,-796.0,False,False,1279407864397459456
+2025-10-02 11:51:48.123,2,Free agent,"Bryce Young: 2,443 [historical]","Jake Browning: 1,217 [historical]",2443.0,1217.0,1226.0,False,False,1279444747848515584
+2025-10-02 23:06:23.636,3,Free agent,Demarcus Robinson: 44 [historical],,44.0,0.0,44.0,False,False,1279614514454605824
+2025-10-03 00:08:32.159,5,Free agent,,Tyler Higbee: 0 [historical],0.0,0.0,0.0,False,False,1279630153017753600
+2025-10-03 00:09:03.931,5,Free agent,Jake Tonges: 563 [historical],,563.0,0.0,563.0,False,False,1279630286274977792
+2025-10-03 03:18:41.094,3,Free agent,,Noah Gray: 79 [historical],0.0,79.0,-79.0,False,False,1279678005559459840
+2025-10-08 07:15:04.248,3,Free agent,"Hassan Haskins: 1,000 [historical]",,1000.0,0.0,1000.0,False,False,1281549433346998272
+2025-10-08 07:15:40.301,3,Free agent,Kimani Vidal: 792 [historical],,792.0,0.0,792.0,False,False,1281549584560037888
+2025-10-08 15:17:52.754,8,Free agent,,Cole Kmet: 451 [historical],0.0,451.0,-451.0,False,False,1281670936067579904
+2025-10-08 15:18:08.525,8,Free agent,,Brandin Cooks: 0 [historical],0.0,0.0,0.0,False,False,1281671002215944192
+2025-10-08 15:18:54.814,8,Free agent,"Joe Flacco: 1,229 [historical]",,1229.0,0.0,1229.0,False,False,1281671196361887744
+2025-10-08 15:35:12.413,9,Free agent,Matt Gay: 0 [excluded],,0.0,0.0,0.0,False,False,1281675296713482240
+2025-10-08 15:37:16.040,10,Free agent,Ryan Flournoy: 197 [historical],Nick Nash: 287 [historical],197.0,287.0,-90.0,False,False,1281675815242711040
+2025-10-08 18:22:03.893,9,Free agent,"Spencer Rattler: 1,771 [historical]",Quinn Ewers: 560 [historical],1771.0,560.0,1211.0,False,False,1281717287899910144
+2025-10-09 23:03:37.497,8,Free agent,"AJ Barner: 1,459 [historical]",Noah Fant: 54 [historical],1459.0,54.0,1405.0,False,False,1282150532680515584
+2025-10-12 03:03:31.377,5,Free agent,Matt Prater: 0 [excluded],Tyler Loop: 0 [excluded],0.0,0.0,0.0,False,False,1282935680715980800
+2025-10-12 03:04:02.996,5,Free agent,,Spencer Shrader: 0 [excluded],0.0,0.0,0.0,False,False,1282935813339906048
+2025-10-12 03:05:20.307,5,Free agent,Isaiah Davis: 657 [historical],,657.0,0.0,657.0,False,False,1282936137605726208
+2025-10-13 21:52:03.257,1,Free agent,Dawson Knox: 787 [historical],MIN: 0 [excluded],787.0,0.0,787.0,False,False,1283582072790728704
+2025-10-15 07:09:30.951,10,Waiver,"Michael Mayer: 1,093 [historical]",,1093.0,0.0,1093.0,False,False,1283878184768507904
+2025-10-15 07:18:48.158,1,Free agent,NE: 0 [excluded],Nick Westbrook-Ikhine: 0 [historical],0.0,0.0,0.0,False,False,1284087087548624896
+2025-10-15 07:21:39.049,1,Free agent,Zonovan Knight: 932 [historical],Dawson Knox: 376 [historical],932.0,376.0,556.0,False,False,1284087804321595392
+2025-10-15 10:57:58.880,1,Free agent,Zay Jones: 0 [historical],BAL: 0 [excluded],0.0,0.0,0.0,False,False,1284142245678690304
+2025-10-15 16:41:11.435,7,Free agent,Lil'Jordan Humphrey: 0 [historical],,0.0,0.0,0.0,False,False,1284228617110315008
+2025-10-16 14:40:17.431,2,Free agent,GB: 0 [excluded],,0.0,0.0,0.0,False,False,1284560579482095616
+2025-10-16 14:40:30.427,2,Free agent,CAR: 0 [excluded],DET: 0 [excluded],0.0,0.0,0.0,False,False,1284560633987100672
+2025-10-16 22:09:30.727,9,Free agent,Tez Johnson: 417 [historical],Calvin Austin III: 339 [historical],417.0,339.0,78.0,False,False,1284673629799350272
+2025-10-17 16:35:01.410,1,Trade,"Travis Kelce: 1,728 [historical]; Justin Jefferson: 8,434 [historical]; Aaron Rodgers: 1,665 [historical]","Keon Coleman: 1,828 [historical]; Oronde Gadsden: 1,144 [historical]; Justin Herbert: 5,863 [historical]; Rhamondre Stevenson: 1,428 [historical]; Kayshon Boutte: 1,433 [historical]; 2026 R4 (Haunted Hitman): 861 [historical]",11827.0,12557.0,-730.0,False,True,1284951602121150464
+2025-10-17 16:35:01.410,10,Trade,"Keon Coleman: 1,828 [historical]; Oronde Gadsden: 1,144 [historical]; Justin Herbert: 5,863 [historical]; Rhamondre Stevenson: 1,428 [historical]; Kayshon Boutte: 1,433 [historical]; 2026 R4 (Haunted Hitman): 861 [historical]","Travis Kelce: 1,728 [historical]; Justin Jefferson: 8,434 [historical]; Aaron Rodgers: 1,665 [historical]",12557.0,11827.0,730.0,False,True,1284951602121150464
+2025-10-17 16:37:18.597,1,Free agent,Tutu Atwell: 73 [historical],,73.0,0.0,73.0,False,False,1284952416252350464
+2025-10-17 16:37:53.483,1,Free agent,MIN: 0 [excluded],,0.0,0.0,0.0,False,False,1284952562574848000
+2025-10-17 16:57:17.535,10,Free agent,,Efton Chism III: 493 [historical],0.0,493.0,-493.0,False,False,1284957444962779136
+2025-10-17 17:02:26.164,10,Free agent,,Zack Moss: 0 [historical],0.0,0.0,0.0,False,False,1284958739442462720
+2025-10-19 01:50:36.071,2,Free agent,Tyler Higbee: 208 [historical],Parker Romo: 0 [excluded],208.0,0.0,208.0,False,False,1285454044415930368
+2025-10-19 12:45:03.082,5,Free agent,Riley Patterson: 0 [excluded],Matt Prater: 0 [excluded],0.0,0.0,0.0,False,False,1285618742197248000
+2025-10-19 16:31:32.600,2,Free agent,ATL: 0 [excluded],Ray-Ray McCloud: 0 [historical],0.0,0.0,0.0,False,False,1285675740766957568
+2025-10-22 08:39:10.043,3,Free agent,Michael Badgley: 0 [excluded],Daniel Carlson: 0 [excluded],0.0,0.0,0.0,False,False,1286644027063545856
+2025-10-22 08:39:37.380,3,Free agent,IND: 0 [excluded],SEA: 0 [excluded],0.0,0.0,0.0,False,False,1286644141723246592
+2025-10-22 21:23:57.641,2,Free agent,Wil Lutz: 0 [excluded],ATL: 0 [excluded],0.0,0.0,0.0,False,False,1286836493595193344
+2025-10-22 22:01:06.469,5,Free agent,"Marcus Mariota: 1,148 [historical]",,1148.0,0.0,1148.0,False,False,1286845841977409536
+2025-10-22 23:28:15.276,1,Free agent,Noah Fant: 429 [historical],,429.0,0.0,429.0,False,False,1286867773187706880
+2025-10-23 23:16:30.381,8,Free agent,,JuJu Smith-Schuster: 97 [historical],0.0,97.0,-97.0,False,False,1287227204509388800
+2025-10-23 23:50:48.501,3,Free agent,Calvin Austin III: 467 [historical],Demarcus Robinson: 0 [historical],467.0,0.0,467.0,False,False,1287235836886151169
+2025-10-25 02:56:54.057,4,Free agent,Samaje Perine: 7 [historical],,7.0,0.0,7.0,False,False,1287645056492122112
+2025-10-25 02:57:08.266,4,Free agent,Ty Johnson: 0 [historical],,0.0,0.0,0.0,False,False,1287645116089004032
+2025-10-25 23:57:32.427,8,Free agent,,"Jalen Milroe: 1,562 [historical]",0.0,1562.0,-1562.0,False,True,1287962306809954304
+2025-10-25 23:57:58.595,8,Free agent,"Kirk Cousins: 1,169 [historical]",Tyquan Thornton: 288 [historical],1169.0,288.0,881.0,False,False,1287962416562331648
+2025-10-27 20:49:55.247,1,Free agent,,Tutu Atwell: 0 [historical],0.0,0.0,0.0,False,False,1288639866506059776
+2025-10-29 07:23:52.333,1,Free agent,Chimere Dike: 566 [historical],,566.0,0.0,566.0,False,False,1289161793473609728
+2025-10-29 07:24:49.544,1,Free agent,Tyler Loop: 0 [excluded],Chase McLaughlin: 0 [excluded],0.0,0.0,0.0,False,False,1289162033433964544
+2025-10-29 09:22:39.736,9,Free agent,"Tyler Shough: 1,596 [historical]","Spencer Rattler: 1,258 [historical]",1596.0,1258.0,338.0,False,False,1289191687968534528
+2025-10-29 12:42:21.897,2,Free agent,DET: 0 [excluded],CAR: 0 [excluded],0.0,0.0,0.0,False,False,1289241944790138880
+2025-10-30 22:51:54.432,8,Free agent,,Carson Wentz: 0 [historical],0.0,0.0,0.0,False,False,1289757728989810688
+2025-10-31 09:31:59.419,1,Free agent,"Jack Bech: 1,257 [historical]",Zay Jones: 0 [historical],1257.0,0.0,1257.0,False,False,1289918811176189952
+2025-10-31 22:05:22.210,6,Free agent,Terrell Jennings: 0 [historical],,0.0,0.0,0.0,False,False,1290108405423300608
+2025-11-01 13:58:05.919,1,Free agent,Parker Washington: 966 [historical],MIN: 0 [excluded],966.0,0.0,966.0,False,False,1290348167400804352
+2025-11-02 15:40:31.962,8,Free agent,,Kirk Cousins: 389 [historical],0.0,389.0,-389.0,False,False,1290736333639139328
+2025-11-02 16:04:22.734,6,Free agent,Olamide Zaccheaus: 112 [historical],,112.0,0.0,112.0,False,False,1290742334727651328
+2025-11-05 08:09:28.956,8,Waiver,Jason Myers: 0 [excluded],,0.0,0.0,0.0,False,False,1291553930722947072
+2025-11-05 20:13:32.731,1,Trade,"Tee Higgins: 3,439 [historical]","Daniel Jones: 3,634 [historical]; Zonovan Knight: 805 [historical]",3439.0,4439.0,-1000.0,False,True,1291889913431597056
+2025-11-05 20:13:32.731,3,Trade,"Daniel Jones: 3,634 [historical]; Zonovan Knight: 805 [historical]","Tee Higgins: 3,439 [historical]",4439.0,3439.0,1000.0,False,True,1291889913431597056
+2025-11-05 20:15:31.561,3,Free agent,,"Dillon Gabriel: 1,102 [historical]",0.0,1102.0,-1102.0,False,False,1291892701565816832
+2025-11-05 20:33:34.305,1,Free agent,"Jacoby Brissett: 1,378 [historical]",Chimere Dike: 469 [historical],1378.0,469.0,909.0,False,False,1291897242927517696
+2025-11-05 20:35:16.699,1,Free agent,SEA: 0 [excluded],,0.0,0.0,0.0,False,False,1291897672399093760
+2025-11-05 20:44:44.523,10,Free agent,CLE: 0 [excluded],,0.0,0.0,0.0,False,False,1291900054025539584
+2025-11-05 23:42:32.585,4,Free agent,Matt Prater: 0 [excluded],Evan McPherson: 0 [excluded],0.0,0.0,0.0,False,False,1291944799116464128
+2025-11-05 23:46:22.498,4,Free agent,NYJ: 0 [excluded],WAS: 0 [excluded],0.0,0.0,0.0,False,False,1291945763445706752
+2025-11-06 06:39:20.944,5,Free agent,Brandin Cooks: 12 [historical],Hunter Renfrow: 0 [historical],12.0,0.0,12.0,False,False,1292049691780853760
+2025-11-06 14:02:58.953,7,Free agent,"Geno Smith: 1,669 [historical]",Will Howard: 699 [historical],1669.0,699.0,970.0,False,False,1292161335798280192
+2025-11-06 14:03:30.109,7,Free agent,Cairo Santos: 0 [excluded],,0.0,0.0,0.0,False,False,1292161466480205824
+2025-11-07 00:35:06.364,2,Free agent,CAR: 0 [excluded],DET: 0 [excluded],0.0,0.0,0.0,False,False,1292320414889934848
+2025-11-07 19:19:18.494,10,Waiver,"Dillon Gabriel: 1,043 [historical]",Ryan Flournoy: 0 [historical],1043.0,0.0,1043.0,False,False,1292316985668927488
+2025-11-07 21:23:00.777,2,Free agent,Devaughn Vele: 93 [historical],GB: 0 [excluded],93.0,0.0,93.0,False,False,1292634460939878400
+2025-11-09 16:24:24.015,4,Free agent,DET: 0 [excluded],NYJ: 0 [excluded],0.0,0.0,0.0,False,False,1293284088328765440
+2025-11-12 08:20:14.314,3,Free agent,Chris Boswell: 0 [excluded],Michael Badgley: 0 [excluded],0.0,0.0,0.0,False,False,1294249408648478720
+2025-11-12 08:20:32.246,3,Free agent,BAL: 0 [excluded],IND: 0 [excluded],0.0,0.0,0.0,False,False,1294249483860729856
+2025-11-12 08:20:57.388,1,Free agent,Keaton Mitchell: 351 [historical],Michael Carter: 36 [historical],351.0,36.0,315.0,False,False,1294249589313921024
+2025-11-12 11:57:27.212,1,Trade,"Ja'Marr Chase: 9,945 [historical]","Tee Higgins: 3,640 [historical]; 2027 R1 (Haunted Hitman): 2,615 [historical]; 2027 R1 (DakstreetBoys): 2,615 [historical]",9945.0,8870.0,1075.0,False,True,1294294314720964608
+2025-11-12 11:57:27.212,2,Trade,"Tee Higgins: 3,640 [historical]; 2027 R1 (Haunted Hitman): 2,615 [historical]; 2027 R1 (DakstreetBoys): 2,615 [historical]","Ja'Marr Chase: 9,945 [historical]",8870.0,9945.0,-1075.0,False,True,1294294314720964608
+2025-11-12 12:44:49.278,2,Free agent,Zane Gonzalez: 0 [excluded],Wil Lutz: 0 [excluded],0.0,0.0,0.0,False,False,1294315993073475584
+2025-11-12 12:45:16.586,2,Free agent,GB: 0 [excluded],CAR: 0 [excluded],0.0,0.0,0.0,False,False,1294316107611541504
+2025-11-12 22:59:31.922,9,Free agent,Luke Musgrave: 773 [historical],Mike Gesicki: 0 [historical],773.0,0.0,773.0,False,False,1294470690094743552
+2025-11-13 15:57:12.300,8,Free agent,"Jameis Winston: 1,107 [historical]",Jason Myers: 0 [excluded],1107.0,0.0,1107.0,False,False,1294726795882422272
+2025-11-16 14:01:16.136,5,Free agent,Brock Wright: 406 [historical],,406.0,0.0,406.0,False,False,1295784783208542208
+2025-11-16 14:40:42.571,7,Free agent,Tyler Badie: 0 [historical],,0.0,0.0,0.0,False,False,1295794708760526848
+2025-11-16 14:41:55.043,7,Free agent,Chimere Dike: 464 [historical],,464.0,0.0,464.0,False,False,1295795012730109952
+2025-11-16 14:57:36.306,9,Free agent,Eddy Pineiro: 0 [excluded],,0.0,0.0,0.0,False,False,1295798960669102080
+2025-11-18 09:39:41.460,1,Trade,"Zach Charbonnet: 1,838 [historical]","Jacoby Brissett: 1,487 [historical]",1838.0,1487.0,351.0,False,True,1296443372390617088
+2025-11-18 09:39:41.460,5,Trade,"Jacoby Brissett: 1,487 [historical]","Zach Charbonnet: 1,838 [historical]",1487.0,1838.0,-351.0,False,True,1296443372390617088
+2025-11-19 08:03:10.761,1,Trade,"Garrett Wilson: 4,177 [historical]","Sean Tucker: 1,214 [historical]; Zach Charbonnet: 1,836 [historical]",4177.0,3050.0,1127.0,False,True,1296781694564597760
+2025-11-19 08:03:10.761,3,Trade,"Sean Tucker: 1,214 [historical]; Zach Charbonnet: 1,836 [historical]","Garrett Wilson: 4,177 [historical]",3050.0,4177.0,-1127.0,False,True,1296781694564597760
+2025-11-19 08:05:37.264,1,Free agent,,Justice Hill: 108 [historical],0.0,108.0,-108.0,False,False,1296782445093343232
+2025-11-19 08:07:01.676,1,Free agent,,"Jack Bech: 1,135 [historical]",0.0,1135.0,-1135.0,False,False,1296782799138746368
+2025-11-19 08:09:52.760,8,Waiver,Andrei Iosivas: 222 [historical],,222.0,0.0,222.0,False,False,1296727028376027136
+2025-11-19 08:09:52.760,8,Waiver,"Kirk Cousins: 1,252 [historical]",,1252.0,0.0,1252.0,False,False,1296726927549140992
+2025-11-19 08:10:29.861,5,Free agent,Cam Little: 0 [excluded],,0.0,0.0,0.0,False,False,1296783672329924608
+2025-11-19 08:12:22.904,1,Free agent,"Jalen Milroe: 1,463 [historical]",,1463.0,0.0,1463.0,False,False,1296784146470813697
+2025-11-19 08:16:25.908,1,Free agent,Michael Carter: 167 [historical],,167.0,0.0,167.0,False,False,1296785165703467008
+2025-11-19 08:19:52.748,1,Free agent,Trevor Etienne: 932 [historical],,932.0,0.0,932.0,False,False,1296786033253285888
+2025-11-19 08:26:56.729,3,Free agent,,Tai Felton: 348 [historical],0.0,348.0,-348.0,False,False,1296787811554299904
+2025-11-19 08:28:14.413,5,Free agent,"Davis Mills: 1,029 [historical]","Marcus Mariota: 1,029 [historical]",1029.0,1029.0,0.0,False,False,1296788137388814336
+2025-11-19 08:30:19.810,5,Free agent,Mack Hollins: 271 [historical],Christian Kirk: 183 [historical],271.0,183.0,88.0,False,False,1296788663341969408
+2025-11-19 08:31:21.822,5,Free agent,,Brandin Cooks: 0 [historical],0.0,0.0,0.0,False,False,1296788923439132672
+2025-11-19 08:32:53.398,5,Free agent,,"Tory Horton: 1,298 [historical]",0.0,1298.0,-1298.0,False,False,1296789307532509184
+2025-11-19 09:50:44.068,5,Free agent,Greg Dortch: 100 [historical],,100.0,0.0,100.0,False,False,1296808897742409728
+2025-11-19 09:51:10.789,5,Free agent,Chris Brooks: 0 [historical],,0.0,0.0,0.0,False,False,1296809009818394624
+2025-11-20 18:26:09.893,10,Free agent,Jason Myers: 0 [excluded],KeAndre Lambert-Smith: 491 [historical],0.0,491.0,-491.0,False,False,1297300997923684352
+2025-11-20 23:57:12.728,5,Free agent,Isaiah Hodgins: 0 [historical],Henry Ruggs: 0 [historical],0.0,0.0,0.0,False,False,1297384308691959808
+2025-11-21 15:35:29.449,1,Free agent,"Tory Horton: 1,380 [historical]","Dont'e Thornton Jr.: 1,035 [historical]",1380.0,1035.0,345.0,False,False,1297620434249875456
+2025-11-21 22:33:23.180,3,Trade,"Bucky Irving: 4,342 [historical]","Daniel Jones: 3,361 [historical]; 2026 R2 (Haunted Hitman): 1,762 [historical]; 2026 R3 (Haunted Hitman): 1,156 [historical]",4342.0,6279.0,-1937.0,False,True,1297724189314125824
+2025-11-21 22:33:23.180,7,Trade,"Daniel Jones: 3,361 [historical]; 2026 R2 (Haunted Hitman): 1,762 [historical]; 2026 R3 (Haunted Hitman): 1,156 [historical]","Bucky Irving: 4,342 [historical]",6279.0,4342.0,1937.0,False,True,1297724189314125824
+2025-11-21 22:35:13.656,7,Free agent,,"Geno Smith: 1,506 [historical]",0.0,1506.0,-1506.0,False,True,1297726064470028288
+2025-11-23 16:02:32.660,3,Free agent,,"DJ Giddens: 1,031 [historical]",0.0,1031.0,-1031.0,False,False,1298352018225635328
+2025-11-23 16:29:25.049,10,Free agent,,Miles Sanders: 0 [historical],0.0,0.0,0.0,False,False,1298358781075263488
+2025-11-25 09:35:35.263,9,Free agent,,Jalen Tolbert: 0 [historical],0.0,0.0,0.0,False,False,1298979413135757312
+2025-11-26 08:09:43.115,10,Waiver,Christian Kirk: 374 [historical],,374.0,0.0,374.0,False,False,1299145118137204736
+2025-11-26 08:09:43.115,9,Waiver,"John Metchie III: 1,021 [historical]",Jaylin Lane: 630 [historical],1021.0,630.0,391.0,False,False,1298979811858845696
+2025-11-26 08:29:02.194,1,Free agent,Audric Estime: 16 [historical],Trevor Etienne: 945 [historical],16.0,945.0,-929.0,False,False,1299325052856074240
+2025-11-26 12:52:59.726,1,Free agent,"Marcus Mariota: 1,042 [historical]","Jalen Milroe: 1,428 [historical]",1042.0,1428.0,-386.0,False,False,1299391480279871488
+2025-11-27 08:12:44.303,3,Free agent,Van Jefferson: 0 [historical],,0.0,0.0,0.0,False,False,1299683339145342976
+2025-11-27 16:33:33.888,7,Free agent,Jaleel McLaughlin: 115 [historical],Tyler Badie: 0 [historical],115.0,0.0,115.0,False,False,1299809376244092928
+2025-11-27 20:10:59.568,6,Free agent,,Olamide Zaccheaus: 124 [historical],0.0,124.0,-124.0,False,False,1299864093791887360
+2025-11-27 20:13:30.579,6,Free agent,,Justin Fields: 996 [historical],0.0,996.0,-996.0,False,False,1299864727173730304
+2025-11-29 23:27:53.081,5,Free agent,,Jake Tonges: 71 [historical],0.0,71.0,-71.0,False,False,1300638418983723008
+2025-11-30 05:12:49.634,7,Free agent,,"J.K. Dobbins: 1,406 [historical]",0.0,1406.0,-1406.0,False,False,1300725226622971904
+2025-11-30 05:17:56.481,7,Free agent,JAX: 0 [excluded],,0.0,0.0,0.0,False,False,1300726513632575488
+2025-11-30 14:36:38.849,5,Free agent,,Davis Mills: 469 [historical],0.0,469.0,-469.0,False,False,1300867116630564864
+2025-11-30 14:37:27.763,5,Free agent,,Zavier Scott: unpriced,0.0,0.0,0.0,True,False,1300867321790746624
+2025-11-30 14:37:59.190,5,Free agent,,Chris Brooks: 0 [historical],0.0,0.0,0.0,False,False,1300867453609328640
+2025-11-30 14:38:28.789,5,Free agent,,Jaylen Wright: 205 [historical],0.0,205.0,-205.0,False,False,1300867577752346624
+2025-11-30 14:38:44.963,5,Free agent,,Isaac Guerendo: 78 [historical],0.0,78.0,-78.0,False,False,1300867645595209728
+2025-11-30 14:41:21.169,5,Free agent,,Kendrick Bourne: 43 [historical],0.0,43.0,-43.0,False,False,1300868300766466048
+2025-11-30 14:41:58.939,5,Free agent,Dawson Knox: 203 [historical],,203.0,0.0,203.0,False,False,1300868459189530624
+2025-11-30 14:42:15.389,5,Free agent,Gabe Davis: 0 [historical],,0.0,0.0,0.0,False,False,1300868528181641216
+2025-11-30 14:42:48.305,5,Free agent,Tyler Badie: 0 [historical],,0.0,0.0,0.0,False,False,1300868666245513216
+2025-12-03 08:10:10.396,10,Waiver,"J.K. Dobbins: 1,427 [historical]",Michael Mayer: 297 [historical],1427.0,297.0,1130.0,False,False,1300728038505353216
+2025-12-03 09:20:49.177,1,Free agent,Darnell Washington: 303 [historical],Noah Fant: 194 [historical],303.0,194.0,109.0,False,False,1301874799542276096
+2025-12-03 09:21:20.161,1,Free agent,Justin Fields: 948 [historical],"Marcus Mariota: 1,178 [historical]",948.0,1178.0,-230.0,False,False,1301874929502810112
+2025-12-03 15:51:09.830,1,Free agent,Deshaun Watson: 91 [historical],Justin Fields: 948 [historical],91.0,948.0,-857.0,False,False,1301973032885055488
+2025-12-04 23:54:46.649,5,Free agent,Ross Dwelley: unpriced,,0.0,0.0,0.0,True,False,1302457126106439680
+2025-12-07 20:46:52.280,5,Free agent,Andre Baccellia: unpriced,,0.0,0.0,0.0,True,False,1303497001576452096
+2025-12-09 01:07:09.244,3,Free agent,,Calvin Austin III: 119 [historical],0.0,119.0,-119.0,False,False,1303924891736616960
+2025-12-09 01:07:27.061,3,Free agent,,"Mac Jones: 1,226 [historical]",0.0,1226.0,-1226.0,False,False,1303924966466535424
+2025-12-09 01:12:15.995,3,Free agent,,Hassan Haskins: 0 [historical],0.0,0.0,0.0,False,False,1303926178343559169
+2025-12-09 18:11:07.667,3,Free agent,,"Chris Rodriguez Jr.: 1,103 [historical]",0.0,1103.0,-1103.0,False,False,1304182583159951360
+2025-12-10 08:10:10.165,5,Waiver,Jaylen Wright: 886 [historical],,886.0,0.0,886.0,False,False,1303496832642478080
+2025-12-10 08:16:54.073,1,Free agent,Evan McPherson: 0 [excluded],Tyler Loop: 0 [excluded],0.0,0.0,0.0,False,False,1304395429009453056
+2025-12-11 02:54:38.263,3,Free agent,Ryan Flournoy: 267 [historical],,267.0,0.0,267.0,False,False,1304676716609822720
+2025-12-11 02:55:32.555,3,Free agent,"Marcus Mariota: 1,192 [historical]",,1192.0,0.0,1192.0,False,False,1304676944326987776
+2025-12-11 06:24:57.860,1,Free agent,"Jalen Milroe: 1,385 [historical]",Deshaun Watson: 105 [historical],1385.0,105.0,1280.0,False,False,1304729647040180224
+2025-12-11 22:34:19.994,5,Free agent,,Ross Dwelley: unpriced,0.0,0.0,0.0,True,False,1304973596707270656
+2025-12-11 22:34:55.639,5,Free agent,Philip Rivers: 590 [historical],,590.0,0.0,590.0,False,False,1304973746217439232
+2025-12-12 01:15:46.583,7,Free agent,,Tyreek Hill: 571 [historical],0.0,571.0,-571.0,False,False,1305014225210462208
+2025-12-14 00:19:21.058,3,Waiver,Tyreek Hill: 624 [historical],Ryan Flournoy: 265 [historical],624.0,265.0,359.0,False,False,1305090627108605952
+2025-12-14 04:02:56.304,5,Free agent,,Andre Baccellia: unpriced,0.0,0.0,0.0,True,False,1305781068636368896
+2025-12-14 14:46:13.640,2,Free agent,CAR: 0 [excluded],,0.0,0.0,0.0,False,False,1305942957601337344
+2025-12-14 17:47:14.033,5,Free agent,Mitch Tinsley: unpriced,,0.0,0.0,0.0,True,False,1305988509391130624
+2025-12-14 17:47:24.742,5,Free agent,Noah Fant: 242 [historical],,242.0,0.0,242.0,False,False,1305988554307928064
+2025-12-14 17:48:11.579,5,Free agent,,Greg Dortch: 87 [historical],0.0,87.0,-87.0,False,False,1305988750752370688
+2025-12-14 17:48:39.205,5,Free agent,,Gabe Davis: 0 [historical],0.0,0.0,0.0,False,False,1305988866628419584
+2025-12-14 17:49:30.306,5,Free agent,Mike Gesicki: 707 [historical],,707.0,0.0,707.0,False,False,1305989080961540096
+2025-12-14 17:49:40.090,5,Free agent,Dare Ogunbowale: 0 [historical],,0.0,0.0,0.0,False,False,1305989121998618624
+2025-12-17 08:09:49.783,7,Waiver,Ryan Flournoy: 272 [historical],Lil'Jordan Humphrey: 0 [historical],272.0,0.0,272.0,False,False,1305725325514133504
+2025-12-17 13:53:12.937,2,Free agent,ATL: 0 [excluded],CAR: 0 [excluded],0.0,0.0,0.0,False,False,1307016780362809344
+2025-12-17 15:40:42.967,1,Free agent,Quinn Ewers: 606 [historical],"Jalen Milroe: 1,382 [historical]",606.0,1382.0,-776.0,False,False,1307043833749450752
+2025-12-18 00:17:53.090,3,Free agent,"Colby Parkinson: 1,255 [historical]",,1255.0,0.0,1255.0,False,False,1307173983518486528
+2025-12-18 10:51:54.438,5,Free agent,Gardner Minshew II: unpriced,"Tua Tagovailoa: 2,111 [historical]",0.0,2111.0,-2111.0,True,True,1307333540496560128
+2025-12-18 19:59:37.056,8,Free agent,,Jameis Winston: 248 [historical],0.0,248.0,-248.0,False,False,1307471376306671616
+2025-12-18 20:05:04.817,8,Free agent,,Joe Flacco: 254 [historical],0.0,254.0,-254.0,False,False,1307472751035969536
+2025-12-18 21:20:52.504,3,Free agent,Olamide Zaccheaus: 0 [historical],Van Jefferson: 0 [historical],0.0,0.0,0.0,False,False,1307491825417752576
+2025-12-18 22:03:25.770,3,Free agent,Evan Hull: 0 [historical],,0.0,0.0,0.0,False,False,1307502534587342848
+2025-12-18 22:05:59.007,3,Free agent,Malik Davis: 67 [historical],Evan Hull: 0 [historical],67.0,0.0,67.0,False,False,1307503177314078720
+2025-12-19 11:00:05.605,1,Free agent,Chris Rodriguez Jr.: 888 [historical],Darnell Washington: 225 [historical],888.0,225.0,663.0,False,False,1307697988465881088
+2025-12-20 09:59:34.714,8,Waiver,"Tua Tagovailoa: 2,058 [historical]",,2058.0,0.0,2058.0,False,True,1307473008264253440
+2025-12-21 15:19:19.337,5,Free agent,,Noah Fant: 212 [historical],0.0,212.0,-212.0,False,False,1308488001277411328
+2025-12-21 15:19:40.156,5,Free agent,Evan Hull: 30 [historical],,30.0,0.0,30.0,False,False,1308488088598634496
+2025-12-24 08:09:22.956,8,Waiver,Jawhar Jordan: 251 [historical],,251.0,0.0,251.0,False,False,1308653948516712448
+2025-12-24 08:09:22.956,5,Waiver,Geno Smith: 834 [historical],Gardner Minshew II: unpriced,834.0,0.0,834.0,True,False,1308653406260326400
+2025-12-24 15:35:53.931,3,Free agent,Josh Johnson: 0 [historical],"Marcus Mariota: 1,258 [historical]",0.0249762144373796,1258.0,-1257.9750237855626,False,False,1309579336503816192
+2025-12-24 15:39:08.146,3,Free agent,Andy Borregales: 0 [excluded],Chris Boswell: 0 [excluded],0.0,0.0,0.0,False,False,1309580151100575744
+2025-12-24 20:04:48.561,5,Free agent,NO: 0 [excluded],PHI: 0 [excluded],0.0,0.0,0.0,False,False,1309647010046971904
+2025-12-25 02:46:47.912,5,Free agent,Roman Wilson: 44 [historical],Dare Ogunbowale: 0 [historical],44.0,0.0,44.0,False,False,1309748173937328128
+2025-12-27 19:47:23.977,5,Free agent,,Mack Hollins: 220 [historical],0.0,220.0,-220.0,False,False,1310729792340910080
+2025-12-27 19:48:09.112,5,Free agent,Michael Mayer: 636 [historical],,636.0,0.0,636.0,False,False,1310729981650821120
+2026-02-25 20:27:32.458,5,Free agent,,Philip Rivers: 0 [historical],0.0,0.0,0.0,False,False,1332483166178381824
+2026-02-25 20:28:40.930,5,Free agent,,MIA: 0 [excluded],0.0,0.0,0.0,False,False,1332483453370773504
+2026-02-25 20:37:40.148,5,Free agent,,Riley Patterson: 0 [excluded],0.0,0.0,0.0,False,False,1332485715010805760
+2026-02-25 20:39:07.672,5,Free agent,,Brock Wright: 0 [historical],0.0,0.0,0.0,False,False,1332486082113056768
+2026-02-26 02:15:27.353,3,Free agent,,Josh Johnson: 0 [historical],0.0,0.0,0.0,False,False,1332570721834008576
+2026-03-03 15:33:15.777,1,Trade,"2026 R1 (Haunted Hitman): 3,322 [historical]","Jayden Higgins: 1,923 [historical]",3322.0,1923.0,1399.0,False,True,1334567781919658002
+2026-03-03 15:33:15.777,3,Trade,"Jayden Higgins: 1,923 [historical]","2026 R1 (Haunted Hitman): 3,322 [historical]",1923.0,3322.0,-1399.0,False,True,1334567781919658002
+2026-03-09 16:54:05.582,2,Free agent,,GB: 0 [excluded],0.0,0.0,0.0,False,False,1336778104630153216
+2026-03-09 16:54:23.616,2,Free agent,,Casey Washington: 0 [historical],0.0,0.0,0.0,False,False,1336778180274458624
+2026-03-10 20:19:29.959,9,Free agent,,Matt Gay: 0 [excluded],0.0,0.0,0.0,False,False,1337192184683728896
+2026-03-10 20:25:05.799,1,Trade,"Tyler Warren: 4,128 [historical]","Quinn Ewers: 779 [historical]; Travis Kelce: 1,249 [historical]; Parker Washington: 2,062 [historical]; 2026 R1 (Haunted Hitman): 3,322 [historical]",4128.0,7412.0,-3284.0,False,True,1337179058823237632
+2026-03-10 20:25:05.799,9,Trade,"Quinn Ewers: 779 [historical]; Travis Kelce: 1,249 [historical]; Parker Washington: 2,062 [historical]; 2026 R1 (Haunted Hitman): 3,322 [historical]","Tyler Warren: 4,128 [historical]",7412.0,4128.0,3284.0,False,True,1337179058823237632
+2026-03-10 20:26:07.615,9,Free agent,,Eddy Pineiro: 0 [excluded],0.0,0.0,0.0,False,False,1337193852569669632
+2026-03-10 20:39:12.081,9,Free agent,,Luke Musgrave: 253 [historical],0.0,253.0,-253.0,False,False,1337197142862725120
+2026-03-11 01:00:10.163,3,Free agent,,BAL: 0 [excluded],0.0,0.0,0.0,False,False,1337262817618718721
+2026-03-11 17:14:44.552,9,Free agent,,Quinn Ewers: 586 [historical],0.0,586.0,-586.0,False,False,1337508076982407168
+2026-03-15 21:42:15.007,3,Free agent,,Zonovan Knight: 95 [historical],0.0,95.0,-95.0,False,False,1339024948932407296
+2026-03-30 16:38:36.416,7,Free agent,,Jaleel McLaughlin: 9 [historical],0.0,9.0,-9.0,False,False,1344384352603082752
+2026-03-30 16:44:38.952,7,Free agent,,Joshua Palmer: 52 [historical],0.0,52.0,-52.0,False,False,1344385873189310464
+2026-03-30 16:48:29.906,3,Free agent,,Andy Borregales: 0 [excluded],0.0,0.0,0.0,False,False,1344386841884762112
+2026-03-30 16:49:08.838,3,Free agent,,Olamide Zaccheaus: 71 [historical],0.0,71.0,-71.0,False,False,1344387005177430016
+2026-03-30 16:51:49.230,3,Free agent,,Malik Davis: 67 [historical],0.0,67.0,-67.0,False,False,1344387677910204416
+2026-03-30 17:02:44.064,2,Free agent,,Emari Demercado: 200 [historical],0.0,200.0,-200.0,False,False,1344390424483106816
+2026-03-30 17:04:25.837,2,Free agent,,Jeremy McNichols: 0 [historical],0.0,0.0,0.0,False,False,1344390851349975040
+2026-03-31 02:18:33.210,5,Free agent,,Evan Hull: 0 [historical],0.0,0.0,0.0,False,False,1344530300935368704
+2026-04-19 21:40:10.517,2,Free agent,,Zane Gonzalez: 0 [excluded],0.0,0.0,0.0,False,False,1351708002075299841
+2026-04-24 01:24:37.818,2,Trade,"2026 R1 (Haunted Hitman): 3,322 [historical]; 2026 R1 (Let me see them TD’s): 3,322 [historical]","2026 R1 (Paper Chaser): 3,322 [historical]",6644.0,3322.0,3322.0,False,True,1352778490662916096
+2026-04-24 01:24:37.818,9,Trade,"2026 R1 (Paper Chaser): 3,322 [historical]","2026 R1 (Haunted Hitman): 3,322 [historical]; 2026 R1 (Let me see them TD’s): 3,322 [historical]",3322.0,6644.0,-3322.0,False,True,1352778490662916096
+2026-05-02 20:40:13.263,2,Free agent,,Tyler Higbee: 104 [historical],0.0,104.0,-104.0,False,False,1356403956355469313
+2026-05-08 20:13:58.597,10,Free agent,,CLE: 0 [excluded],0.0,0.0,0.0,False,False,1358571678921142272
+2026-05-11 12:34:31.520,1,Trade,"Derrick Henry: 2,585 [historical]; 2026 R1 (Paper Chaser): 3,322 [historical]","Jonathan Taylor: 5,071 [historical]",5907.0,5071.0,836.0,False,True,1359535450175328256
+2026-05-11 12:34:31.520,9,Trade,"Jonathan Taylor: 5,071 [historical]","Derrick Henry: 2,585 [historical]; 2026 R1 (Paper Chaser): 3,322 [historical]",5071.0,5907.0,-836.0,False,True,1359535450175328256
+2026-05-11 13:34:29.414,1,Trade,"Omarion Hampton: 5,490 [historical]","2026 R1 (Paper Chaser): 3,322 [historical]",5490.0,3322.0,2168.0,False,True,1359557459991085056
+2026-05-11 13:34:29.414,3,Trade,"2026 R1 (Paper Chaser): 3,322 [historical]","Omarion Hampton: 5,490 [historical]",3322.0,5490.0,-2168.0,False,True,1359557459991085056
+2026-05-18 17:36:19.837,1,Trade,"C.J. Stroud: 3,084 [historical]","Dalton Kincaid: 1,779 [historical]; Courtland Sutton: 1,582 [historical]",3084.0,3361.0,-277.0,False,True,1362141661102088192
+2026-05-18 17:36:19.837,7,Trade,"Dalton Kincaid: 1,779 [historical]; Courtland Sutton: 1,582 [historical]","C.J. Stroud: 3,084 [historical]",3361.0,3084.0,277.0,False,True,1362141661102088192
+2026-05-19 06:30:02.051,7,Free agent,,Jordan Whittington: 0 [historical],0.0,0.0,0.0,False,False,1362350593540104192
+2026-05-20 13:47:36.219,1,Trade,"2027 R1 (Paper Chaser): 3,054 [historical]","Mike Evans: 1,860 [historical]; T.J. Hockenson: 1,504 [historical]",3054.0,3364.0,-310.0,False,True,1362822157050068992
+2026-05-20 13:47:36.219,2,Trade,"Mike Evans: 1,860 [historical]; T.J. Hockenson: 1,504 [historical]","2027 R1 (Paper Chaser): 3,054 [historical]",3364.0,3054.0,310.0,False,True,1362822157050068992
+2026-05-20 14:07:22.074,1,Trade,"2026 R3 (DakstreetBoys): 1,103 [historical]","Aaron Rodgers: 1,320 [historical]",1103.0,1320.0,-217.0,False,True,1362827940240318464
+2026-05-20 14:07:22.074,3,Trade,"Aaron Rodgers: 1,320 [historical]","2026 R3 (DakstreetBoys): 1,103 [historical]",1320.0,1103.0,217.0,False,True,1362827940240318464
+2026-06-02 07:48:09.785,3,Free agent,,"Tyreek Hill: 1,100 [historical]",0.0,1100.0,-1100.0,False,False,1367443685435772928
+2026-06-14 14:44:02.128,2,Free agent,,Zach Ertz: 72 [historical],0.0,72.0,-72.0,False,False,1371896997539233792
+2026-06-14 17:34:54.819,1,Trade,"Keon Coleman: 1,106 [historical]","2026 R3 (DakstreetBoys): 1,103 [historical]",1106.0,1103.0,3.0,False,True,1368613165205569536
+2026-06-14 17:34:54.819,10,Trade,"2026 R3 (DakstreetBoys): 1,103 [historical]","Keon Coleman: 1,106 [historical]",1103.0,1106.0,-3.0,False,True,1368613165205569536
+2026-06-15 01:35:06.248,2,Trade,"2026 R2 (Haunted Hitman): 1,763 [historical]","2026 R3 (Paper Chaser): 1,103 [historical]; 2027 R2 (Paper Chaser): 1,538 [historical]",1763.0,2641.0,-878.0,False,True,1372017714884784128
+2026-06-15 01:35:06.248,7,Trade,"2026 R3 (Paper Chaser): 1,103 [historical]; 2027 R2 (Paper Chaser): 1,538 [historical]","2026 R2 (Haunted Hitman): 1,763 [historical]",2641.0,1763.0,878.0,False,True,1372017714884784128
+2026-06-15 04:40:51.377,1,Trade,"2026 R2 (DakstreetBoys): 1,763 [historical]","2027 R2 (CeeDee Nutz): 1,538 [historical]",1763.0,1538.0,225.0,False,True,1372105401671127040
+2026-06-15 04:40:51.377,3,Trade,"2027 R2 (CeeDee Nutz): 1,538 [historical]","2026 R2 (DakstreetBoys): 1,763 [historical]",1538.0,1763.0,-225.0,False,True,1372105401671127040
+2026-06-15 17:08:11.019,5,Trade,"2027 R2 (Arrowhead Avengers): 1,538 [historical]","Michael Penix Jr.: 1,802 [historical]",1538.0,1802.0,-264.0,False,True,1372295619653177344
+2026-06-15 17:08:11.019,8,Trade,"Michael Penix Jr.: 1,802 [historical]","2027 R2 (Arrowhead Avengers): 1,538 [historical]",1802.0,1538.0,264.0,False,True,1372295619653177344
+2026-06-15 21:40:56.974,8,Free agent,,Raheem Mostert: 0 [historical],0.0,0.0,0.0,False,False,1372364305273487360
+2026-06-17 01:59:09.484,5,Free agent,"Malik Willis: 2,444 [historical]","Geno Smith: 1,476 [historical]",2444.0,1476.0,968.0,False,False,1372791673431552000
+2026-06-17 02:03:59.585,5,Commissioner,,"Malik Willis: 2,444 [historical]",0.0,2444.0,-2444.0,False,True,1372792890207506432
+2026-06-17 02:04:16.722,5,Commissioner,"Geno Smith: 1,476 [historical]",,1476.0,0.0,1476.0,False,False,1372792962076930048
+2026-06-17 02:21:52.591,2,Free agent,,Devaughn Vele: 235 [historical],0.0,235.0,-235.0,False,False,1372797390720876544
+2026-06-19 02:10:49.227,8,Free agent,,"J.J. McCarthy: 1,550 [historical]",0.0,1550.0,-1550.0,False,True,1373519384097619968
+2026-06-19 02:11:01.079,8,Free agent,,Taysom Hill: 0 [historical],0.0,0.0,0.0,False,False,1373519433808502784
+2026-06-19 02:14:40.137,8,Free agent,,Jaydon Blue: 911 [historical],0.0,911.0,-911.0,False,False,1373520352608530432
+2026-06-19 02:14:43.635,8,Free agent,,Brashard Smith: 248 [historical],0.0,248.0,-248.0,False,False,1373520367276032000
+2026-06-19 02:14:48.139,8,Free agent,,Jawhar Jordan: 19 [historical],0.0,19.0,-19.0,False,False,1373520386171371520
+2026-06-19 02:15:30.520,8,Free agent,,"Jimmy Horn Jr.: 1,154 [opening model]",0.0,1154.0,-1154.0,False,False,1373520563930169344
+2026-06-19 03:05:34.052,5,Waiver,"Malik Willis: 2,415 [historical]","Geno Smith: 1,470 [historical]",2415.0,1470.0,945.0,False,False,1373427809384435712
+2026-06-19 03:35:17.351,5,Free agent,"Jack Bech: 1,081 [historical]",Isaiah Hodgins: 0 [historical],1081.0,0.0,1081.0,False,False,1373540641350377472
+2026-06-19 03:37:18.653,5,Free agent,Will Kacmarek: unpriced,Darren Waller: 77 [historical],0.0,77.0,-77.0,True,False,1373541150132015104
+2026-06-19 03:39:22.579,2,Free agent,,Ja'Kobi Lane: 891 [historical],0.0,891.0,-891.0,False,False,1373541669915353088
+2026-06-19 03:39:54.807,5,Free agent,CHI: 0 [excluded],NO: 0 [excluded],0.0,0.0,0.0,False,False,1373541805089390592
+2026-06-19 03:41:26.692,5,Free agent,Devaughn Vele: 296 [historical],Roman Wilson: 83 [historical],296.0,83.0,213.0,False,False,1373542190483001344
+2026-06-19 03:42:06.992,7,Free agent,,Jonnu Smith: 63 [historical],0.0,63.0,-63.0,False,False,1373542359509250048
+2026-06-19 03:42:18.194,7,Free agent,,"David Njoku: 1,045 [historical]",0.0,1045.0,-1045.0,False,False,1373542406498058240
+2026-06-19 03:42:27.197,7,Free agent,,Jake Moody: 0 [excluded],0.0,0.0,0.0,False,False,1373542444259364864
+2026-06-19 03:44:51.716,5,Free agent,Zavion Thomas: 689 [historical],Dawson Knox: 199 [historical],689.0,199.0,490.0,False,False,1373543050415992832
+2026-06-19 03:47:45.680,9,Free agent,,Isaiah Bond: 607 [historical],0.0,607.0,-607.0,False,False,1373543780073865216
+2026-06-19 03:50:43.968,5,Free agent,LeQuint Allen Jr.: 499 [historical],Tyler Badie: 0 [historical],499.0,0.0,499.0,False,False,1373544527867973632
+2026-06-19 03:52:01.398,5,Free agent,Tahj Brooks: 279 [historical],Mitch Tinsley: unpriced,279.0,0.0,279.0,True,False,1373544852632924160
+2026-06-19 04:19:23.628,3,Free agent,,Devin Singletary: 85 [historical],0.0,85.0,-85.0,False,False,1373551740640575488
+2026-06-19 04:21:35.505,3,Free agent,,Colby Parkinson: 515 [historical],0.0,515.0,-515.0,False,False,1373552293776982016
+2026-06-19 04:22:02.459,3,Free agent,Tyler Loop: 0 [excluded],,0.0,0.0,0.0,False,False,1373552406830276608
+2026-06-19 04:22:19.850,3,Free agent,BAL: 0 [excluded],,0.0,0.0,0.0,False,False,1373552479773429760
+2026-06-19 04:34:41.954,1,Free agent,Malik Davis: 282 [historical],,282.0,0.0,282.0,False,False,1373555592383168512
+2026-06-19 04:37:03.602,1,Free agent,"Greg Dulcich: 1,043 [historical]",Michael Carter: 63 [historical],1043.0,63.0,980.0,False,False,1373556186497941504
+2026-06-19 04:37:23.684,1,Free agent,Justin Joly: 715 [historical],Audric Estime: 0 [historical],715.0,0.0,715.0,False,False,1373556270727974912
+2026-06-19 04:37:34.473,6,Free agent,,"Brian Robinson Jr.: 1,102 [historical]",0.0,1102.0,-1102.0,False,False,1373556315980333056
+2026-06-19 04:38:43.412,6,Free agent,,Adam Thielen: 0 [historical],0.0,0.0,0.0,False,False,1373556605131448320
+2026-06-19 04:39:46.839,6,Free agent,,Sterling Shepard: 0 [historical],0.0,0.0,0.0,False,False,1373556871159373824
+2026-06-19 04:42:06.845,1,Free agent,George Holani: 213 [historical],NE: 0 [excluded],213.0,0.0,213.0,False,False,1373557458391269376
+2026-06-19 04:42:30.129,6,Free agent,,Jerome Ford: 101 [historical],0.0,101.0,-101.0,False,False,1373557556051472384
+2026-06-19 04:45:30.451,6,Free agent,,DAL: 0 [excluded],0.0,0.0,0.0,False,False,1373558312376729600
+2026-06-19 04:48:08.833,1,Free agent,Mac Jones: 911 [historical],Ben Sinnott: 345 [historical],911.0,345.0,566.0,False,False,1373558976679018496
+2026-06-19 04:48:16.983,6,Free agent,,Terrell Jennings: 0 [historical],0.0,0.0,0.0,False,False,1373559010862583808
+2026-06-19 04:49:14.991,6,Free agent,,Tyrod Taylor: 138 [historical],0.0,138.0,-138.0,False,False,1373559254165774336
+2026-06-19 07:04:34.323,6,Free agent,,Dontayvion Wicks: 769 [historical],0.0,769.0,-769.0,False,False,1373593309112451072
+2026-06-19 07:06:11.220,6,Free agent,,Jalen Royals: 451 [historical],0.0,451.0,-451.0,False,False,1373593715527929856
+2026-06-19 16:57:53.399,7,Free agent,,JAX: 0 [excluded],0.0,0.0,0.0,False,False,1373742622459301888
+2026-06-19 16:58:19.039,7,Free agent,,TB: 0 [excluded],0.0,0.0,0.0,False,False,1373742730001272832
+2026-06-19 22:13:06.179,4,Free agent,,Matt Prater: 0 [excluded],0.0,0.0,0.0,False,False,1373821948408131584
+2026-06-19 22:13:33.531,4,Free agent,,"Anthony Richardson Sr.: 1,007 [historical]",0.0,1007.0,-1007.0,False,False,1373822063126540288
+2026-06-19 22:14:09.804,4,Free agent,,Dyami Brown: 49 [historical],0.0,49.0,-49.0,False,False,1373822215270727680
+2026-06-20 04:39:20.588,4,Free agent,,Trey Benson: 999 [historical],0.0,999.0,-999.0,False,False,1373919148924469248
+2026-06-20 05:21:45.893,1,Free agent,"Brian Robinson Jr.: 1,120 [historical]",George Holani: 225 [historical],1120.0,225.0,895.0,False,False,1373929824707424256
+2026-06-20 05:22:54.734,1,Free agent,Ja'Kobi Lane: 879 [historical],Pat Bryant: 985 [historical],879.0,985.0,-106.0,False,False,1373930113447526400
+2026-06-22 17:05:58.265,1,Free agent,Cade Klubnik: 568 [historical],"Mac Jones: 1,107 [historical]",568.0,1107.0,-539.0,False,False,1374831819731537920
+2026-06-23 02:45:29.389,5,Free agent,Isaiah Bond: 616 [historical],Michael Mayer: 739 [historical],616.0,739.0,-123.0,False,False,1374977660395986944
+2026-07-03 19:20:57.009,1,Trade,"De'Von Achane: 5,648 [historical]; 2027 R1 (DemBoyz): 2,916 [historical]; 2027 R2 (DemBoyz): 1,509 [historical]","Omarion Hampton: 5,646 [historical]; Derrick Henry: 2,865 [historical]",10073.0,8511.0,1562.0,False,True,1378849486004060160
+2026-07-03 19:20:57.009,5,Trade,"Omarion Hampton: 5,646 [historical]; Derrick Henry: 2,865 [historical]","De'Von Achane: 5,648 [historical]; 2027 R1 (DemBoyz): 2,916 [historical]; 2027 R2 (DemBoyz): 1,509 [historical]",8511.0,10073.0,-1562.0,False,True,1378849486004060160
+2026-07-03 19:25:01.070,5,Free agent,,Mike Gesicki: 288 [historical],0.0,288.0,-288.0,False,False,1378853078509305856
+2026-07-03 19:46:59.565,1,Free agent,Chris Brooks: 418 [historical],,418.0,0.0,418.0,False,False,1378858608682360832
+2026-07-31 14:59:19.417,1,Free agent,"Jaydon Blue: 1,016 [historical]",,1016.0,0.0,1016.0,False,False,1388933074611376128
+2026-07-31 15:09:06.987,3,Free agent,"Cyrus Allen: 1,185 [historical]",,1185.0,0.0,1185.0,False,False,1388935539058573312
+2026-08-02 21:47:30.073,4,Free agent,Harrison Mevis: 0 [excluded],,0.0,0.0,0.0,False,False,1389760571598983168
+2026-08-09 00:23:40.968,1,Free agent,"Pat Bryant: 1,184 [historical]","Tory Horton: 1,015 [historical]",1184.0,1015.0,169.0,False,False,1391974203174981632
+2026-08-16 19:26:19.352,1,Trade,2027 R4 (DakstreetBoys): 799 [historical],Malik Davis: 101 [historical],799.0,101.0,698.0,False,True,1394539713255206912
+2026-08-16 19:26:19.352,3,Trade,Malik Davis: 101 [historical],2027 R4 (DakstreetBoys): 799 [historical],101.0,799.0,-698.0,False,True,1394539713255206912
+2026-08-20 17:20:00.237,8,Free agent,,Andrei Iosivas: 172 [historical],0.0,172.0,-172.0,False,False,1396216235288461312
+2026-08-25 00:16:16.389,1,Free agent,,Justin Joly: 550 [historical],0.0,550.0,-550.0,False,False,1397770544325095424
+2026-08-25 00:28:54.016,1,Free agent,"Caleb Douglas: 1,339 [historical]",,1339.0,0.0,1339.0,False,False,1397773722043052032
+2026-08-26 09:55:00.791,1,Free agent,Trey Benson: 679 [historical],Chris Brooks: 125 [historical],679.0,125.0,554.0,False,False,1398278576884731904
+2026-08-26 09:56:11.544,1,Free agent,Darren Waller: 525 [historical],,525.0,0.0,525.0,False,False,1398278873644306432
+2026-08-26 12:10:25.014,2,Free agent,Tyler Goodson: 0 [historical],Ollie Gordon II: 653 [historical],0.0,653.0,-653.0,False,False,1398312652349972480
+2026-08-26 15:51:18.894,1,Trade,"Isaiah Likely: 2,043 [historical]","Brian Robinson Jr.: 1,175 [historical]; 2027 R3 (Haunted Hitman): 1,036 [historical]",2043.0,2211.0,-168.0,False,True,1398364972043501568
+2026-08-26 15:51:18.894,2,Trade,"Brian Robinson Jr.: 1,175 [historical]; 2027 R3 (Haunted Hitman): 1,036 [historical]","Isaiah Likely: 2,043 [historical]",2211.0,2043.0,168.0,False,True,1398364972043501568
+2026-08-26 17:03:06.677,7,Free agent,,Austin Ekeler: 0 [historical],0.0,0.0,0.0,False,False,1398386311303323648
+2026-08-26 17:04:16.363,7,Free agent,,Chimere Dike: 507 [historical],0.0,507.0,-507.0,False,False,1398386603587534848
+2026-08-26 17:04:32.942,7,Free agent,,Marvin Mims Jr.: 317 [historical],0.0,317.0,-317.0,False,False,1398386673120739328
+2026-08-26 17:29:58.965,1,Trade,"Jahmyr Gibbs: 10,113 [historical]","RJ Harvey: 1,814 [historical]; Isaiah Likely: 2,043 [historical]; Garrett Wilson: 3,934 [historical]; 2027 R1 (Paper Chaser): 2,841 [historical]; 2027 R2 (DemBoyz): 1,512 [historical]",10113.0,12144.0,-2031.0,False,True,1398391364638490624
+2026-08-26 17:29:58.965,7,Trade,"RJ Harvey: 1,814 [historical]; Isaiah Likely: 2,043 [historical]; Garrett Wilson: 3,934 [historical]; 2027 R1 (Paper Chaser): 2,841 [historical]; 2027 R2 (DemBoyz): 1,512 [historical]","Jahmyr Gibbs: 10,113 [historical]",12144.0,10113.0,2031.0,False,True,1398391364638490624
+2026-08-26 17:52:21.429,1,Free agent,"Dontayvion Wicks: 1,168 [historical]",,1168.0,0.0,1168.0,False,False,1398398704431460352
+2026-08-26 17:56:16.903,1,Free agent,Justice Hill: 323 [historical],,323.0,0.0,323.0,False,False,1398399692080963584
+2026-08-26 20:11:55.175,5,Free agent,JAX: 0 [excluded],CHI: 0 [excluded],0.0,0.0,0.0,False,False,1398433826467778560
+2026-08-26 21:46:45.237,3,Trade,Ryan Flournoy: 560 [historical],"Tyrone Tracy Jr.: 1,058 [historical]",560.0,1058.0,-498.0,False,True,1398400442827825152
+2026-08-26 21:46:45.237,7,Trade,"Tyrone Tracy Jr.: 1,058 [historical]",Ryan Flournoy: 560 [historical],1058.0,560.0,498.0,False,True,1398400442827825152
+2026-08-27 13:00:04.291,2,Trade,"DK Metcalf: 1,921 [historical]; Josh Downs: 1,879 [historical]; 2027 R2 (Paper Chaser): 1,517 [historical]","Chris Olave: 4,132 [historical]",5317.0,4132.0,1185.0,False,True,1398567904122839040
+2026-08-27 13:00:04.291,7,Trade,"Chris Olave: 4,132 [historical]","DK Metcalf: 1,921 [historical]; Josh Downs: 1,879 [historical]; 2027 R2 (Paper Chaser): 1,517 [historical]",4132.0,5317.0,-1185.0,False,True,1398567904122839040
+2026-08-27 20:48:43.498,7,Free agent,Jordan James: 605 [historical],,605.0,0.0,605.0,False,False,1398805476711366656
+2026-08-27 20:49:12.299,7,Free agent,Tyreek Hill: 511 [historical],,511.0,0.0,511.0,False,False,1398805597511520256
+2026-08-27 20:49:20.306,7,Free agent,Seth McGowan: 564 [historical],,564.0,0.0,564.0,False,False,1398805631095377920
+2026-08-29 15:47:50.459,10,Free agent,,Dillon Gabriel: 88 [historical],0.0,88.0,-88.0,False,False,1399454532508844032
+2026-08-29 15:48:09.386,10,Free agent,,Elijah Arroyo: 748 [historical],0.0,748.0,-748.0,False,False,1399454611890282496
+2026-08-30 22:09:48.223,1,Free agent,Mike Gesicki: 174 [historical],,174.0,0.0,174.0,False,False,1399913044443729920
+2026-08-30 22:10:16.516,1,Free agent,PHI: 0 [excluded],Jaydon Blue: 595 [historical],0.0,595.0,-595.0,False,False,1399913163113156608
+2026-08-31 20:13:30.710,1,Free agent,George Holani: 375 [historical],Mike Gesicki: 222 [historical],375.0,222.0,153.0,False,False,1400246166498631680
+2026-08-31 20:18:23.713,9,Free agent,,Tyler Bass: 0 [excluded],0.0,0.0,0.0,False,False,1400247395438100480
+2026-08-31 20:18:33.882,9,Free agent,Will Reichard: 0 [excluded],,0.0,0.0,0.0,False,False,1400247438094147584
+2026-08-31 20:23:55.425,6,Free agent,Mike Gesicki: 222 [historical],,222.0,0.0,222.0,False,False,1400248786743238656
+2026-08-31 20:24:22.760,9,Free agent,NE: 0 [excluded],BUF: 0 [excluded],0.0,0.0,0.0,False,False,1400248901394567168
+2026-08-31 20:24:30.334,6,Free agent,Chris Brooks: 485 [historical],,485.0,0.0,485.0,False,False,1400248933158014976
+2026-08-31 20:27:15.244,6,Free agent,Camden Brown: unpriced,Brenen Thompson: 274 [historical],0.0,274.0,-274.0,True,False,1400249624840638464
+2026-08-31 20:32:20.946,9,Free agent,DeMario Douglas: 266 [historical],Tez Johnson: 299 [historical],266.0,299.0,-33.0,False,False,1400250907052023808
+2026-08-31 20:35:38.728,1,Trade,"DJ Moore: 2,444 [historical]","2027 R1 (DemBoyz): 2,949 [historical]",2444.0,2949.0,-505.0,False,True,1400251683044405248
+2026-08-31 20:35:38.728,6,Trade,"2027 R1 (DemBoyz): 2,949 [historical]","DJ Moore: 2,444 [historical]",2949.0,2444.0,505.0,False,True,1400251683044405248
+2026-08-31 20:35:51.622,3,Free agent,Jacob Saylors: 323 [historical],,323.0,0.0,323.0,False,False,1400251790691217408
+2026-08-31 20:37:36.455,1,Free agent,,Justice Hill: 334 [historical],0.0,334.0,-334.0,False,False,1400252230392684544
+2026-08-31 20:52:32.598,1,Trade,2027 R4 (1.01): 814 [historical],Jauan Jennings: 943 [historical],814.0,943.0,-129.0,False,True,1400253482711138304
+2026-08-31 20:52:32.598,7,Trade,Jauan Jennings: 943 [historical],2027 R4 (1.01): 814 [historical],943.0,814.0,129.0,False,True,1400253482711138304
+2026-09-01 19:38:24.096,9,Waiver,Justice Hill: 329 [historical],Kareem Hunt: 47 [historical],329.0,47.0,282.0,False,False,1400295369736269824
+2026-09-01 19:51:43.558,1,Free agent,Ollie Gordon II: 519 [historical],,519.0,0.0,519.0,False,False,1400603071771373568
+2026-09-02 18:58:34.194,2,Free agent,,Tyler Goodson: 0 [historical],0.0,0.0,0.0,False,False,1400952082474795008
+2026-09-02 22:45:48.710,2,Free agent,,"Denzel Boston: 1,835 [historical]",0.0,1835.0,-1835.0,False,True,1401009269779738624
+2026-09-02 22:59:04.673,2,Free agent,LV: 0 [excluded],,0.0,0.0,0.0,False,False,1401012608290594816
+2026-09-04 05:09:48.309,10,Free agent,,Nick Chubb: 22 [historical],0.0,22.0,-22.0,False,False,1401468292723388416
+2026-09-04 05:11:07.002,10,Free agent,,J'Mari Taylor: unpriced,0.0,0.0,0.0,True,False,1401468622789951488
+2026-09-04 05:11:33.574,10,Free agent,,Elic Ayomanor: 458 [historical],0.0,458.0,-458.0,False,False,1401468734241034240
+2026-09-04 05:12:30.669,10,Free agent,,Luke McCaffrey: 61 [historical],0.0,61.0,-61.0,False,False,1401468973710618624
+2026-09-04 05:16:06.602,10,Free agent,Colby Parkinson: 323 [historical],Michael Trigg: 0 [historical],323.0,0.0,323.0,False,False,1401469879399297024
+2026-09-04 07:08:39.950,1,Free agent,Roschon Johnson: 276 [historical],Darren Waller: 575 [historical],276.0,575.0,-299.0,False,False,1401498204998017024
+2026-09-04 07:47:27.536,1,Free agent,"Denzel Boston: 1,851 [historical]",Keon Coleman: 794 [historical],1851.0,794.0,1057.0,False,False,1401507967601229824
+2026-09-09 22:12:52.527,2,Free agent,Matt Gay: 0 [excluded],Jake Elliott: 0 [excluded],0.0,0.0,0.0,False,False,1403537696122585088
+2026-09-10 20:42:45.489,2,Free agent,Andrei Iosivas: 145 [historical],Darius Slayton: 52 [historical],145.0,52.0,93.0,False,False,1403877405231185920
+2026-09-10 23:49:41.939,3,Free agent,,Devin Neal: 31 [historical],0.0,31.0,-31.0,False,False,1403924450432307200
+2026-09-11 00:01:11.742,4,Free agent,,Ja'Tavion Sanders: 167 [historical],0.0,167.0,-167.0,False,False,1403927343675744256
+2026-09-11 00:02:11.520,4,Free agent,"Michael Mayer: 1,273 [historical]",Marquise Brown: 871 [opening model],1273.0,871.0,402.0,False,False,1403927594402926592
+2026-09-15 17:51:33.661,1,Trade,"2027 R2 (CeeDee Nutz): 1,613 [historical]","Caleb Douglas: 1,634 [historical]",1613.0,1634.0,-21.0,False,True,1405628494364368896
+2026-09-15 17:51:33.661,3,Trade,"Caleb Douglas: 1,634 [historical]","2027 R2 (CeeDee Nutz): 1,613 [historical]",1634.0,1613.0,21.0,False,True,1405628494364368896
+2026-09-16 00:14:36.346,3,Free agent,,Cedric Tillman: 0 [historical],0.0,0.0,0.0,False,False,1405742657757511680
+2026-09-16 07:29:49.098,1,Free agent,"Carson Wentz: 1,061 [historical]",Cade Klubnik: 397 [historical],1061.0,397.0,664.0,False,False,1405852182573559808
+2026-09-16 07:33:04.107,1,Free agent,Kalif Raymond: 472 [historical],,472.0,0.0,472.0,False,False,1405853000504819712
+2026-09-16 20:21:04.571,1,Free agent,Devin Singletary: 406 [historical],,406.0,0.0,406.0,False,False,1406046275975036928
+2026-09-16 22:24:58.380,5,Free agent,Raheim Sanders: 222 [historical],,222.0,0.0,222.0,False,False,1406077455634059264
+2026-09-17 15:45:24.695,1,Trade,"Cairo Santos: 0 [excluded]; Dallas Goedert: 1,740 [historical]","Chris Rodriguez Jr.: 1,198 [historical]; Devin Singletary: 595 [historical]; Evan McPherson: 0 [excluded]",1740.0,1793.0,-53.0,False,True,1406337420936400896
+2026-09-17 15:45:24.695,7,Trade,"Chris Rodriguez Jr.: 1,198 [historical]; Devin Singletary: 595 [historical]; Evan McPherson: 0 [excluded]","Cairo Santos: 0 [excluded]; Dallas Goedert: 1,740 [historical]",1793.0,1740.0,53.0,False,True,1406337420936400896
+2026-09-17 15:47:25.127,7,Free agent,,Jordan James: 233 [historical],0.0,233.0,-233.0,False,False,1406339795705217024
+2026-09-17 15:52:27.992,1,Free agent,Xavier Hutchinson: 350 [historical],,350.0,0.0,350.0,False,False,1406341066008903680
+2026-09-17 17:19:37.502,2,Free agent,Tyquan Thornton: 148 [historical],Andrei Iosivas: 133 [historical],148.0,133.0,15.0,False,False,1406363000167825408
+2026-09-23 07:10:48.766,8,Waiver,Darren Waller: 956 [historical],,956.0,0.0,956.0,False,False,1408254783424303104
+2026-09-23 07:15:07.276,1,Free agent,Cade Klubnik: 476 [historical],Carson Wentz: 833 [historical],476.0,833.0,-357.0,False,False,1408385199007367168
+2026-09-23 17:12:47.988,2,Free agent,MIN: 0 [excluded],LV: 0 [excluded],0.0,0.0,0.0,False,False,1408535609730949120
+2026-09-23 17:13:58.885,2,Free agent,GB: 0 [excluded],ATL: 0 [excluded],0.0,0.0,0.0,False,False,1408535907098710016
+2026-09-24 20:46:00.850,2,Free agent,"Marcus Mariota: 1,191 [historical]",,1191.0,0.0,1191.0,False,False,1408951654753017856
+2026-09-26 19:03:42.003,5,Free agent,A.J. Dillon: 112 [historical],,112.0,0.0,112.0,False,False,1409650682293768192
+2026-09-27 15:30:09.143,7,Free agent,NO: 0 [excluded],LAR: 0 [excluded],0.0,0.0,0.0,False,False,1409959329125224448
+2026-09-28 21:02:43.837,1,Free agent,,Trey Benson: 227 [historical],0.0,227.0,-227.0,False,False,1410405413043650560
+2026-09-29 06:49:13.117,1,Free agent,,Roschon Johnson: 38 [historical],0.0,38.0,-38.0,False,False,1410553007581446144
+2026-09-30 07:10:59.598,5,Waiver,"Geno Smith: 1,676 [historical]","Malik Willis: 1,889 [historical]",1676.0,1889.0,-213.0,False,False,1410878790191562752
+2026-09-30 07:10:59.598,8,Waiver,"J.J. McCarthy: 1,530 [historical]",Tua Tagovailoa: 798 [historical],1530.0,798.0,732.0,False,False,1410366252882341888
+2026-09-30 07:10:59.598,7,Waiver,LV: 0 [excluded],NO: 0 [excluded],0.0,0.0,0.0,False,False,1410321796690989056
+2026-09-30 07:18:07.667,1,Free agent,LAR: 0 [excluded],PHI: 0 [excluded],0.0,0.0,0.0,False,False,1410922670681260032
+2026-09-30 07:19:06.268,1,Free agent,Tyler Goodson: 146 [historical],,146.0,0.0,146.0,False,False,1410922916471746560
+2026-09-30 07:21:06.682,1,Free agent,CJ Donaldson: unpriced,,0.0,0.0,0.0,True,False,1410923421524647936
+2026-10-04 05:39:52.821,8,Free agent,Austin Ekeler: 138 [historical],,138.0,0.0,138.0,False,False,1412347497367531520
+2026-10-04 13:41:24.017,7,Free agent,CHI: 0 [excluded],LV: 0 [excluded],0.0,0.0,0.0,False,False,1412468675826438144
+2026-10-07 07:10:55.741,10,Waiver,NYG: 0 [excluded],Kevin Coleman Jr.: 246 [historical],0.0,246.0,-246.0,False,False,1413102577783930880
+2026-10-07 07:10:55.741,10,Waiver,"Deshaun Watson: 1,702 [historical]",LAC: 0 [excluded],1702.0,0.0,1702.0,False,True,1413101852198785024
+2026-10-07 07:10:55.741,5,Waiver,"Keon Coleman: 1,458 [historical]",Zavion Thomas: 347 [historical],1458.0,347.0,1111.0,False,False,1412987111405035520
+2026-10-07 07:17:38.345,1,Free agent,Will Shipley: 971 [historical],Xavier Hutchinson: 356 [historical],971.0,356.0,615.0,False,False,1413459262750875648
+2026-10-07 07:18:07.178,1,Free agent,"Roman Wilson: 1,197 [historical]",Cade Klubnik: 248 [historical],1197.0,248.0,949.0,False,False,1413459383689420800
+2026-10-07 07:21:17.128,1,Free agent,CIN: 0 [excluded],Tyler Goodson: 136 [historical],0.0,136.0,-136.0,False,False,1413460180397494272
+2026-10-07 11:49:57.577,2,Free agent,ATL: 0 [excluded],GB: 0 [excluded],0.0,0.0,0.0,False,False,1413527794461184000
+2026-10-07 23:21:45.358,5,Free agent,Jaydon Blue: 146 [historical],Tahj Brooks: 75 [historical],146.0,75.0,71.0,False,False,1413701890708951040
+2026-10-08 01:50:59.609,7,Free agent,DAL: 0 [excluded],CHI: 0 [excluded],0.0,0.0,0.0,False,False,1413739447563931648
+2026-10-09 03:23:14.689,8,Free agent,Nick Folk: 0 [excluded],Drew Allar: 802 [historical],0.0,802.0,-802.0,False,False,1414125051237707776
+2026-10-10 20:10:14.282,6,Free agent,Efton Chism III: 294 [historical],,294.0,0.0,294.0,False,False,1414740857243877376
+2026-10-11 07:18:58.511,8,Free agent,Dameon Pierce: 245 [historical],,245.0,0.0,245.0,False,False,1414909150458085376
+2026-10-11 07:20:51.004,8,Free agent,Roschon Johnson: 402 [historical],,402.0,0.0,402.0,False,False,1414909622283747328
+2026-10-11 16:46:35.530,2,Free agent,"Malik Willis: 1,931 [historical]",Marcus Mariota: 537 [historical],1931.0,537.0,1394.0,False,False,1415051995949154304
+2026-10-11 16:47:15.776,5,Free agent,Kendrick Bourne: 472 [historical],,472.0,0.0,472.0,False,False,1415052164748910592
+2026-10-14 11:27:50.090,1,Free agent,Jaleel McLaughlin: 171 [historical],CJ Donaldson: unpriced,171.0,0.0,171.0,True,False,1416058941636354048
+2026-10-14 16:10:49.591,1,Free agent,Corey Kiner: 179 [historical],CIN: 0 [excluded],179.0,0.0,179.0,False,False,1416130158821228544
+2026-10-14 19:30:38.585,5,Free agent,Audric Estime: 54 [historical],Raheim Sanders: 334 [historical],54.0,334.0,-280.0,False,False,1416180444306690048
+2026-10-14 21:00:48.993,5,Free agent,Darius Cooper: 998 [historical],A.J. Dillon: 102 [historical],998.0,102.0,896.0,False,False,1416203137206824960
+2026-10-14 21:15:32.921,1,Free agent,Spencer Shrader: 0 [excluded],Cairo Santos: 0 [excluded],0.0,0.0,0.0,False,False,1416206844669542400
+2026-10-15 04:01:11.281,6,Free agent,"Jameis Winston: 1,319 [historical]",Shedeur Sanders: 702 [historical],1319.0,702.0,617.0,False,False,1416308927145967616
+2026-10-15 04:41:23.747,7,Free agent,IND: 0 [excluded],DAL: 0 [excluded],0.0,0.0,0.0,False,False,1416319045766017024
+2026-10-15 23:26:17.738,1,Trade,"Colston Loveland: 3,274 [historical]; Jeremiyah Love: 5,248 [historical]; Justin Herbert: 3,617 [historical]; Rhamondre Stevenson: 1,971 [historical]","Ollie Gordon II: 1,771 [historical]; Justin Jefferson: 6,180 [historical]",14110.0,7951.0,6159.0,False,True,1416601541690855424
+2026-10-15 23:26:17.738,10,Trade,"Ollie Gordon II: 1,771 [historical]; Justin Jefferson: 6,180 [historical]","Colston Loveland: 3,274 [historical]; Jeremiyah Love: 5,248 [historical]; Justin Herbert: 3,617 [historical]; Rhamondre Stevenson: 1,971 [historical]",7951.0,14110.0,-6159.0,False,True,1416601541690855424
+2026-10-15 23:27:22.990,1,Free agent,,Will Shipley: 554 [historical],0.0,554.0,-554.0,False,False,1416602409769119744
+2026-10-15 23:27:46.016,1,Free agent,,Greg Dulcich: 377 [historical],0.0,377.0,-377.0,False,False,1416602506347257856
+2026-10-15 23:40:16.441,6,Free agent,Trey Smack: 0 [excluded],,0.0,0.0,0.0,False,False,1416605653853564928
+2026-10-15 23:41:49.609,6,Free agent,CAR: 0 [excluded],DEN: 0 [excluded],0.0,0.0,0.0,False,False,1416606044632702976
+2026-10-17 20:11:27.013,9,Free agent,"Jalon Daniels: 1,247 [historical]",,1247.0,0.0,1247.0,False,False,1417277877358968832
+2026-10-17 20:13:40.879,1,Free agent,,"Roman Wilson: 1,144 [historical]",0.0,1144.0,-1144.0,False,False,1417278438833766400
+2026-10-17 22:23:38.032,10,Free agent,"Tyler Higbee: 1,061 [historical]",Kayshon Boutte: 593 [historical],1061.0,593.0,468.0,False,False,1417311142459539456
+2026-10-18 01:27:47.193,1,Free agent,"Eli Raridon: 1,392 [historical]",,1392.0,0.0,1392.0,False,False,1417357486003953664
+2026-10-21 07:11:42.116,1,Waiver,DEN: 0 [excluded],Corey Kiner: 305 [historical],0.0,305.0,-305.0,False,False,1418528173385142272
+2026-10-21 07:11:42.116,10,Waiver,Jahan Dotson: 443 [historical],NYG: 0 [excluded],443.0,0.0,443.0,False,False,1418145420403634176
+2026-10-21 07:11:42.116,10,Waiver,Zonovan Knight: 82 [historical],Isiah Pacheco: 220 [historical],82.0,220.0,-138.0,False,False,1418145192095035392
+2026-10-21 07:17:00.512,1,Free agent,,James Conner: 306 [historical],0.0,306.0,-306.0,False,False,1418532534190424064
+2026-10-21 07:17:28.100,1,Free agent,Konata Mumpfield: 741 [historical],,741.0,0.0,741.0,False,False,1418532649902845952
+2026-10-21 10:36:21.128,9,Free agent,Pierre Strong: 137 [historical],,137.0,0.0,137.0,False,False,1418582700649934848
+2026-10-21 13:22:18.985,5,Free agent,Chris Boswell: 0 [excluded],Jaydon Blue: 80 [historical],0.0,80.0,-80.0,False,False,1418624466925244416
+2026-10-21 13:23:06.641,5,Free agent,CLE: 0 [excluded],Theo Johnson: 110 [historical],0.0,110.0,-110.0,False,False,1418624666813104128
+2026-10-21 15:01:28.360,1,Free agent,Treylon Burks: 399 [historical],Jaleel McLaughlin: 326 [historical],399.0,326.0,73.0,False,False,1418649420416688128
+2026-10-22 22:18:55.161,5,Free agent,Jordan Watkins: 127 [historical],Darius Cooper: 633 [historical],127.0,633.0,-506.0,False,False,1419121895340511232
+2026-10-23 04:02:41.143,10,Free agent,Chase McLaughlin: 0 [excluded],Jason Myers: 0 [excluded],0.0,0.0,0.0,False,False,1419208406983548928
+2026-10-25 01:05:37.730,9,Free agent,Darius Cooper: 935 [historical],John Metchie III: 21 [historical],935.0,21.0,914.0,False,False,1419888624891092992
+2026-10-25 16:09:58.159,4,Free agent,Brandon McManus: 0 [excluded],Harrison Mevis: 0 [excluded],0.0,0.0,0.0,False,False,1420116209625522176
+2026-10-25 16:32:01.299,9,Free agent,"Tanner McKee: 1,318 [historical]","Jalon Daniels: 1,167 [historical]",1318.0,1167.0,151.0,False,False,1420121759276937216
+2026-10-25 16:41:32.222,7,Free agent,,"Nicholas Singleton: 1,110 [historical]",0.0,1110.0,-1110.0,False,False,1420124153901543424
+2026-10-25 16:42:11.473,7,Free agent,NYJ: 0 [excluded],IND: 0 [excluded],0.0,0.0,0.0,False,False,1420124318532194304
+2026-10-26 22:51:48.647,8,Free agent,,"Rachaad White: 1,218 [historical]",0.0,1218.0,-1218.0,False,False,1420579724207353856
+2026-10-28 07:36:54.939,3,Commissioner,"Rachaad White: 1,347 [historical]",,1347.0,0.0,1347.0,False,False,1421074259039543296
+2026-10-28 10:54:08.676,9,Free agent,CIN: 0 [excluded],NE: 0 [excluded],0.0,0.0,0.0,False,False,1421123893330014208
+2026-10-29 10:01:24.266,6,Waiver,NE: 0 [excluded],CAR: 0 [excluded],0.0,0.0,0.0,False,False,1421133384314269696
+2026-10-29 21:57:11.891,5,Free agent,Tyler Goodson: 273 [historical],Isaiah Davis: 183 [historical],273.0,183.0,90.0,False,False,1421653144093388800
+2026-10-29 23:12:52.037,6,Free agent,Corey Kiner: 198 [historical],,198.0,0.0,198.0,False,False,1421672186845880320
+2026-10-30 00:41:55.232,5,Free agent,Jaydon Blue: 374 [historical],Audric Estime: 0 [historical],374.0,0.0,374.0,False,False,1421694597830041600
+2026-10-30 16:57:47.060,1,Free agent,Tyler Bass: 0 [excluded],Spencer Shrader: 0 [excluded],0.0,0.0,0.0,False,False,1421940181992308736
+2026-11-01 05:00:07.789,1,Trade,"Jonah Coleman: 2,593 [historical]","Emmett Johnson: 1,584 [historical]; 2027 R2 (CeeDee Nutz): 1,750 [historical]",2593.0,3334.0,-741.0,False,True,1422368311529734144
+2026-11-01 05:00:07.789,8,Trade,"Emmett Johnson: 1,584 [historical]; 2027 R2 (CeeDee Nutz): 1,750 [historical]","Jonah Coleman: 2,593 [historical]",3334.0,2593.0,741.0,False,True,1422368311529734144
+2026-11-04 08:12:01.388,5,Waiver,Gardner Minshew II: unpriced,"Jacoby Brissett: 1,567 [historical]",0.0,1567.0,-1567.0,True,True,1423216195544297472
+2026-11-04 13:49:38.535,3,Commissioner,,Jacob Saylors: 117 [historical]; Tyler Loop: 0 [excluded],0.0,117.0,-117.0,False,False,1423704773814714368
+2026-11-04 13:50:36.669,3,Commissioner,Cairo Santos: 0 [excluded]; CHI: 0 [excluded],,0.0,0.0,0.0,False,False,1423705017646387200
+2026-11-04 19:03:12.337,5,Free agent,"Joe Milton: 1,243 [historical]",Gardner Minshew II: unpriced,1243.0,0.0,1243.0,True,False,1423783684623925248
+2026-11-05 00:43:51.474,6,Free agent,Marvin Mims Jr.: 228 [historical],,228.0,0.0,228.0,False,False,1423869412577984512
+2026-11-06 21:28:28.963,7,Free agent,,NYJ: 0 [excluded],0.0,0.0,0.0,False,False,1424545020530151424
+2026-11-06 21:30:13.505,7,Free agent,,Tyreek Hill: 337 [historical],0.0,337.0,-337.0,False,False,1424545459015278592
+2026-11-06 21:30:24.680,1,Trade,"2027 R1 (1.01): 3,145 [historical]","Denzel Boston: 2,280 [historical]; Eli Raridon: 1,430 [historical]; Dallas Goedert: 1,411 [historical]; SEA: 0 [excluded]",3145.0,5121.0,-1976.0,False,True,1424544051578880000
+2026-11-06 21:30:24.680,7,Trade,"Denzel Boston: 2,280 [historical]; Eli Raridon: 1,430 [historical]; Dallas Goedert: 1,411 [historical]; SEA: 0 [excluded]","2027 R1 (1.01): 3,145 [historical]",5121.0,3145.0,1976.0,False,True,1424544051578880000
+2026-11-06 21:56:31.199,1,Free agent,Greg Dulcich: 997 [historical],,997.0,0.0,997.0,False,False,1424552076343508992
+2026-11-06 21:57:15.568,1,Free agent,Elijah Mitchell: 346 [historical],,346.0,0.0,346.0,False,False,1424552262440665088
+2026-11-06 21:57:27.483,1,Free agent,Jordan James: 112 [historical],,112.0,0.0,112.0,False,False,1424552312411582464
+2026-11-06 21:57:37.779,1,Free agent,DJ Giddens: 152 [historical],,152.0,0.0,152.0,False,False,1424552355600375808
+2026-11-07 09:56:34.358,1,Free agent,Gregory Desrosiers: unpriced,George Holani: 138 [historical],0.0,138.0,-138.0,True,False,1424733283526230016
+2026-11-07 09:57:21.082,1,Free agent,Sione Vaki: 359 [historical],Jordan James: 144 [historical],359.0,144.0,215.0,False,False,1424733479500861440
+2026-11-07 21:28:01.335,2,Free agent,NYG: 0 [excluded],,0.0,0.0,0.0,False,False,1424907292519739392
+2026-11-08 00:25:04.904,5,Free agent,Audric Estime: 271 [historical],Kendrick Bourne: 165 [historical],271.0,165.0,106.0,False,False,1424951850997731328
+2026-11-08 15:20:19.131,2,Free agent,Demarcus Robinson: 325 [historical],"Brian Thomas Jr.: 1,844 [historical]",325.0,1844.0,-1519.0,False,True,1425177144794849280
+2026-11-08 15:24:51.897,2,Commissioner,,Demarcus Robinson: 325 [historical],0.0,325.0,-325.0,False,False,1425178288854179840
+2026-11-08 15:25:10.800,2,Commissioner,"Brian Thomas Jr.: 1,844 [historical]",,1844.0,0.0,1844.0,False,True,1425178368139141120
+2026-11-08 15:26:30.368,2,Free agent,Demarcus Robinson: 325 [historical],,325.0,0.0,325.0,False,False,1425178701875740672
+2026-11-10 16:02:12.376,1,Trade,"Christian McCaffrey: 4,354 [historical]","2027 R1 (1.01): 3,274 [historical]",4354.0,3274.0,1080.0,False,True,1425909434558709760
+2026-11-10 16:02:12.376,6,Trade,"2027 R1 (1.01): 3,274 [historical]","Christian McCaffrey: 4,354 [historical]",3274.0,4354.0,-1080.0,False,True,1425909434558709760
+2026-11-10 16:06:12.202,1,Free agent,,Gregory Desrosiers: unpriced,0.0,0.0,0.0,True,False,1425913467742724096
+2026-11-10 20:52:46.023,8,Free agent,,Nick Folk: 0 [excluded],0.0,0.0,0.0,False,False,1425985583850733568
+2026-11-10 21:08:03.938,2,Free agent,,"Malik Willis: 1,860 [historical]",0.0,1860.0,-1860.0,False,True,1425989433865281536
+2026-11-11 08:11:29.996,1,Waiver,"Jacoby Brissett: 1,438 [historical]",DJ Giddens: 88 [historical],1438.0,88.0,1350.0,False,False,1426153458309824512
+2026-11-11 08:11:29.996,5,Waiver,Anthony Gould: 0 [historical],Jaylen Wright: 223 [historical],0.0,223.0,-223.0,False,False,1426036894910644224
+2026-11-11 08:11:29.996,5,Waiver,Tutu Atwell: 156 [historical],Isaiah Bond: 167 [historical],156.0,167.0,-11.0,False,False,1426036502835519488
+2026-11-11 08:11:29.996,8,Waiver,Eddy Pineiro: 0 [excluded],,0.0,0.0,0.0,False,False,1425985663483772928
+2026-11-11 08:11:29.996,5,Waiver,Reggie Virgil: 656 [historical],Chris Boswell: 0 [excluded],656.0,0.0,656.0,False,False,1425746318998896640
+2026-11-11 08:11:29.996,1,Waiver,Mack Hollins: 308 [historical],Konata Mumpfield: 831 [historical],308.0,831.0,-523.0,False,False,1425466126770380800
+2026-11-11 10:11:34.642,3,Commissioner,Spencer Shrader: 0 [excluded],,0.0,0.0,0.0,False,False,1426186611049123840
+2026-11-11 10:13:37.356,3,Commissioner,,Cairo Santos: 0 [excluded],0.0,0.0,0.0,False,False,1426187125748953088
+2026-11-11 14:15:43.338,5,Free agent,,Tutu Atwell: 156 [historical],0.0,156.0,-156.0,False,False,1426248052137545728
+2026-11-11 14:16:52.987,5,Free agent,CJ Daniels: 303 [historical],Jack Bech: 424 [historical],303.0,424.0,-121.0,False,False,1426248344266612736
+2026-11-12 14:36:36.948,2,Free agent,"Drew Lock: 1,160 [historical]",,1160.0,0.0,1160.0,False,False,1426615698024595456
+2026-11-12 16:26:19.803,9,Free agent,Brevyn Spann-Ford: 284 [historical],Darius Cooper: 385 [historical],284.0,385.0,-101.0,False,False,1426643308515446784
+2026-11-12 19:12:10.960,8,Free agent,Lan Larison: 88 [historical],Dameon Pierce: 167 [historical],88.0,167.0,-79.0,False,False,1426685046697254912
+2026-11-12 22:04:54.279,5,Free agent,GB: 0 [excluded],,0.0,0.0,0.0,False,False,1426728513607585792
+2026-11-13 20:43:22.869,8,Free agent,"Kyle McCord: 1,072 [historical]",,1072.0,0.0,1072.0,False,False,1427070385408466944
+2026-11-14 20:49:16.088,2,Free agent,,Demarcus Robinson: 204 [historical],0.0,204.0,-204.0,False,False,1427434254786125824
+2026-11-14 20:49:26.645,2,Free agent,Chimere Dike: 570 [historical],,570.0,0.0,570.0,False,False,1427434299065368576
+2026-11-15 14:16:20.093,1,Free agent,Tutu Atwell: 361 [historical],Treylon Burks: 545 [historical],361.0,545.0,-184.0,False,False,1427697757761581056
+2026-11-17 17:07:27.931,8,Free agent,,Oscar Delp: 367 [historical],0.0,367.0,-367.0,False,False,1428465599926792192
+2026-11-17 17:08:24.721,8,Free agent,,Lan Larison: 15 [historical],0.0,15.0,-15.0,False,False,1428465838121320448
+2026-11-18 08:11:59.179,1,Waiver,"Xavier Hutchinson: 1,026 [historical]",Dontayvion Wicks: 790 [historical],1026.0,790.0,236.0,False,False,1428431446346858496
+2026-11-18 08:45:29.570,1,Free agent,BUF: 0 [excluded],Elijah Mitchell: 116 [historical],0.0,116.0,-116.0,False,False,1428701662230376448
+2026-11-19 19:23:05.659,6,Free agent,CAR: 0 [excluded],,0.0,0.0,0.0,False,False,1429224507763093505
+2026-11-19 19:23:34.984,6,Free agent,Emari Demercado: 245 [historical],,245.0,0.0,245.0,False,False,1429224630761062419
+2026-11-22 15:46:49.432,7,Free agent,DAL: 0 [excluded],SEA: 0 [excluded],0.0,0.0,0.0,False,False,1430257245119090688
+2026-11-22 16:44:14.870,4,Free agent,Cairo Santos: 0 [excluded],Brandon McManus: 0 [excluded],0.0,0.0,0.0,False,False,1430271696333471744
+2026-11-25 08:11:14.341,2,Waiver,"Jack Bech: 1,071 [historical]","Chimere Dike: 1,029 [historical]",1071.0,1029.0,42.0,False,False,1430657870289965056
+2026-11-25 08:59:22.641,1,Free agent,Will Shipley: 323 [historical],Greg Dulcich: 385 [historical],323.0,385.0,-62.0,False,False,1431241871442583552
+2026-11-25 12:32:17.613,2,Free agent,TB: 0 [excluded],ATL: 0 [excluded],0.0,0.0,0.0,False,False,1431295453558763520
+2026-11-25 12:33:07.759,2,Free agent,WAS: 0 [excluded],TB: 0 [excluded],0.0,0.0,0.0,False,False,1431295663886311424
+2026-11-26 07:11:15.744,1,Waiver,Chimere Dike: 992 [historical],Kalif Raymond: 254 [historical],992.0,254.0,738.0,False,False,1431240447526731776
+2026-11-26 19:55:54.396,5,Trade,"Chris Olave: 4,343 [historical]; 2027 R1 (Paper Chaser): 3,314 [historical]; 2028 R2 (1.01): 1,407 [historical]","Puka Nacua: 6,039 [historical]",9064.0,6039.0,3025.0,False,True,1431768057008656384
+2026-11-26 19:55:54.396,7,Trade,"Puka Nacua: 6,039 [historical]","Chris Olave: 4,343 [historical]; 2027 R1 (Paper Chaser): 3,314 [historical]; 2028 R2 (1.01): 1,407 [historical]",6039.0,9064.0,-3025.0,False,True,1431768057008656384
+2026-11-28 05:12:06.318,5,Trade,"Rashee Rice: 2,537 [historical]","2027 R1 (Paper Chaser): 3,320 [historical]",2537.0,3320.0,-783.0,False,True,1432268506421825536
+2026-11-28 05:12:06.318,8,Trade,"2027 R1 (Paper Chaser): 3,320 [historical]","Rashee Rice: 2,537 [historical]",3320.0,2537.0,783.0,False,True,1432268506421825536
+2026-11-28 05:23:32.933,5,Free agent,,Will Kacmarek: unpriced,0.0,0.0,0.0,True,False,1432274720027316224
+2026-11-28 14:56:18.450,5,Free agent,,CJ Daniels: 179 [historical],0.0,179.0,-179.0,False,False,1432418859452764160
+2026-11-28 21:56:11.937,1,Trade,"Dalton Kincaid: 1,995 [historical]; 2027 R2 (1.01): 1,797 [historical]","Quinshon Judkins: 2,877 [historical]",3792.0,2877.0,915.0,False,True,1432523927631953920
+2026-11-28 21:56:11.937,7,Trade,"Quinshon Judkins: 2,877 [historical]","Dalton Kincaid: 1,995 [historical]; 2027 R2 (1.01): 1,797 [historical]",2877.0,3792.0,-915.0,False,True,1432523927631953920
+2026-11-29 17:29:37.386,9,Free agent,"Tommy DeVito: 1,017 [historical]",Tanner McKee: 207 [historical],1017.0,207.0,810.0,False,False,1432819830452416512
+2026-11-29 17:31:28.414,9,Free agent,"Josh Cameron: 1,118 [historical]",Pierre Strong: 0 [historical],1118.0,0.0,1118.0,False,False,1432820296137576448
+2026-12-02 08:12:02.031,1,Waiver,"Sam Roush: 1,027 [historical]",Tutu Atwell: 160 [historical],1027.0,160.0,867.0,False,False,1432302551771926528
+2026-12-02 08:27:47.749,1,Free agent,"Shedeur Sanders: 1,739 [historical]","Jacoby Brissett: 1,451 [historical]",1739.0,1451.0,288.0,False,False,1433770638748696576
+2026-12-02 13:08:29.979,3,Commissioner,Justin Tucker: 0 [excluded],,0.0,0.0,0.0,False,False,1433841280181338112
+2026-12-02 13:09:53.810,3,Commissioner,,Spencer Shrader: 0 [excluded],0.0,0.0,0.0,False,False,1433841631789854720
+2026-12-02 14:09:19.055,2,Free agent,Drew Stevens: 0 [excluded],Matt Gay: 0 [excluded],0.0,0.0,0.0,False,False,1433856585515417600
+2026-12-04 21:54:03.160,2,Free agent,,"Drew Lock: 1,190 [historical]",0.0,1190.0,-1190.0,False,False,1434698315655569408
+2026-12-09 08:11:49.900,5,Waiver,David Njoku: 314 [historical],LeQuint Allen Jr.: 102 [historical],314.0,102.0,212.0,False,False,1436154236206342144
+2026-12-09 08:11:49.900,5,Waiver,"Anthony Richardson Sr.: 1,787 [historical]","Carson Beck: 1,141 [historical]",1787.0,1141.0,646.0,False,False,1436153675625005056
+2026-12-09 10:22:06.245,3,Commissioner,"Konata Mumpfield: 1,121 [historical]; Jacoby Brissett: 1,194 [historical]",,2315.0,0.0,2315.0,False,True,1436336120420909056
+2026-12-09 10:23:09.432,3,Commissioner,,Xavier Legette: 153 [historical]; Aaron Rodgers: 440 [historical],0.0,593.0,-593.0,False,False,1436336385450573824
+2026-12-09 13:17:22.235,2,Free agent,Matt Gay: 0 [excluded],Drew Stevens: 0 [excluded],0.0,0.0,0.0,False,False,1436380227679846400
+2026-12-10 19:28:00.109,5,Free agent,SEA: 0 [excluded],CLE: 0 [excluded],0.0,0.0,0.0,False,False,1436835887949299712
+2026-12-11 00:10:16.947,7,Free agent,,"Daniel Jones: 1,191 [historical]",0.0,1191.0,-1191.0,False,False,1436906926200885248
+2026-12-11 00:10:31.071,7,Free agent,"Mason Rudolph: 1,035 [historical]",,1035.0,0.0,1035.0,False,False,1436906985441210368
+2026-12-11 00:11:14.802,7,Free agent,,DAL: 0 [excluded],0.0,0.0,0.0,False,False,1436907168862310400
+2026-12-11 00:11:36.380,7,Free agent,PHI: 0 [excluded],,0.0,0.0,0.0,False,False,1436907259367034880
+2026-12-16 08:11:15.163,5,Waiver,Tommy Tremble: 645 [historical],Jaydon Blue: 39 [historical],645.0,39.0,606.0,False,False,1438817148062433280
+2026-12-16 08:11:15.163,5,Waiver,Josh Williams: 652 [historical],,652.0,0.0,652.0,False,False,1438817028491186176
+2026-12-16 08:13:48.996,1,Free agent,Raheim Sanders: 859 [historical],Chimere Dike: 925 [historical],859.0,925.0,-66.0,False,False,1438840550882050048
+2026-12-16 08:14:05.494,1,Free agent,"Isiah Pacheco: 1,061 [historical]",Will Shipley: 352 [historical],1061.0,352.0,709.0,False,False,1438840620079677441
+2026-12-16 12:09:29.585,2,Free agent,Jonnu Smith: 114 [historical],,114.0,0.0,114.0,False,False,1438899860806844416
+2026-12-17 23:27:57.568,1,Free agent,TB: 0 [excluded],BUF: 0 [excluded],0.0,0.0,0.0,False,False,1439432990332588032
+2026-12-18 18:37:09.845,7,Free agent,NYJ: 0 [excluded],PHI: 0 [excluded],0.0,0.0,0.0,False,False,1439722197143805952
+2026-12-23 08:12:02.586,2,Waiver,"Harrison Wallace III: 1,317 [historical]",Rashod Bateman: 391 [historical],1317.0,391.0,926.0,False,False,1441150563214442496
+2026-12-23 08:14:51.297,5,Free agent,"Spencer Rattler: 1,293 [historical]","Joe Milton: 1,345 [historical]",1293.0,1345.0,-52.0,False,False,1441377527250579456
+2026-12-26 20:09:29.436,5,Free agent,,GB: 0 [excluded],0.0,0.0,0.0,False,False,1442644534797275136
+2026-12-26 22:10:54.453,2,Free agent,"Malik Willis: 1,763 [historical]",NYG: 0 [excluded],1763.0,0.0,1763.0,False,True,1442675090369032192
+2026-12-27 05:02:40.664,5,Free agent,"Carson Beck: 1,310 [historical]","Geno Smith: 1,537 [historical]",1310.0,1537.0,-227.0,False,False,1442778715732869120
+2026-12-27 15:42:21.863,2,Free agent,"Elic Ayomanor: 1,435 [historical]","Harrison Wallace III: 1,472 [historical]",1435.0,1472.0,-37.0,False,False,1442939698149330944
+2026-12-27 15:46:11.809,2,Commissioner,"Harrison Wallace III: 1,472 [historical]",,1472.0,0.0,1472.0,False,False,1442940662608592896
+2026-12-27 15:46:23.733,2,Commissioner,,"Elic Ayomanor: 1,435 [historical]",0.0,1435.0,-1435.0,False,False,1442940712625647616
+2026-12-27 15:49:15.572,2,Free agent,"Elic Ayomanor: 1,435 [historical]","Xavier Worthy: 1,157 [historical]",1435.0,1157.0,278.0,False,False,1442941433366466560
+2026-12-29 20:22:02.440,2,Free agent,,"Malik Willis: 1,718 [historical]",0.0,1718.0,-1718.0,False,True,1443734856721776640
