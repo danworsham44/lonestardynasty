@@ -404,6 +404,112 @@
           ]
         }
       ]
+    },
+    {
+      "season": 2026,
+      "week": 16,
+      "approved": true,
+      "title": "The Final Two",
+      "summary": "Paper Chaser survives its belt semifinal, Haunted Hitman dethrones the defending champion, and two A-Town rivals advance to the 2026 Lone Star Dynasty championship.",
+      "sections": [
+        {
+          "heading": "The Final Two",
+          "paragraphs": [
+            "The semifinals delivered breakout performances, expensive bench decisions, redemption and heartbreak. Paper Chaser and Haunted Hitman are now one victory away from their first Lone Star Dynasty championship."
+          ]
+        },
+        {
+          "heading": "Matchup of the Week - Revenge Complete",
+          "paragraphs": [
+            "Haunted Hitman defeated DakstreetBoys 192.82-172.84, reversing the result of their 2025 semifinal meeting and extending its winning streak to ten games.",
+            "Pat Bryant led Haunted Hitman with 30.10 points, followed by Jahmyr Gibbs with 24.40 and Tyler Warren with 21.30.",
+            "DakstreetBoys received 30.20 from Jaxon Smith-Njigba, 29.00 from Caleb Douglas and 24.90 from Sean Tucker. Their combined 84.10 points were not enough to overcome the deficit elsewhere.",
+            "Starting Jacoby Brissett instead of Brock Purdy would have recovered 10.34 points, but that adjustment alone would not have changed the outcome.",
+            "DakstreetBoys' championship defense ends in the semifinals, but its legacy as the inaugural champion remains untouched."
+          ],
+          "kind": "motw"
+        },
+        {
+          "heading": "Belt Game - Paper Chaser Survives",
+          "paragraphs": [
+            "Paper Chaser defeated DemBoyz 172.02-161.34, successfully defending the belt and advancing to the championship.",
+            "Bo Nix scored 23.44, Braelon Allen added 23.00 and D'Andre Swift contributed 22.00. Chuba Hubbard supplied another 20.70 points in a balanced team performance.",
+            "George Pickens led DemBoyz with 31.30 points, followed by Spencer Rattler with 30.52 and Anthony Richardson Sr. with 18.42.",
+            "Audric Estime scored 23.70 on the bench while Derrick Henry scored 0.40. Substituting Estime for Henry would have produced a hypothetical 184.64-172.02 victory for DemBoyz.",
+            "Paper Chaser has now recorded four successful belt defenses across two reigns."
+          ],
+          "kind": "belt"
+        },
+        {
+          "heading": "1.01 - A Glimpse of the Future",
+          "paragraphs": [
+            "1.01 defeated Miggy's Wrench Mafia 220.12-171.38, recording the highest team score and largest margin of victory in Week 16.",
+            "Garrett Wilson scored 28.60, Dak Prescott added 25.88 and Isaiah Likely delivered 22.60.",
+            "Miggy's Wrench Mafia received outstanding performances from Samaje Perine (34.60), Josh Allen (32.14) and Tetairoa McMillan (24.70), but the remaining lineup could not match their production."
+          ]
+        },
+        {
+          "heading": "A Consolation Thriller",
+          "paragraphs": [
+            "DYNASTYdeezzzNUTZZZ defeated CeeDee Nutz 138.14-135.08 in the closest game of the week.",
+            "Tony Pollard scored 20.50, Patrick Mahomes added 17.84 and Quentin Johnston contributed 15.40.",
+            "Joe Burrow (29.48), Ashton Jeanty (28.70) and Jameson Williams (16.00) led CeeDee Nutz.",
+            "Starting Carolina's defense instead of New England would have added 14 points and reversed the result.",
+            "Arrowhead Avengers and Let me see them TD's had no Week 16 matchup listed in the league export."
+          ]
+        },
+        {
+          "heading": "Weekly Awards",
+          "paragraphs": [
+            "Player of the Week: Samaje Perine, 34.60 points.",
+            "Team of the Week: 1.01, 220.12 points.",
+            "Playoff Breakout: Pat Bryant, 30.10 points.",
+            "Closest Victory: DYNASTYdeezzzNUTZZZ, 3.06 points.",
+            "Biggest Blowout: 1.01, 48.74 points.",
+            "Costliest Bench Decision: Audric Estime, 23.70 points."
+          ]
+        },
+        {
+          "heading": "Front Office Report",
+          "paragraphs": [
+            "Week 16 featured nine completed transactions: seven free-agent moves and two commissioner adjustments. No completed trades or waiver claims were recorded during Week 16."
+          ]
+        },
+        {
+          "heading": "Championship Preview - A-Town Supremacy",
+          "paragraphs": [
+            "Paper Chaser and Haunted Hitman advance to the championship based on the semifinal results.",
+            "Paper Chaser finished the regular season 11-4 with 2804.72 points and the A-Town division title. Haunted Hitman finished 10-5 with a league-leading 3220.92 points.",
+            "Paper Chaser's rise from a 5-10 inaugural season and Haunted Hitman's recovery from a five-game losing streak are two defining stories of the 2026 season.",
+            "Neither franchise has previously won the championship. That changes in Week 17."
+          ]
+        },
+        {
+          "heading": "Third Place - A Championship Rematch",
+          "paragraphs": [
+            "Under the established playoff format, DakstreetBoys and DemBoyz will contest third place.",
+            "DakstreetBoys defeated DemBoyz 198.22-174.06 in the inaugural championship. This season, a podium finish is at stake."
+          ]
+        },
+        {
+          "heading": "2027 Rookie Draft Watch",
+          "paragraphs": [
+            "The first six original franchise selections belong to DYNASTYdeezzzNUTZZZ, Miggy's Wrench Mafia, 1.01, CeeDee Nutz, Arrowhead Avengers and Let me see them TD's.",
+            "The commissioner has confirmed DemBoyz's original selection at 1.07 and DakstreetBoys' original selection at 1.08.",
+            "The championship runner-up determines the original franchise at 1.09, and the champion determines 1.10.",
+            "Traded selections follow their original franchise positions. The final ownership board will be reconciled after the championship."
+          ]
+        },
+        {
+          "heading": "The Final Word",
+          "paragraphs": [
+            "The inaugural championship belonged to DakstreetBoys. The second championship will introduce a new name to the trophy case.",
+            "Will Paper Chaser complete its remarkable turnaround from ninth place to league champion, or will Haunted Hitman finish its ten-game winning streak with the victory that matters most?",
+            "Sixteen weeks have brought us here. One game remains.",
+            "Earn it, keep it, defend it - Lone Star Dynasty."
+          ]
+        }
+      ]
     }
   ]
 }
