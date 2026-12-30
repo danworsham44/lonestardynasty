@@ -7705,7 +7705,7 @@ function v119Gameday(){
  if(week===1&&mo===9)evergreen='🏈 HAPPY WEEK 1 • THE LONE STAR DYNASTY SEASON IS HERE';
  if((mo===10&&day>=25)||(mo===11&&day===1))evergreen='🎃 Happy Halloween - Lone Star Dynasty';
  if(mo===11&&day>=22&&day<=30)evergreen='🦃 HAPPY THANKSGIVING FROM LONE STAR DYNASTY';
- if(mo===12)evergreen='🎄 MERRY CHRISTMAS FROM LONE STAR DYNASTY';
+ if(mo===12&&day<=25)evergreen='🎄 MERRY CHRISTMAS FROM LONE STAR DYNASTY';
  if((mo===12&&day>=31)||(mo===1&&day<=2))evergreen='🎆 HAPPY NEW YEAR FROM LONE STAR DYNASTY';
  lines.push(evergreen);
  if(!played.length&&week>1){
@@ -8090,7 +8090,7 @@ function v178SeasonalTheme(date=new Date()){
  const month=Number(parts.find(x=>x.type==='month').value),day=Number(parts.find(x=>x.type==='day').value);
  if((month===10&&day>=25)||(month===11&&day===1))return 'halloween';
  if(month===11)return 'thanksgiving';
- if(month===12)return 'christmas';
+ if(month===12&&day<=25)return 'christmas';
  return '';
 }
 function v161ApplySeasonalTheme(){
