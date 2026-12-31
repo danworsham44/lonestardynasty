@@ -1909,7 +1909,7 @@ async function renderDrafts(el){
   }));
  }
  el.querySelectorAll('[data-draft-tab]').forEach(btn=>btn.addEventListener('click',()=>{el.querySelectorAll('[data-draft-tab]').forEach(x=>x.classList.toggle('active',x===btn));btn.dataset.draftTab==='future'?showFuture():showPrevious()}));
- showFuture();
+ const requested=new URLSearchParams(location.search).get('draft');if(window.lsdDraftDeepLink&&['2025','2026'].includes(requested)){window.lsdDraftDeepLink=false;el.querySelectorAll('[data-draft-tab]').forEach(x=>x.classList.toggle('active',x.dataset.draftTab==='previous'));await showPrevious();const id=requested==='2025'?'1185517371107196928':'1311994122088763392';const card=body.querySelector('[data-draft-card="'+id+'"]');if(card){card.open=true;card.scrollIntoView({block:'start'})}}else showFuture();
 }
 renderFranchisePage=function(name){
  _renderFranchisePageV12(name);
@@ -10033,3 +10033,4 @@ body.theme-newyear-v161 .section-title::after{background:linear-gradient(90deg,#
 <script>
 (function(){function init(){if(document.getElementById('lsd-ny-banner'))return;const top=document.querySelector('.topbar');if(!top)return;const banner=document.createElement('div');banner.id='lsd-ny-banner';banner.innerHTML='✦ HAPPY NEW YEAR ✦<small>CHAMPIONSHIP WEEK • ONE GAME. ONE CHAMPION.</small>';const main=document.querySelector('.app>main');if(main)main.prepend(banner);else top.after(banner);const confetti=document.createElement('div');confetti.id='lsd-ny-confetti';confetti.setAttribute('aria-hidden','true');const colors=['#e8c46d','#fff0bb','#c7d1e2','#ffffff','#b58a3d'];for(let i=0;i<24;i++){const p=document.createElement('i');p.style.left=(i*37%100)+'%';p.style.background=colors[i%colors.length];p.style.animationDuration=(9+i%7)+'s';p.style.animationDelay=(-i*.83)+'s';confetti.append(p)}document.body.append(confetti)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
 </script>
+<script>(function(){const y=new URLSearchParams(location.search).get('draft');if(!['2025','2026'].includes(y))return;let tries=0;function openDraft(){if(typeof renderTool==='function'&&typeof state!=='undefined'&&state.league&&state.teams?.length&&document.querySelector('#toolPage')){window.lsdDraftDeepLink=true;renderTool('drafts')}else if(++tries<120)setTimeout(openDraft,500)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',openDraft);else openDraft()})();</script>
