@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="application-name" content="Lone Star Dynasty" />
-<meta name="lsd-build" content="v179" />
+<meta name="lsd-build" content="v180" />
 <title>Lone Star Dynasty</title>
 <style>
 :root{--ink:#07101a;--ink2:#0d1824;--panel:rgba(10,18,28,.91);--paper:#efe4cc;--muted:#aeb7c2;--red:#c83632;--red2:#8d201f;--line:rgba(239,228,204,.18);--gold:#c49a47;--green:#64b76d;--shadow:0 18px 50px rgba(0,0,0,.34)}
@@ -8321,7 +8321,7 @@ srRookies(rows,idx,d,sections[4],asset);
 
 }).catch(()=>{status.textContent='Transaction audit unavailable. Existing documented trade review remains above.'});
 }
-function visualDraft(rows){body.append(recapNode('h3','2027 Draft Order'));const grid=recapNode('div',null,'sr-draft-grid');const originals=[9,8,7,6,5,4];const ledger=build2027PickLedger();for(let i=0;i<10;i++){const c=recapNode('div',null,'sr-draft-card');c.append(recapNode('small','1.'+String(i+1).padStart(2,'0')));if(i<6){const original=rows[originals[i]][0];const p=ledger.find(x=>x.round===1&&norm(x.originalTeam.name)===norm(original));const owner=i===2?'CeeDee Nutz':p?.currentOwnerTeam?.name;c.append(logo(owner||original),recapNode('strong',owner||original));if(p?Number(p.currentOwnerRosterId)!==Number(p.originalRosterId):owner&&norm(owner)!==norm(original))c.append(recapNode('small','Via '+original))}else c.append(recapNode('strong','TBD'),recapNode('small','Playoff results pending'));grid.append(c)}body.append(grid)}
+function visualDraft(rows){body.append(recapNode('h3','2027 Draft Order'));const grid=recapNode('div',null,'sr-draft-grid');const originals=['DYNASTYdeezzzNUTZZZ','Miggy’s Wrench Mafia','1.01','CeeDee Nutz','Arrowhead Avengers','Let me see them TD’s','DemBoyz','DakstreetBoys'];const ledger=build2027PickLedger();for(let i=0;i<10;i++){const c=recapNode('div',null,'sr-draft-card');c.append(recapNode('small','1.'+String(i+1).padStart(2,'0')));if(i<8){const original=originals[i],p=ledger.find(x=>x.round===1&&norm(x.originalTeam.name)===norm(original)),confirmed={2:'CeeDee Nutz',6:'CeeDee Nutz',7:'Paper Chaser'},owner=p?.currentOwnerTeam?.name||confirmed[i]||original;c.append(logo(owner),recapNode('strong',owner));if(norm(owner)!==norm(original))c.append(recapNode('small','Via '+(i===2&&norm(owner)===norm('CeeDee Nutz')?'Haunted Hitman via 1.01':original)))}else c.append(recapNode('strong','TBD'),recapNode('small','Playoff results pending'));grid.append(c)}body.append(grid)}
 function srRoad(rows,i){
 const c=recapNode('section',null,'sr-visual');body.append(c);c.append(recapNode('h3','Road to the Playoffs'),recapNode('strong',['From Rags to Riches','Back from the Dead','The Legacy Lives On','New Sheriff in Town'][i]),recapNode('p',srDetails[i][1]));
 const rid=String(franchiseTeam(rows[i][0])?.roster?.roster_id||'');
